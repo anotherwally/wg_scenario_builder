@@ -216,6 +216,7 @@ UI follows.
             { "label": "Briefcase carried off table (wins)", "points": 1, "endsGame": true }
           ],
           "winMargin": 1,         // lead needed to win; less is a draw (Seek and Destroy uses 2)
+          "drawUnlessEnded": true, // only a game-ending score button wins; otherwise a draw whatever the VP say (Top Secret)
           "scoreUnit": "VP",      // label on the score counter, e.g. "Obj" for Key Positions
           "killVP": 1,            // VP added per kill on the kill counter (Seek and Destroy, Grand Tactical)
           "tiebreak": false,      // turn the kills tie-breaker off (Seek and Destroy, which already scores kills)

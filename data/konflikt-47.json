@@ -129,6 +129,7 @@
             { "x": 36, "y": 24, "label": "Intelligence", "ring": 12 }
           ],
           "winMargin": 1,
+          "drawUnlessEnded": true,
           "scoring": [
             { "label": "Intelligence carried off table (wins)", "points": 1, "endsGame": true }
           ]

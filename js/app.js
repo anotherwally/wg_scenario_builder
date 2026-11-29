@@ -127,6 +127,9 @@ function pickedSetting(key, fallback) {
 const winMargin = () => pickedSetting('winMargin', 1);
 const scoreUnit = () => pickedSetting('scoreUnit', 'VP');
 const killVP = () => pickedSetting('killVP', 0); // VP each kill is worth (Seek and Destroy: 1)
+// True for scenarios only won by a game-ending event (Top Secret): without one it's a draw,
+// whatever the score counter says.
+const drawUnlessEnded = () => pickedSetting('drawUnlessEnded', false);
 
 // The optional kills tie-breaker, unless the chosen scenario turns it off
 // (Seek and Destroy already scores kills, so a tie-break would just repeat it).
@@ -412,6 +415,8 @@ function outcome() {
     return { draw: false, text: `${g.players[g.endedBy.p].name} wins (${reason}).` };
   }
 
+  if (drawUnlessEnded()) return { draw: true, text: 'Draw: nobody completed the objective.' };
+
   const margin = winMargin();
   const diff = Math.abs(a.vp - b.vp);
   if (diff === 0) return { draw: true, text: `Draw at ${a.vp}–${b.vp}.` };
@@ -443,6 +448,7 @@ function standingHtml() {
     const tb = tiebreakText();
     return `${icon('trophy')} <span>${esc(resultText())}</span>${tb ? `<small class="tb">${esc(tb)}</small>` : ''}`;
   }
+  if (drawUnlessEnded()) return 'No winner yet <small>(a draw unless someone completes the objective)</small>';
   if (a.vp === b.vp) return `All square at ${a.vp} ${esc(scoreUnit())}`;
   const margin = winMargin();
   const [lead, diff] = a.vp > b.vp ? [a, a.vp - b.vp] : [b, b.vp - a.vp];

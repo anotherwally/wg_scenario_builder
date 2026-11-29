@@ -128,6 +128,7 @@
             { "x": 36, "y": 24, "label": "Briefcase", "ring": 12 }
           ],
           "winMargin": 1,
+          "drawUnlessEnded": true,
           "scoring": [
             { "label": "Briefcase carried off table (wins)", "points": 1, "endsGame": true }
           ]
