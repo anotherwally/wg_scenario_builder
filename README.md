@@ -139,13 +139,32 @@ Notes:
 - With the Actions deploy, changing the custom domain in the GitHub settings does not commit a `CNAME`
   file. Update the file by hand if you want the repo to keep matching.
 
+### Traffic analytics
+
+Visits are counted with **Cloudflare Web Analytics**, which is free and doesn't collect visitors' personal
+data. It runs from one `<script>` at the bottom of [`index.html`](index.html). The site token in that tag is
+public and safe to commit. Read the numbers in the Cloudflare dashboard under **Analytics & Logs → Web
+Analytics**, site `fieldorders.anotherwally.dev`.
+
+- The DNS record stays **DNS only**. Cloudflare's automatic setup needs the proxy, so the script is added by
+  hand instead. Don't turn the orange cloud on to get it (see the note above).
+- Treat the numbers as estimates. Dashboard figures are sampled, and ad blockers (Brave, Adblock Plus, the
+  DuckDuckGo extension) block the script, so real traffic is higher than what shows. A visit made offline
+  isn't counted, since the script can't load.
+- It counts page views, referrers, countries and devices. It can't count custom events, such as which
+  scenario was rolled.
+- Cloudflare keeps raw data for 7 days, then aggregates it. The dashboard looks back about 6 months.
+- A change to this script only goes live when you push a new `v*` tag, like any other change.
+
 ### Publishing a copy elsewhere
 
 1. Push this folder to a GitHub repository. GitHub Free needs a public repository for Pages.
 2. In **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the source.
 3. Add the `v*` tag rule to the `github-pages` environment (see *One-time GitHub setup* above).
 4. Delete or replace the `CNAME` file so your copy doesn't point at `fieldorders.anotherwally.dev`.
-5. Push a version tag such as `v1.0.0`. The app is then live at `https://<user>.github.io/<repo>/`, or at
+5. Remove the Cloudflare Web Analytics `<script>` at the bottom of `index.html`, or swap in your own site
+   token. Without that, your copy tries to report to this site's dashboard.
+6. Push a version tag such as `v1.0.0`. The app is then live at `https://<user>.github.io/<repo>/`, or at
    your own domain if you set one in **Settings → Pages**.
 
 All paths are relative, so the app works both from a project sub-path and at the root of a custom domain.
