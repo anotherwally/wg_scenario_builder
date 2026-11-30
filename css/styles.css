@@ -558,9 +558,23 @@ details.full[open] > summary .chev { transform: rotate(180deg); }
 .player { padding: 12px; border-top: 6px solid var(--pc); }
 .player.p1 { --pc: var(--p1); }
 .player.p2 { --pc: var(--p2); }
+/* A pen icon beside the name says it can be edited; tapping it focuses the field. */
+.name-field { position: relative; }
+.name-edit {
+  position: absolute;
+  right: 0;
+  top: calc(50% - 1px);
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  color: var(--muted);
+  cursor: text;
+}
+.name-edit .icon { width: 16px; height: 16px; }
+.name-field:focus-within .name-edit { color: var(--pc); }
 .player .name {
   width: 100%;
-  padding: 4px 0;
+  padding: 4px 24px 4px 0;
   border: 0;
   border-bottom: 1px dashed var(--line);
   border-radius: 0;

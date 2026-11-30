@@ -369,7 +369,10 @@ function playerCard(p, i) {
   const n = i + 1;
   return `<article class="card player p${n}">
     <label class="sr-only" for="pname${i}">Player ${n} name</label>
-    <input id="pname${i}" class="name" data-player="${i}" value="${esc(p.name)}" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="done" spellcheck="false">
+    <div class="name-field">
+      <input id="pname${i}" class="name" data-player="${i}" value="${esc(p.name)}" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="done" spellcheck="false">
+      <label class="name-edit" for="pname${i}" aria-hidden="true">${icon('pen')}</label>
+    </div>
     <div class="vp" aria-live="polite"><span class="num">${p.vp}</span><span class="unit">${esc(unit)}</span></div>
     <div class="vp-btns">
       <button type="button" class="btn" data-action="score" data-p="${i}" data-d="-1" aria-label="Remove 1 ${esc(unit)} from ${esc(p.name)}">${icon('minus')}</button>
