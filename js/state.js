@@ -3,6 +3,7 @@
 
 const KEY = 'scenario-selector/v1';
 const VERSION = 1;
+export const THEMES = ['auto', 'light', 'dark'];
 
 export function newGame(players) {
   const source = players ?? [{ name: 'Player 1' }, { name: 'Player 2' }];
@@ -23,6 +24,7 @@ export function defaultState() {
     system: 'bolt-action',
     view: 'scenario',
     rulesMode: 'summary',
+    theme: 'auto', // 'auto' follows the device; 'light' or 'dark' overrides it
     sets: {}, // { [systemId]: setId } the scenario set chosen for each system
     picks: {}, // { [dataId]: { [categoryId]: optionId } }, one entry per loaded data file
     dismissed: {}, // { [dataId]: true } for dismissed draft notices
@@ -49,6 +51,7 @@ export function loadState() {
       ...base,
       ...saved,
       sets: isObject(saved.sets) ? saved.sets : {},
+      theme: THEMES.includes(saved.theme) ? saved.theme : 'auto',
       picks: isObject(saved.picks) ? saved.picks : {},
       dismissed: isObject(saved.dismissed) ? saved.dismissed : {},
       game,

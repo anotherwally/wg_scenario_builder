@@ -21,6 +21,8 @@ step and no server code, so it runs as-is on GitHub Pages.
   rulebook's roll-or-pick tables, easy to set up and tied to the rulebook. The **Commander's Compendium** is
   ten fixed tournament missions with nothing to roll, plus the Compendium's guidelines, optional rules,
   standard terrain and FAQ in the Rules tab. Each set remembers its own picks.
+- Pick **Auto**, **Light** or **Dark** under **Theme** in the burger menu. Auto follows the device's
+  setting; the choice is saved with the rest of the app state.
 - Player names, turn, VP and the log are saved in the browser's `localStorage` on the device. A reload,
   a closed tab or a locked phone won't lose the game. **New game** resets everything except the names.
 - Once loaded, the app works offline thanks to a service worker. You can add it to the home screen.
