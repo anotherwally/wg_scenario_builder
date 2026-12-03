@@ -300,6 +300,7 @@ function fullRules(key, full, label = 'Full rules') {
 
 function scenarioView() {
   const d = app.data;
+  const anyPicked = pickedOptions().length > 0;
   return `<section class="stack">
     <article class="card mission">
       <header class="card-head">
@@ -307,7 +308,10 @@ function scenarioView() {
           <p class="eyebrow">${esc(d.name)} · ${esc(d.edition ?? '')}</p>
           <h2>Battle scenario</h2>
         </div>
-        <button type="button" class="btn primary small" data-action="roll-all">${icon('dice')} Roll all</button>
+        <div class="head-actions">
+          <button type="button" class="btn small" data-action="reset-scenario" aria-label="Reset the scenario choices" ${anyPicked ? '' : 'disabled'}>${icon('reset')} Reset</button>
+          <button type="button" class="btn primary small" data-action="roll-all">${icon('dice')} Roll all</button>
+        </div>
       </header>
       ${mapHtml()}
       <ul class="picks">
@@ -727,6 +731,18 @@ const actions = {
     save();
     render();
     toast(`Rolled ${results.map((r) => r.n).join(' · ')}${rerolled.length ? ` (re-rolled ${rerolled[0]})` : ''}`);
+  },
+
+  // Clears this system's choices and dice results. The game (turn, scores, log)
+  // is left alone; that is what "New game" is for.
+  'reset-scenario': () => {
+    if (!pickedOptions().length) return;
+    if (!confirm('Reset the scenario? Your chosen options and dice results will be cleared.')) return;
+    app.state.picks[app.state.system] = {};
+    app.rolls = {};
+    save();
+    render();
+    toast('Scenario reset');
   },
 
   turn: ({ d }) => {

@@ -322,6 +322,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; }
 /* ---------- Scenario view ---------- */
 
 .mission .card-head { align-items: flex-start; }
+.head-actions { display: flex; flex: none; gap: 8px; }
 
 .map-fig { margin: 0 0 12px; }
 .map-fig svg { display: block; width: 100%; height: auto; }
