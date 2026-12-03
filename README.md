@@ -286,8 +286,9 @@ After changing which files exist, bump `CACHE` in `sw.js` and update its `CORE` 
 ## Offering PDFs for download
 
 The burger button at the top left opens a side menu with the scenario set switch (when the game system has
-several sets) and a link for each PDF. The button only appears when the current game system has several
-scenario sets, or when `data/systems.json` lists at least one PDF that applies to it.
+several sets), the Auto / Light / Dark theme switch and a link for each PDF. The button is always shown, because
+of the theme switch. The "Downloads" group only appears when `data/systems.json` lists at least one PDF that
+applies to the current game system.
 
 1. Put the PDF in `downloads/`. Only publish your own work here. `.gitignore` blocks `*.pdf` everywhere
    else on purpose (no rulebooks or other copyrighted material), with an exception for `downloads/`.

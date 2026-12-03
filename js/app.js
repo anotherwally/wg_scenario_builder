@@ -272,7 +272,7 @@ function renderMenu() {
   const setsHtml = sets.length ? `
     <p class="drawer-label" id="drawer-sets-label">Scenario set</p>
     <div class="drawer-sets" role="group" aria-labelledby="drawer-sets-label">${sets.map((s) => `
-      <button type="button" class="drawer-set" data-action="set" data-id="${esc(s.id)}" aria-pressed="${s.id === current}">
+      <button type="button" class="drawer-link drawer-set" data-action="set" data-id="${esc(s.id)}" aria-pressed="${s.id === current}">
         <span class="drawer-link-title">${esc(s.name)}</span>
         ${s.description ? `<span class="drawer-link-desc">${esc(s.description)}</span>` : ''}
       </button>`).join('')}
