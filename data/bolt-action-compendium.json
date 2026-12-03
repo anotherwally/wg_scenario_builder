@@ -1,0 +1,849 @@
+{
+  "schemaVersion": 1,
+  "id": "bolt-action-compendium",
+  "name": "Bolt Action",
+  "shortName": "BA",
+  "edition": "Third Edition",
+  "status": "verified",
+  "source": {
+    "book": "Commander's Compendium v1.01 by Bo Mortensen & David Hesselfeldt",
+    "pages": "4–24",
+    "verbatim": true
+  },
+  "table": { "width": 72, "height": 48, "label": "6' × 4' table" },
+  "emptyMapText": "Choose a mission",
+  "game": {
+    "turns": 6,
+    "extraTurn": {
+      "die": 6,
+      "on": 4,
+      "turns": 1,
+      "summary": "End of turn 6: roll a die. On 1–3 the game ends, on 4+ play turn 7."
+    }
+  },
+  "categories": [
+    {
+      "id": "mission",
+      "name": "Standard Missions",
+      "shortName": "Mission",
+      "icon": "flag",
+      "rollable": false,
+      "prompt": "Pick a mission. There is nothing to roll.",
+      "options": [
+        {
+          "id": "seek-and-destroy",
+          "name": "Seek & Destroy",
+          "page": 11,
+          "summary": "Destroy the enemy while preserving your own forces. 1 VP per enemy unit destroyed; a lead of 2 VP wins, otherwise it's a draw. Long edges, dice-in-bag, at least half your units in reserve.",
+          "full": [
+            "## Mission overview",
+            "- **Map:** Long edge",
+            "- **Deployment type:** Dice-in-bag",
+            "- **Reserves:** Must be at least 50%",
+            "## Setup",
+            "Both players roll a die. The highest scorer picks a long table edge to be their deployment zone, and then declares which of their units are being left in reserve (at least half, rounding up), while also declaring which units will infiltrate. The other player then does the same for their units.",
+            "Dice-in-bag for units not in reserve or infiltrating, and draw dice to setup units. When all units have been placed, players roll a die. Highest scorer places the first infiltrating unit, if any. The game can begin.",
+            "## Scenario special rules",
+            "- **Outflank:** Allowed",
+            "- **Infiltration:** Allowed",
+            "## Objective",
+            "The objective is simple – both sides must attempt to destroy the other, whilst preserving their own forces.",
+            "## Win conditions",
+            "You score 1 victory point for every enemy unit destroyed. At the end of the game, calculate the total. If one side has at least 2 points more than the other, they win. Otherwise, the game is a draw."
+          ],
+          "winMargin": 2,
+          "killVP": 1,
+          "scoring": [],
+          "diagram": {
+            "shapes": [
+              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
+              { "type": "rect", "side": "b", "x": 0, "y": 36, "w": 72, "h": 12 }
+            ],
+            "lines": [
+              { "x1": 0, "y1": 24, "x2": 72, "y2": 24, "label": "Table middle line" }
+            ],
+            "dims": [
+              { "x1": 60, "y1": 12, "x2": 60, "y2": 24, "label": "12\"" },
+              { "x1": 60, "y1": 24, "x2": 60, "y2": 36, "label": "12\"" }
+            ]
+          }
+        },
+        {
+          "id": "key-positions",
+          "name": "Key Positions",
+          "page": 12,
+          "summary": "Seven objectives go on the table. Capture and control as many as you can: whoever controls more at the end wins, otherwise it's a draw. Quarters, dice-in-bag, up to half in reserve.",
+          "full": [
+            "## Mission overview",
+            "- **Map:** Quarters",
+            "- **Deployment type:** Dice-in-bag",
+            "- **Reserves:** Allowed up to 50%",
+            "## Setup",
+            "Both players roll a die. Taking turns, with the highest scorer placing the first of 7 objectives, until all objectives have been placed. The objectives must be at least 6\" from the board edge and 12\" from each other.",
+            "Both players roll a die. The highest scorer picks a quarter to be their deployment zone, and then declares which of their units are being left in reserve, if any (maximum half, rounding up), while also declaring which units will infiltrate. The other player then does the same for their units.",
+            "Dice-in-bag for units not in reserve or infiltrating, and draw dice to setup units, always keeping at least 12\" away from the centre of the table. When all units have been placed, players roll a die. Highest scorer places the first infiltrating unit, if any, always keeping at least 12\" away from the centre of the table. The game can begin.",
+            "## Scenario special rules",
+            "- **Outflank:** Allowed",
+            "- **Infiltration:** Allowed",
+            "## Objective",
+            "The objective is to capture and control as many objectives as possible at the end of the game.",
+            "## Win conditions",
+            "At the end of the game calculate the number of objectives controlled by each player. The player with the most objectives, wins. If both players control the same number of objectives, the game is a draw."
+          ],
+          "scoreUnit": "Obj",
+          "winMargin": 1,
+          "scoring": [
+            { "label": "Objective captured", "points": 1 },
+            { "label": "Objective lost", "points": -1 }
+          ],
+          "diagram": {
+            "shapes": [
+              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 36, "h": 24 },
+              { "type": "rect", "side": "b", "x": 36, "y": 24, "w": 36, "h": 24 },
+              { "type": "circle", "side": "none", "cx": 36, "cy": 24, "r": 12 }
+            ],
+            "lines": [
+              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 },
+              { "x1": 36, "y1": 0, "x2": 36, "y2": 48 }
+            ],
+            "dims": [
+              { "x1": 36, "y1": 24, "x2": 44.49, "y2": 15.51, "label": "12\"" }
+            ]
+          }
+        },
+        {
+          "id": "breakthrough-long-edges",
+          "name": "Breakthrough (Long Edges)",
+          "page": 13,
+          "summary": "For a deployment roll of 1–3. Move as many units as you can off the enemy deployment zone edge (3 VP each) or into the enemy deployment zone (1 VP each). A lead of 2 VP wins. Up to half in reserve, first wave.",
+          "full": [
+            "**This is the version for a roll of 1–3 (Long Edge deployment). Roll 4–6 for Breakthrough (Quarters).**",
+            "## Mission overview",
+            "- **Map:** Roll to know (1-3: Long Edge, 4-6: Quarters)",
+            "- **Deployment type:** First Wave",
+            "- **Reserves:** Allowed up to 50%",
+            "## Setup",
+            "One player rolls a die. Result 1-3: Long Edge deployment. 4-6: Quarters deployment.",
+            "Both players roll a die. The highest scorer picks a long table edge / quarter to be their deployment zone, and then declares which of their units are being left in reserve, if any (maximum half, rounding up), while also declaring which units will infiltrate. The rest will form their first wave. The other player then does the same for their units. Both players roll a die. The highest scorer places the first infiltrator, if any, always keeping at least 12\" away from the centre of the table, if quarters deployment has been rolled.",
+            "The battle begins. During turn 1 both players must bring their first wave onto the table.",
+            "## Scenario special rules",
+            "- **Outflank:** No",
+            "- **Infiltration:** Allowed",
+            "## Objective",
+            "Both players must try to move as many of their units off the enemy deployment zone edges, or at least get into the enemy deployment zone.",
+            "## Win conditions",
+            "You score 3 points for each of your units that has moved off the enemy players deployment zone edge before the end of the game.",
+            "You also score 1 point for each of your units that is completely within the enemy deployment zone.",
+            "At the end of the game, calculate the total. If one side has at least 2 points more than the other, they win. Otherwise, the game is a draw."
+          ],
+          "winMargin": 2,
+          "scoring": [
+            { "label": "Unit moved off enemy DZE", "points": 3 },
+            { "label": "Unit in enemy zone at end", "points": 1 }
+          ],
+          "diagram": {
+            "shapes": [
+              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
+              { "type": "rect", "side": "b", "x": 0, "y": 36, "w": 72, "h": 12 }
+            ],
+            "lines": [
+              { "x1": 0, "y1": 24, "x2": 72, "y2": 24, "label": "Table middle line" }
+            ],
+            "dims": [
+              { "x1": 60, "y1": 12, "x2": 60, "y2": 24, "label": "12\"" },
+              { "x1": 60, "y1": 24, "x2": 60, "y2": 36, "label": "12\"" }
+            ]
+          }
+        },
+        {
+          "id": "breakthrough-quarters",
+          "name": "Breakthrough (Quarters)",
+          "page": 13,
+          "summary": "For a deployment roll of 4–6. Move as many units as you can off the enemy deployment zone edge (3 VP each) or into the enemy deployment zone (1 VP each). A lead of 2 VP wins. Up to half in reserve, first wave.",
+          "full": [
+            "**This is the version for a roll of 4–6 (Quarters deployment). Roll 1–3 for Breakthrough (Long Edges).**",
+            "## Mission overview",
+            "- **Map:** Roll to know (1-3: Long Edge, 4-6: Quarters)",
+            "- **Deployment type:** First Wave",
+            "- **Reserves:** Allowed up to 50%",
+            "## Setup",
+            "One player rolls a die. Result 1-3: Long Edge deployment. 4-6: Quarters deployment.",
+            "Both players roll a die. The highest scorer picks a long table edge / quarter to be their deployment zone, and then declares which of their units are being left in reserve, if any (maximum half, rounding up), while also declaring which units will infiltrate. The rest will form their first wave. The other player then does the same for their units. Both players roll a die. The highest scorer places the first infiltrator, if any, always keeping at least 12\" away from the centre of the table, if quarters deployment has been rolled.",
+            "The battle begins. During turn 1 both players must bring their first wave onto the table.",
+            "## Scenario special rules",
+            "- **Outflank:** No",
+            "- **Infiltration:** Allowed",
+            "## Objective",
+            "Both players must try to move as many of their units off the enemy deployment zone edges, or at least get into the enemy deployment zone.",
+            "## Win conditions",
+            "You score 3 points for each of your units that has moved off the enemy players deployment zone edge before the end of the game.",
+            "You also score 1 point for each of your units that is completely within the enemy deployment zone.",
+            "At the end of the game, calculate the total. If one side has at least 2 points more than the other, they win. Otherwise, the game is a draw."
+          ],
+          "winMargin": 2,
+          "scoring": [
+            { "label": "Unit moved off enemy DZE", "points": 3 },
+            { "label": "Unit in enemy zone at end", "points": 1 }
+          ],
+          "diagram": {
+            "shapes": [
+              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 36, "h": 24 },
+              { "type": "rect", "side": "b", "x": 36, "y": 24, "w": 36, "h": 24 },
+              { "type": "circle", "side": "none", "cx": 36, "cy": 24, "r": 12 }
+            ],
+            "lines": [
+              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 },
+              { "x1": 36, "y1": 0, "x2": 36, "y2": 48 }
+            ],
+            "dims": [
+              { "x1": 36, "y1": 24, "x2": 44.49, "y2": 15.51, "label": "12\"" }
+            ]
+          }
+        },
+        {
+          "id": "sectors",
+          "name": "Sectors",
+          "page": 14,
+          "summary": "Capture the enemy's table quarter and damage their forces. 3 VP per unit completely in the enemy zone, 1 VP per unit completely in a neutral zone, 1 VP per enemy unit destroyed. A lead of 2 VP wins. Quarters, dice-in-bag, at least half in reserve.",
+          "full": [
+            "## Mission overview",
+            "- **Map:** Quarters",
+            "- **Deployment type:** Dice-in-bag",
+            "- **Reserves:** Must be at least 50%",
+            "## Setup",
+            "Both players roll a die. The highest scorer picks a quarter to be their deployment zone, and then declares which of their units are being left in reserve (at least half, rounding up) while also declaring which units will infiltrate. The other player then does the same for their units. Both players roll a die. The highest scorer places the first infiltrator, if any, always keeping at least 12\" away from the centre of the table, **and your own table half**.",
+            "Dice-in-bag for units not in reserve and draw dice to setup units, always keeping at least 12\" away from the centre of the table. When all units have been placed, the game can begin.",
+            "## Scenario special rules",
+            "- **Outflank:** No",
+            "- **Infiltration:** Allowed (special)",
+            "## Objective",
+            "The objective is to capture the enemy's table quarter and damage their forces.",
+            "## Win conditions",
+            "At the end of the game, you score 3 points for each of your units that is completely within the enemy deployment zone.",
+            "You also score 1 point for each of your units that is completely within either of the neutral zones.",
+            "Lastly, you score 1 victory point for every enemy unit destroyed. At the end of the game, calculate the total. If one side has at least 2 points more than the other, they win. Otherwise, the game is a draw."
+          ],
+          "winMargin": 2,
+          "killVP": 1,
+          "scoring": [
+            { "label": "Unit in enemy zone", "points": 3 },
+            { "label": "Unit in a neutral zone", "points": 1 }
+          ],
+          "diagram": {
+            "shapes": [
+              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 36, "h": 24 },
+              { "type": "rect", "side": "b", "x": 36, "y": 24, "w": 36, "h": 24 },
+              { "type": "rect", "side": "none", "x": 36, "y": 0, "w": 36, "h": 24, "label": "Neutral zone", "labelAt": [54, 8] },
+              { "type": "rect", "side": "none", "x": 0, "y": 24, "w": 36, "h": 24, "label": "Neutral zone", "labelAt": [18, 40] },
+              { "type": "circle", "side": "none", "cx": 36, "cy": 24, "r": 12 }
+            ],
+            "lines": [
+              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 },
+              { "x1": 36, "y1": 0, "x2": 36, "y2": 48 }
+            ],
+            "dims": [
+              { "x1": 36, "y1": 24, "x2": 44.49, "y2": 15.51, "label": "12\"" }
+            ]
+          }
+        },
+        {
+          "id": "pin-grid",
+          "name": "Pin Grid",
+          "page": 15,
+          "summary": "Nine objectives in a grid. From round 2, at the end of each round, 3 VP per objective you control, then that objective is removed for good. 1 VP per enemy unit destroyed. A lead of 2 VP wins. Long edges, first wave, up to half in reserve.",
+          "full": [
+            "## Mission overview",
+            "- **Map:** Long edge",
+            "- **Deployment type:** First Wave",
+            "- **Reserves:** Allowed up to 50%",
+            "## Setup",
+            "Place the 9 objectives as indicated on the map. If an objective cannot be placed on the indicated point, move it to the nearest viable point while staying on the long line.",
+            "Both players roll a die. The highest scorer picks a long edge to be their deployment zone, and then declares which of their units are being left in reserve, if any (maximum half, rounding up). The rest will form their first wave. The other player then does the same for their units.",
+            "The battle begins. During turn 1 both players must bring their first wave onto the table.",
+            "## Scenario special rules",
+            "- **Outflank:** No",
+            "- **Infiltration:** No",
+            "## Objective",
+            "The objective is to capture as many objectives as possible and damage enemy forces.",
+            "## Win conditions",
+            "Starting from round 2, at the end of each round, you score 3 points for each objective you control, after which, the objective is permanently removed from the game.",
+            "You score 1 victory point for every enemy unit destroyed. At the end of the game, calculate the total. If one side has at least 2 points more than the other, they win. Otherwise, the game is a draw."
+          ],
+          "winMargin": 2,
+          "killVP": 1,
+          "scoring": [
+            { "label": "Objective controlled (end of round)", "points": 3 }
+          ],
+          "markers": [
+            { "x": 18, "y": 12 }, { "x": 36, "y": 12 }, { "x": 54, "y": 12 },
+            { "x": 18, "y": 24 }, { "x": 36, "y": 24 }, { "x": 54, "y": 24 },
+            { "x": 18, "y": 36 }, { "x": 36, "y": 36 }, { "x": 54, "y": 36 }
+          ],
+          "diagram": {
+            "shapes": [
+              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
+              { "type": "rect", "side": "b", "x": 0, "y": 36, "w": 72, "h": 12 }
+            ],
+            "lines": [
+              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 }
+            ],
+            "dims": [
+              { "x1": 66, "y1": 12, "x2": 66, "y2": 24, "label": "12\"" },
+              { "x1": 66, "y1": 24, "x2": 66, "y2": 36, "label": "12\"" },
+              { "x1": 0, "y1": 30, "x2": 18, "y2": 30, "label": "18\"" }
+            ]
+          }
+        },
+        {
+          "id": "tick-tack-toe",
+          "name": "Tick-tack-toe",
+          "page": 16,
+          "summary": "Nine objectives in a grid, plus six smoke bombardments. From round 2, at the end of each round, 3 VP per 3-in-a-line of objectives you control (diagonals count). 1 VP per 2 enemy units destroyed. A lead of 2 VP wins. Long edges, first wave, at least half in reserve.",
+          "full": [
+            "## Mission overview",
+            "- **Map:** Long edge",
+            "- **Deployment type:** First Wave",
+            "- **Reserves:** Must be at least 50%",
+            "## Setup",
+            "Place the 9 objectives as indicated on the map. If an objective cannot be placed on the indicated point, move it to the nearest viable point while staying on the long line.",
+            "Both players roll a die. Taking turns, with the highest scorer placing the first of 6 smoke bombardments (5\" template), until all smoke templates have been placed. The templates must be at least 6\" from the board edge and 1\" from each other. The smoke clears at the end of turn 1.",
+            "Both players roll a die. The highest scorer picks a long table edge to be their deployment zone, and then declares which of their units are being left in reserve (at least half, rounding up). The rest will form their first wave. The other player then does the same for their units.",
+            "The battle begins. During turn 1 both players must bring their first wave onto the table.",
+            "## Scenario special rules",
+            "- **Outflank:** Allowed",
+            "- **Infiltration:** No",
+            "## Objective",
+            "The objective is to capture objectives \"3-in-a-line\" (diagonal also counts) and damage enemy forces.",
+            "## Win conditions",
+            "Starting from round 2, at the end of each round, you score 3 points for each \"3-in-a-row\" objectives you control.",
+            "You score 1 victory point for every 2 enemy units destroyed (rounding down). At the end of the game, calculate the total. If one side has at least 2 points more than the other, they win. Otherwise, the game is a draw."
+          ],
+          "winMargin": 2,
+          "killVP": 1,
+          "killsPerVP": 2,
+          "scoring": [
+            { "label": "3-in-a-line controlled (end of round)", "points": 3 }
+          ],
+          "markers": [
+            { "x": 18, "y": 12 }, { "x": 36, "y": 12 }, { "x": 54, "y": 12 },
+            { "x": 18, "y": 24 }, { "x": 36, "y": 24 }, { "x": 54, "y": 24 },
+            { "x": 18, "y": 36 }, { "x": 36, "y": 36 }, { "x": 54, "y": 36 }
+          ],
+          "diagram": {
+            "shapes": [
+              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
+              { "type": "rect", "side": "b", "x": 0, "y": 36, "w": 72, "h": 12 }
+            ],
+            "lines": [
+              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 }
+            ],
+            "dims": [
+              { "x1": 66, "y1": 12, "x2": 66, "y2": 24, "label": "12\"" },
+              { "x1": 66, "y1": 24, "x2": 66, "y2": 36, "label": "12\"" },
+              { "x1": 0, "y1": 30, "x2": 18, "y2": 30, "label": "18\"" }
+            ]
+          }
+        },
+        {
+          "id": "timely-objectives",
+          "name": "Timely Objectives",
+          "page": 17,
+          "summary": "Three objectives on the centre line. From round 2, at the end of each round, 1 VP per objective you control. A lead of 2 VP wins. Long edges, dice-in-bag, up to half in reserve.",
+          "full": [
+            "## Mission overview",
+            "- **Map:** Long edge",
+            "- **Deployment type:** Dice-in-bag",
+            "- **Reserves:** Allowed up to 50%",
+            "## Setup",
+            "Both players roll a die. Taking turns, with the highest scorer placing the first of 3 objectives on the centre line, until all objectives have been placed. The objectives must be at least 6\" from the board edge and 12\" from each other.",
+            "Both players roll a die. The highest scorer picks a long table edge to be their deployment zone, and then declares which of their units are being left in reserve, if any (maximum half, rounding up). The other player then does the same for their units.",
+            "Dice-in-bag for units not in reserve and draw dice to setup units. The game can begin.",
+            "## Scenario special rules",
+            "- **Outflank:** Allowed",
+            "- **Infiltration:** No",
+            "## Objective",
+            "The objective is to capture objectives and hold the centreline objectives.",
+            "## Win conditions",
+            "Starting from round 2, at the end of each round, you score 1 point for each objective you control.",
+            "At the end of the game, calculate the total. If one side has at least 2 points more than the other, they win. Otherwise, the game is a draw."
+          ],
+          "winMargin": 2,
+          "scoring": [
+            { "label": "Objective controlled (end of round)", "points": 1 }
+          ],
+          "diagram": {
+            "shapes": [
+              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
+              { "type": "rect", "side": "b", "x": 0, "y": 36, "w": 72, "h": 12 }
+            ],
+            "lines": [
+              { "x1": 0, "y1": 24, "x2": 72, "y2": 24, "label": "Table middle line" }
+            ],
+            "dims": [
+              { "x1": 60, "y1": 12, "x2": 60, "y2": 24, "label": "12\"" },
+              { "x1": 60, "y1": 24, "x2": 60, "y2": 36, "label": "12\"" }
+            ]
+          }
+        },
+        {
+          "id": "heartbreak-ridge",
+          "name": "Heartbreak Ridge",
+          "page": 18,
+          "summary": "One objective in the centre and one in each player's own zone. At the end of the game: your home objective 1 VP, the centre 5 VP, the enemy's 10 VP, plus 1 VP per enemy unit destroyed. A lead of 2 VP wins. Quarters, dice-in-bag, up to half in reserve.",
+          "full": [
+            "## Mission overview",
+            "- **Map:** Quarters",
+            "- **Deployment type:** Dice-in-bag",
+            "- **Reserves:** Allowed up to 50%",
+            "## Setup",
+            "Place 1 objective in the centre. Both players roll a die. The highest scorer picks a quarter to be their deployment zone, and then declares which of their units are being left in reserve, if any (maximum half, rounding up). The other player then does the same for their units. The first player then places an objective in their own deployment zone, at least 6\" from the board edge and 12\" from the centre objective, followed by the other player.",
+            "Dice-in-bag for units not in reserve, and draw dice to setup units, always keeping at least 12\" away from the centre of the table. The game can begin.",
+            "## Scenario special rules",
+            "- **Outflank:** Allowed",
+            "- **Infiltration:** No",
+            "## Objective",
+            "The objective is to capture and control as many objectives as possible at the end of the game.",
+            "## Win conditions",
+            "At the end of the game, capturing objectives provide the following points:",
+            "- Own, home objective: 1 pt",
+            "- Centre objective: 5 pts",
+            "- Enemy objective: 10 pts",
+            "You score 1 victory point for every enemy unit destroyed. At the end of the game, calculate the total. If one side has at least 2 points more than the other, they win. Otherwise, the game is a draw."
+          ],
+          "winMargin": 2,
+          "killVP": 1,
+          "scoring": [
+            { "label": "Own home objective", "points": 1 },
+            { "label": "Centre objective", "points": 5 },
+            { "label": "Enemy objective", "points": 10 }
+          ],
+          "markers": [
+            { "x": 36, "y": 24, "label": "Centre" }
+          ],
+          "diagram": {
+            "shapes": [
+              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 36, "h": 24 },
+              { "type": "rect", "side": "b", "x": 36, "y": 24, "w": 36, "h": 24 },
+              { "type": "circle", "side": "none", "cx": 36, "cy": 24, "r": 12 }
+            ],
+            "lines": [
+              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 },
+              { "x1": 36, "y1": 0, "x2": 36, "y2": 48 }
+            ],
+            "dims": [
+              { "x1": 36, "y1": 24, "x2": 44.49, "y2": 15.51, "label": "12\"" }
+            ]
+          }
+        },
+        {
+          "id": "shifting-priorities",
+          "name": "Shifting Priorities",
+          "page": 19,
+          "summary": "Four objectives on the centre line. From round 2, at the end of each round, 1 VP per objective you control, then the enemy moves each scored objective 6\". A lead of 2 VP wins. Long edges, first wave, at least half in reserve.",
+          "full": [
+            "## Mission overview",
+            "- **Map:** Long edge",
+            "- **Deployment type:** First Wave",
+            "- **Reserves:** Must be at least 50%",
+            "## Setup",
+            "Place the 4 objectives as indicated on the map. If an objective cannot be placed on the indicated point, move it to the nearest viable point while staying on the long line.",
+            "Both players roll a die. The highest scorer picks a long edge to be their deployment zone, and then declares which of their units are being left in reserve (at least half, rounding up). The rest will form their first wave. The other player then does the same for their units.",
+            "The battle begins. During turn 1 both players must bring their first wave onto the table.",
+            "## Scenario special rules",
+            "- **Outflank:** No",
+            "- **Infiltration:** No",
+            "## Objective",
+            "The objective is to capture as many objectives as possible and damage enemy forces.",
+            "## Win conditions",
+            "Starting from round 2, at the end of each round, you score 1 point for each objective you control. After an objective has been scored, the enemy must then move the scored objective 6\" in any direction, as long as the new location is viable (not into impassable terrain). Do this at the end of each round, for each objective scored, starting with the player who won the roll off for picking side, and then alternating.",
+            "At the end of the game, calculate the total. If one side has at least 2 points more than the other, they win. Otherwise, the game is a draw."
+          ],
+          "winMargin": 2,
+          "scoring": [
+            { "label": "Objective controlled (end of round)", "points": 1 }
+          ],
+          "markers": [
+            { "x": 9, "y": 24 }, { "x": 27, "y": 24 }, { "x": 45, "y": 24 }, { "x": 63, "y": 24 }
+          ],
+          "diagram": {
+            "shapes": [
+              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
+              { "type": "rect", "side": "b", "x": 0, "y": 36, "w": 72, "h": 12 }
+            ],
+            "lines": [
+              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 }
+            ],
+            "dims": [
+              { "x1": 14, "y1": 12, "x2": 14, "y2": 24, "label": "12\"" },
+              { "x1": 14, "y1": 24, "x2": 14, "y2": 36, "label": "12\"" },
+              { "x1": 45, "y1": 29, "x2": 63, "y2": 29, "label": "18\"" },
+              { "x1": 63, "y1": 19, "x2": 72, "y2": 19, "label": "9\"" }
+            ]
+          }
+        },
+        {
+          "id": "secret-missions",
+          "name": "Secret Missions",
+          "page": 20,
+          "summary": "Each player secretly keeps 2 of 3 drawn Secret Mission cards. 3 VP per completed Secret Mission (each only once), 1 VP per centre objective you control. A lead of 2 VP wins. Long edges, first wave, up to half in reserve.",
+          "full": [
+            "## Mission overview",
+            "- **Map:** Long edge",
+            "- **Deployment type:** First Wave",
+            "- **Reserves:** Allowed up to 50%",
+            "## Setup",
+            "Place 3 objectives on the centre line as shown on the map. One in the centre, and the other two 18\" away to each side.",
+            "Both players draw 3 random missions from their secret missions deck. Each player secretly chooses 2 missions discarding the rest.",
+            "Both players roll a die. The highest scorer picks a long table edge to be their deployment zone, and then declares which of their units are being left in reserve, if any (maximum half, rounding up), while also declaring which units will infiltrate. The rest will form their first wave. The other player then does the same for their units.",
+            "Both players then place an objective 12\" from their opponents deployment zone edge, as shown on the map.",
+            "Both players roll a die. The highest scorer places the first infiltrator, if any.",
+            "The battle begins. During turn 1 both players must bring their first wave onto the table.",
+            "## Scenario special rules",
+            "- **Outflank:** Allowed",
+            "- **Infiltration:** Allowed",
+            "## Objective",
+            "Both players must try to move as many of their units off the enemy deployment zone edges, or at least get into the enemy deployment zone.",
+            "## Win conditions",
+            "You score 3 points for each completed Secret Mission before the end of the game. Each Secret Mission can only be scored once.",
+            "You also score 1 point for each of the centre objectives you control.",
+            "At the end of the game, calculate the total. If one side has at least 2 points more than the other, they win. Otherwise, the game is a draw.",
+            "## Secret Missions cards (p. 21)",
+            "- **Advance Under Cover:** Score this mission when you fire and hit with smoke fired from a non-vehicle unit within 6\" of the enemy deployment zone edge.",
+            "- **Attrition:** Score this mission when you at any point during the game have 3+ more kill points.",
+            "- **Blitz:** Score this mission when you move a vehicle out of the board via the enemy deployment zone edge, before turn 4.",
+            "- **Intel:** Score this mission when one of your Platoon Commanders, or your Company Commander, touches the objective in the enemy deployment zone.",
+            "- **Set Demo Charges:** Score this mission when your engineer unit touches the objective in the enemy deployment zone.",
+            "- **War Crimes:** Score this mission as soon as you win a close quarters battle against an infantry unit."
+          ],
+          "winMargin": 2,
+          "scoring": [
+            { "label": "Secret mission completed", "points": 3 },
+            { "label": "Centre objective controlled", "points": 1 }
+          ],
+          "markers": [
+            { "x": 18, "y": 24 }, { "x": 36, "y": 24 }, { "x": 54, "y": 24 }
+          ],
+          "diagram": {
+            "shapes": [
+              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
+              { "type": "rect", "side": "b", "x": 0, "y": 36, "w": 72, "h": 12 }
+            ],
+            "lines": [
+              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 },
+              { "x1": 12, "y1": 12, "x2": 60, "y2": 12, "label": "Place objective" },
+              { "x1": 12, "y1": 36, "x2": 60, "y2": 36, "label": "Place objective" }
+            ],
+            "dims": [
+              { "x1": 36, "y1": 29, "x2": 54, "y2": 29, "label": "18\"" },
+              { "x1": 66, "y1": 36, "x2": 66, "y2": 48, "label": "12\"" }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "general": [
+    {
+      "id": "about",
+      "group": "About this compendium",
+      "name": "About this compendium",
+      "icon": "book",
+      "page": 4,
+      "summary": "Tools for tournament play, not mandates: use what suits you and leave the rest. By Bo Mortensen & David Hesselfeldt, version 1.01 (March 2025).",
+      "full": [
+        "Welcome to the Commander's Compendium: A Tactical Collection of Guidelines, Optional Rulings, and Missions. This pack has been assembled by Bo and David as a dynamic resource for tournament play, designed to balance the game and refine your army builds. Within these pages, you will find a variety of suggestions aimed at promoting fair and competitive play while encouraging innovative strategies on the battlefield.",
+        "Keep in mind, these rules are not mandates. They are simply tools for you to consider. Select those that enhance your style and leave behind what does not fit your approach. The intention is to provide flexibility, so you can tailor your tournament experience to best suit your tactical vision while still maintaining the balance and spirit of the competition.",
+        "Dive in, experiment with the options, and let this pack serve as an additional layer of strategic depth—empowering you to shape a more dynamic and engaging battlefield narrative.",
+        "## How to use this compendium",
+        "This compendium is designed as a comprehensive resource for building your own tournament pack. Feel free to copy, adapt, and integrate any of the content provided here into your own documents. Each section—from guidelines for orderly play to optional rules changes and standardized missions—has been crafted to enhance your tournament experience.",
+        "## Credits",
+        "- **Written by:** Bo Mortensen & David Hesselfeldt",
+        "- **Edited by:** David Hesselfeldt",
+        "- **Cover art by:** Leonardo.ai & David Hesselfeldt",
+        "- **Maps, cards, and tables by:** David Hesselfeldt",
+        "- **Play testers:** Torben Davidsen, Aaron Kamakawiwoole, Randy Atchley, Alex Azzopardi, Johan Galea, Kyle Soliz, Ross Davis, Derrick Moonova, Thomas Yaudas, Dennis \"Matt Varnish\", Johan Rijsdijk, Gus Lunniss, Michael Dwyer, Peter Parker, \"lordybarbo\", Francois Beaussier, Julian Hughes, Scott Gregory, Kraig Marsh, Bob Rioux, Pim Boh, Maciek Wawer"
+      ]
+    },
+    {
+      "id": "missions-intro",
+      "group": "About this compendium",
+      "name": "Why standard missions",
+      "icon": "flag",
+      "page": 10,
+      "summary": "Ten fixed missions for tournaments, instead of rolling on the v3 table, which can give illogical or impossible scenarios.",
+      "full": [
+        "Welcome to our Standardized Missions collection. These missions have been meticulously crafted to ensure they are fully playable in tournament settings—sidestepping the pitfalls of the v3 rolling on a table method that can sometimes yield illogical or impossible scenarios. By offering a fixed set of balanced and strategic missions, we provide a consistent framework that challenges players while preserving fairness and clarity on the battlefield. Whether you are a seasoned veteran or a newcomer, these standardized missions are designed to deliver a dependable and engaging competitive experience.",
+        "## Mission overview",
+        "- **Seek & Destroy:** Long edge · Dice-in-bag · Reserves must be at least 50% · Outflank allowed · Infiltration allowed",
+        "- **Key Positions:** Quarters · Dice-in-bag · Reserves up to 50% · Outflank allowed · Infiltration allowed",
+        "- **Breakthrough:** Roll to know (1-3 Long Edge, 4-6 Quarters) · First Wave · Reserves up to 50% · No outflank · Infiltration allowed",
+        "- **Sectors:** Quarters · Dice-in-bag · Reserves must be at least 50% · No outflank · Infiltration allowed (special)",
+        "- **Pin Grid:** Long edge · First Wave · Reserves up to 50% · No outflank · No infiltration",
+        "- **Tick-tack-toe:** Long edge · First Wave · Reserves must be at least 50% · Outflank allowed · No infiltration",
+        "- **Timely Objectives:** Long edge · Dice-in-bag · Reserves up to 50% · Outflank allowed · No infiltration",
+        "- **Heartbreak Ridge:** Quarters · Dice-in-bag · Reserves up to 50% · Outflank allowed · No infiltration",
+        "- **Shifting Priorities:** Long edge · First Wave · Reserves must be at least 50% · No outflank · No infiltration",
+        "- **Secret Missions:** Long edge · First Wave · Reserves up to 50% · Outflank allowed · Infiltration allowed"
+      ]
+    },
+    {
+      "id": "guidelines",
+      "group": "Guidelines for Orderly Play",
+      "name": "Guidelines for Orderly Play",
+      "icon": "info",
+      "page": 5,
+      "summary": "Time caps, order dice caps, platoon caps and unit restrictions, to keep tournament games smooth and balanced.",
+      "full": [
+        "Drawing on years of experience as both a competitor in local and international tournaments and as a tournament organizer for diverse events, we have crafted these guidelines to ensure a smooth and balanced experience for all players. Over time, we have seen firsthand how unchecked elements of the game—whether it is an overabundance of order dice, too many platoons, or excessive unit deployments—can disrupt gameplay and detract from the overall experience.",
+        "These parameters, including time caps, order dice caps, platoon limits, and unit restrictions, have been designed to mitigate those issues. They serve to prevent what might feel like a \"broken\" game, where certain strategies can overwhelm others, thereby preserving the strategic depth and fairness that make our tournaments engaging and enjoyable for everyone."
+      ]
+    },
+    {
+      "id": "time-cap",
+      "group": "Guidelines for Orderly Play",
+      "name": "Time cap",
+      "icon": "clock",
+      "page": 5,
+      "summary": "400–500 pts: 1 h 15 min · 600–800: 1 h 45 min · 900–1100: 2–2½ h · 1100–1250: 2½–3 h · 1300+: 3½+ h. When time runs out the TO announces \"Last Dice has been drawn.\"",
+      "full": [
+        "The following recommended time caps have been crafted from years of tournament experience to keep game days running smoothly. They are designed to set a proper pace when managing events with many players, even if that means some games might not reach a natural conclusion within the allotted time. We recognize that these durations may feel a bit tight for some, but they are essential for framing a schedule that works for a large, diverse field. For single, standalone games, however, the focus should remain on playing until the game is complete, regardless of the time it takes.",
+        "## Recommended time caps",
+        "- **400 – 500 points:** 1 hour and 15 min.",
+        "- **600 – 800 points:** 1 hour and 45 min.",
+        "- **900 – 1100 points:** 2 – 2½ hours",
+        "- **1100 – 1250 points:** 2½ - 3 hours",
+        "- **1300+:** 3½ + hours",
+        "## Ending the game as a Tournament Organizer",
+        "- When the time runs out, the TO announces, \"Last Dice has been drawn.\"",
+        "- Players must complete the dice activation in which they are currently engaged.",
+        "- No further dice may be drawn after this activation.",
+        "- Once the activation is completed, proceed immediately to the end-of-turn sequence to conclude the game."
+      ]
+    },
+    {
+      "id": "dice-cap",
+      "group": "Guidelines for Orderly Play",
+      "name": "Dice cap",
+      "icon": "dice",
+      "page": 6,
+      "summary": "400–500 pts: 12 OD · 600–800: 16 OD · 900–1100: 24 OD · 1100–1250: 26 OD · 1300+: no limit.",
+      "full": [
+        "Our dice cap guidelines serve two primary purposes. Firstly, they help ensure that each game can be concluded within the allotted time—too many dice can extend gameplay and disrupt the tournament schedule. Secondly, an overabundance of order dice often creates an imbalance that can undermine the overall player experience without statistically boosting your chances of winning. By setting a limit, we aim to promote a smoother, fairer, and more engaging competitive environment for everyone.",
+        "## Recommended order dice caps",
+        "- **400 – 500 points:** 12 OD",
+        "- **600 – 800 points:** 16 OD",
+        "- **900 – 1100 points:** 24 OD",
+        "- **1100 – 1250 points:** 26 OD",
+        "- **1300+:** No limit"
+      ]
+    },
+    {
+      "id": "platoon-cap",
+      "group": "Guidelines for Orderly Play",
+      "name": "Platoon cap",
+      "icon": "flag",
+      "page": 6,
+      "summary": "400–500 pts: max 2 platoons · 600–800: max 3 · 900–1100: max 4 · 1100–1250: max 5 · 1300+: no limit.",
+      "full": [
+        "Our platoon cap guidelines are designed to prevent some of the most spammy and potentially game-breaking list types that can arise within the v3 force selection. When force selection is left entirely open, it often leads to overwhelming and unbalanced lists that detract from the overall player experience. By implementing platoon caps, we aim to foster a more strategic and varied battlefield where tactical decisions matter and every engagement remains competitive.",
+        "## Recommended platoon caps",
+        "- **400 – 500 points:** Max 2 platoons",
+        "- **600 – 800 points:** Max 3 platoons",
+        "- **900 – 1100 points:** Max 4 platoons",
+        "- **1100 – 1250 points:** Max 5 platoons",
+        "- **1300+:** No limit"
+      ]
+    },
+    {
+      "id": "unit-restrictions",
+      "group": "Guidelines for Orderly Play",
+      "name": "Unit restrictions",
+      "icon": "crosshair",
+      "page": 7,
+      "summary": "Max 1 observer · max 1 MLRS armed unit · max 1 light mortar unit per rifle platoon · artillery, heavy weapon and armoured platoons get only 2 slots per type.",
+      "full": [
+        "Our unit restrictions are in place to prevent certain choices from overwhelming the battlefield. By capping the number of specific units, we aim to avoid scenarios where game-breaking tactics emerge and detract from the enjoyment of opponents. These limits ensure that gameplay remains both balanced and engaging, preserving a competitive environment where strategy and skill take centre stage.",
+        "## Limited support!",
+        "There are limited amounts of artillery and air-support. You can bring a maximum of 1 observer.",
+        "## Rockets to the rear!",
+        "Rocket artillery does not belong on the front lines. You can bring a maximum of 1 MLRS armed unit.",
+        "## Light Mortars are few",
+        "There are limited amounts of frontline, mortar trained troops. You can bring a maximum of 1 light mortar unit in each rifle platoon.",
+        "## Boots in the mud!",
+        "There is only so much support for the grunts on the frontlines.",
+        "- Artillery platoons only have 2 slots for artillery guns of any type.",
+        "- Heavy weapon platoons only have 2 slots per type (not 3). (e.g. max 2 mortars + max 2 hmg/mmg + 2 anti-tank weapons (National rules that expand this capacity, such as Soviet and Japan still apply))",
+        "- Armoured platoons only have 2 slots for vehicles."
+      ]
+    },
+    {
+      "id": "optional-intro",
+      "group": "Optional Rules Changes",
+      "name": "Optional Rules Changes",
+      "icon": "info",
+      "page": 8,
+      "summary": "Adjustments that diverge from the official v3 rulebook. Use only the ones you and your opponent agree on.",
+      "full": [
+        "In this section, you will find a series of adjustments that diverge from the official v3 rulebook. These changes have been introduced to address rules that, in our experience, can be either overly powerful or unduly detrimental to both gameplay and player enjoyment. By rebalancing these aspects, our goal is to foster a more competitive, fair, and engaging tournament environment. We invite you to consider these modifications as tools to enhance the overall playing experience, ensuring that every engagement is both challenging and fun."
+      ]
+    },
+    {
+      "id": "officer-downgrade",
+      "group": "Optional Rules Changes",
+      "name": "Officer Downgrade",
+      "icon": "flag",
+      "page": 8,
+      "summary": "Platoon commanders: +1 morale, snap-to 2 units. Company commanders: +2 morale, snap-to 4 units. Command vehicle: +1 morale to vehicles, snap-to 1 vehicle unit only.",
+      "full": [
+        "Platoon commanders grant +1 morale and can snap-to 2 units.",
+        "Company commanders grant +2 morale and can snap-to 4 units.",
+        "Command vehicle grants +1 morale to vehicles and can snap-to 1 vehicle unit only."
+      ]
+    },
+    {
+      "id": "enhanced-assaults",
+      "group": "Optional Rules Changes",
+      "name": "Enhanced Assaults",
+      "icon": "crosshair",
+      "page": 8,
+      "summary": "Assaulters strike first against defenders that are down and in the open (both needed). A unit that would get a defended obstacle but is down fights simultaneously.",
+      "full": [
+        "Assaulters strike first against defenders that are down and in the open (both conditions need to be met). If a unit would normally get defended obstacle, but are down, the fight is simultaneous."
+      ]
+    },
+    {
+      "id": "terrain-edges-matter",
+      "group": "Optional Rules Changes",
+      "name": "Terrain Edges Matter",
+      "icon": "map",
+      "page": 8,
+      "summary": "To shoot out of area terrain without the target getting cover, your base must touch the terrain edge, and the enemy may then assault from further away at normal run speed.",
+      "full": [
+        "Area terrain has an edge for a reason! If you want to shoot out of area terrain without the target getting cover, then your base has to touch the terrain edge AND the enemy may assault you from further away, using their normal run speed, as they can reach you without crossing rough ground."
+      ]
+    },
+    {
+      "id": "board-edges-dont-matter",
+      "group": "Optional Rules Changes",
+      "name": "Board Edges don't Matter",
+      "icon": "map",
+      "page": 8,
+      "summary": "A unit that fails an order or morale test and would touch the board edge stops there. It stays in the game and keeps its pins.",
+      "full": [
+        "If a unit fails an order or morale test, and as a result would move and touch the board edge, they stop at their movement at the board edge, thus staying in the game, but keeping any pins."
+      ]
+    },
+    {
+      "id": "wag-the-dog",
+      "group": "Optional Rules Changes",
+      "name": "Wag the Dog!",
+      "icon": "crosshair",
+      "page": 8,
+      "summary": "A dog mine's target may take a morale test. If passed, it treats the dog as an assault instead of a shot, so it can use defensive fire if the dog is launched from more than 6\" away.",
+      "full": [
+        "The target of a dog mine may take a morale test. If successful, they may treat the dog mine(s) as an assault instead of a shot. Meaning that they may use defensive fire if the dog is launched from further than 6 inches away, and if the target is eligible to use defensive fire. The dog counts as a single model of the veterancy level of the dog mine-team. Only the dog(s) is the target of the defensive fire.",
+        "If the target is on ambush, it may flip the ambush dice to fire to immediately pass the morale test needed to use defensive fire on the dog."
+      ]
+    },
+    {
+      "id": "observers-not-scouts",
+      "group": "Optional Rules Changes",
+      "name": "Observers, Not Scouts",
+      "icon": "target",
+      "page": 9,
+      "summary": "Forward Observers of any kind do not have the Infiltrator special rule.",
+      "full": [
+        "Forward Observers of any kind do not have the Infiltrator special rule."
+      ]
+    },
+    {
+      "id": "scouts-not-assassins",
+      "group": "Optional Rules Changes",
+      "name": "Scouts, Not Assassins",
+      "icon": "deploy",
+      "page": 9,
+      "summary": "Infiltrators may be placed anywhere on the board, but more than 12\" from the enemy DZE.",
+      "full": [
+        "The infiltrator special rule allows you to place the unit anywhere on the board, but more than 12 inches of the enemy DZE."
+      ]
+    },
+    {
+      "id": "snipers-choose-targets",
+      "group": "Optional Rules Changes",
+      "name": "Snipers choose their targets",
+      "icon": "crosshair",
+      "page": 9,
+      "summary": "Snipers may choose any viable target in the unit they hit, not just the NCO.",
+      "full": [
+        "Snipers may choose any viable target in the unit they hit, not just the NCO."
+      ]
+    },
+    {
+      "id": "holding-objectives",
+      "group": "Optional Rules Changes",
+      "name": "Holding Objectives",
+      "icon": "target",
+      "page": 9,
+      "summary": "To capture an objective a unit must be within 3\" of its centre. Vehicles can only contest. Spotters and empty transports can't capture or contest.",
+      "full": [
+        "To capture an objective, the unit must be within 3\" of the centre of the objective. Vehicles can only contest objectives, not capture. Spotters and empty transports cannot capture or contest."
+      ]
+    },
+    {
+      "id": "unreliable-vehicles",
+      "group": "Optional Rules Changes",
+      "name": "Unreliable Vehicles",
+      "icon": "info",
+      "page": 9,
+      "summary": "Unreliable gives a 15% discount on unit cost. The Finns buy captured vehicles with Unreliable at the costs in the new table (e.g. T-20 Komsomolets 39 / 47 pts).",
+      "full": [
+        "The unreliable special rule provides a 15% discount on unit cost. This will make the cheap T-20s a little bit more expensive, but it will also make the heavier tanks a little more affordable. Thus, the Finns can buy vehicles with unreliable at the following unit costs:",
+        "## New Finn captured vehicles unit cost table (15% discount)",
+        "- **Captured T-20 Komsomolets:** Regular 39 pts · Veteran 47 pts",
+        "- **Captured BA-20:** Regular 55 pts · Veteran 66 pts",
+        "- **Captured BA-10:** Regular 110 pts · Veteran 121 pts",
+        "- **Captured BT-5 / BT-7:** Regular 106 pts · Veteran 128 pts",
+        "- **Captured T-28 Postijuna:** Regular 131 pts · Veteran 153 pts",
+        "- **Captured T-34 Sotka:** Veteran 199 pts",
+        "- **Captured T-34/85 Pitkäputkinen:** Veteran 234 pts",
+        "- **Captured KV-1 Klimi:** Veteran 289 pts"
+      ]
+    },
+    {
+      "id": "standard-terrain",
+      "group": "Standard Terrain",
+      "name": "Standard Terrain",
+      "icon": "map",
+      "page": 22,
+      "summary": "15–20 pieces of terrain, 4–10 line-of-sight blockers (1\" in from the edges), balanced roads, forests and ruins on bases, 2–3\" gaps for wheeled vehicles. Rivers are rough ground; lakes are impassable.",
+      "full": [
+        "In light of the changes introduced by the 3rd edition rules—which have significantly altered the flow and increased the lethality of engagements—we have implemented standardized terrain setups for tournaments. These setups are carefully designed to provide a balanced battlefield that promotes smooth game flow and encourages tactical decision-making. By incorporating a variety of terrain types, we create dynamic challenges that compel players to adapt their strategies, utilizing positioning and cover to navigate the heightened risks of modern play. This standardized approach not only ensures fairness and consistency across matches but also enriches the overall tactical experience for every participant.",
+        "- **Minimum terrain:** All tables should have between 15-20 pieces of terrain.",
+        "- **LOS-blockers:** All tables should have between 4-10 pieces of terrain that can block line-of-sight. These should be placed at least one inch from the edges of the table.",
+        "- **Roads:** Each long edge should have more or less the same access to roads. Roads going from long edge to long edge should have a bend in them and / or should be blocked by an obstacle.",
+        "- **Forests & Ruins:** Forests and ruins should have a base so that the edge is clearly defined.",
+        "- **Gaps:** There should be gaps between terrain of 2-3 inches on at least SOME parts of the table to allow for the movement of wheeled vehicles.",
+        "- **Rivers & Lakes:** While rivers and lakes look pretty, it is important to account for them in Bolt Action rules. Rivers count as rough ground, are passable at advance rates for vehicles, and counts as soft cover for infantry that are in the water. Lakes are considered impassable for all units (unless they have a rule that states otherwise)."
+      ]
+    },
+    {
+      "id": "faq",
+      "group": "FAQ",
+      "name": "FAQ",
+      "icon": "info",
+      "page": 23,
+      "summary": "Rulings on assaulters, line of sight, end-of-turn dice, HE on ambush, laser pointers, spotters, rough ground, Italy and first wave, and dog mines.",
+      "full": [
+        "- **Assaulters:** The assault is made in a straight line, when possible, from closest assaulter (in LOS) to closest visible defender. If a straight line is not possible then the assault may be made in a non-straight line (if that can connect closest-to-closest). This confers defended obstacles to the defender.",
+        "- **LOS / Shooting:** Bases, weapons, and arms are ignored for the purpose of line-of-sight. Artillery and vehicles draw shot lines from the breech of their gun to the base of the target or the closest part of the target vehicles hull. Infantry draws shot-lines base-to-base. LOS NEEDS to be established BEFORE you draw shot-lines and measure distance.",
+        "- **End-of-turn-dice:** Roll off and then take turns declaring for one unit at a time if they keep their down/ambush order or remove them, loser goes first.",
+        "- **HE on ambush:** The defender may place their soldiers in any way they choose once an ambush is declared. The ambusher should declare \"I am springing my ambush once your first guy reaches THIS point\" and then the defender can deploy behind the declared point.",
+        "- **Laser pointers:** The use of ANY type of instrument / tool may only take place AFTER targets have been declared during an advance / fire order. This includes laser pointers, arc-of-fire-angles, and string. It does NOT include seeing-aids.",
+        "- **Spotters disappear:** Spotters are not part of an artillery piece's crew and if the crew is killed, they disappear.",
+        "- **Rough ground movement:** Units may only move at an advance rate in rough ground but may be given a run / assault ORDER while in rough ground.",
+        "- **Italy & first wave:** Does Italy prevent Artillery from running onto the table turn one in first wave missions? NO. Italy prevents run movement rates, not run Orders.",
+        "- **Dog mines:** Dog mines are not a firearm, and thus targets DO NOT get cover saves."
+      ]
+    }
+  ]
+}

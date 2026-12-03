@@ -1,7 +1,7 @@
 // Offline support. Network first, so updated rules show up as soon as you're
 // online; the cached copy is the fallback at a venue with no signal.
 // Bump CACHE when the file list changes.
-const CACHE = 'scenario-selector-v1';
+const CACHE = 'scenario-selector-v2';
 const CORE = [
   './',
   'index.html',
@@ -12,6 +12,7 @@ const CORE = [
   'js/diagram.js',
   'data/systems.json',
   'data/bolt-action.json',
+  'data/bolt-action-compendium.json',
   'data/konflikt-47.json',
   'manifest.webmanifest',
   'assets/icon.svg',

@@ -23,8 +23,9 @@ export function defaultState() {
     system: 'bolt-action',
     view: 'scenario',
     rulesMode: 'summary',
-    picks: {}, // { [systemId]: { [categoryId]: optionId } }
-    dismissed: {}, // { [systemId]: true } for dismissed draft notices
+    sets: {}, // { [systemId]: setId } the scenario set chosen for each system
+    picks: {}, // { [dataId]: { [categoryId]: optionId } }, one entry per loaded data file
+    dismissed: {}, // { [dataId]: true } for dismissed draft notices
     game: newGame(),
   };
 }
@@ -47,6 +48,7 @@ export function loadState() {
     return {
       ...base,
       ...saved,
+      sets: isObject(saved.sets) ? saved.sets : {},
       picks: isObject(saved.picks) ? saved.picks : {},
       dismissed: isObject(saved.dismissed) ? saved.dismissed : {},
       game,

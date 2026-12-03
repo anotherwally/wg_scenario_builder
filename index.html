@@ -65,14 +65,15 @@
     <button type="button" data-action="view" data-view="rules"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Rules</span></button>
   </nav>
 
-  <!-- Side menu behind the burger button: the app name, then the PDF downloads. -->
+  <!-- Side menu behind the burger button: the app name, the scenario sets (when the
+       game system has several), then the PDF downloads. -->
   <div id="scrim" class="scrim" data-action="menu-close"></div>
   <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="drawer-head">
       <span class="drawer-title">Scenario Selector</span>
       <button type="button" class="icon-btn drawer-close" data-action="menu-close" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
-    <nav id="drawer-list" class="drawer-list" aria-label="Downloads"></nav>
+    <nav id="drawer-list" class="drawer-list" aria-label="Scenario sets and downloads"></nav>
   </aside>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

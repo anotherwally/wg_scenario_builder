@@ -830,6 +830,38 @@ details.full[open] > summary .chev { transform: rotate(180deg); }
 .drawer-link-desc { font-size: 13px; line-height: 1.35; color: var(--muted); }
 @media (hover: hover) { .drawer-link:hover { background: var(--surface); } }
 
+/* Scenario set switch at the top of the menu. */
+.drawer-label {
+  margin: 12px 4px 2px;
+  font: 700 12px/1 var(--font-head);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--muted);
+}
+.drawer-label:first-child { margin-top: 0; }
+.drawer-sets { display: flex; flex-direction: column; gap: 6px; }
+.drawer-set {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.drawer-set:active { background: var(--surface); }
+.drawer-set[aria-pressed="true"] { border-color: var(--primary); background: var(--surface); }
+@media (hover: hover) { .drawer-set:hover { background: var(--surface); } }
+
 /* ---------- Toast ---------- */
 
 .toast {
