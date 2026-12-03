@@ -1,7 +1,7 @@
 // Scenario Selector: a static app for Bolt Action / Konflikt '47 battle scenarios.
 // There's no build step. Everything renders from data/*.json into #view.
 
-import { loadState, saveState, newGame } from './state.js';
+import { loadState, saveState, newGame, THEMES } from './state.js';
 import { esc, richText } from './text.js';
 import { renderMap } from './diagram.js';
 
@@ -39,6 +39,7 @@ init();
 /* ------------------------------------------------------------------ */
 
 async function init() {
+  applyTheme();
   bindEvents();
   try {
     const index = await fetchJSON('data/systems.json');
@@ -220,19 +221,27 @@ function menuDownloads() {
     && (!x.systems || x.systems.includes(app.state.system)));
 }
 
-// The burger button only shows while there is something behind it.
+const THEME_NAMES = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+
+// The menu always has the theme switch, so the burger button always shows.
 function renderMenu() {
   const items = menuDownloads();
-  els.menuBtn.hidden = !items.length;
-  if (!items.length) closeMenu({ focus: false });
+  els.menuBtn.hidden = false;
+  const theme = app.state.theme;
+  const themeHtml = `
+    <p class="drawer-label" id="drawer-theme-label">Theme</p>
+    <div class="seg drawer-seg" role="group" aria-labelledby="drawer-theme-label">${THEMES.map((t) => `
+      <button type="button" data-action="theme" data-id="${t}" aria-pressed="${t === theme}">${THEME_NAMES[t]}</button>`).join('')}
+    </div>`;
   // target=_blank keeps the installed app on screen: in an iPhone home-screen app a
   // same-window PDF has no back button. The list is only rewritten when it changed,
   // so a re-render never steals focus from an open menu.
-  const html = items.map((x) => `
+  const links = items.map((x) => `
     <a class="drawer-link" href="${esc(x.file)}" download target="_blank" rel="noopener" data-action="menu-close">
       <span class="drawer-link-title">${esc(x.title)}<span class="sr-only"> (PDF)</span></span>
       ${x.description ? `<span class="drawer-link-desc">${esc(x.description)}</span>` : ''}
     </a>`).join('');
+  const html = themeHtml + (links ? `<p class="drawer-label">Downloads</p>${links}` : '');
   if (html === app.menuHtml) return;
   app.menuHtml = html;
   els.menuList.innerHTML = html;
@@ -246,7 +255,8 @@ function openMenu() {
   els.scrim.classList.add('show');
   document.documentElement.classList.add('menu-open');
   els.menuBtn.setAttribute('aria-expanded', 'true');
-  (els.drawer.querySelector('.drawer-link') ?? els.drawer.querySelector('.drawer-close')).focus();
+  // Focus starts on the current theme, the first control in the menu.
+  (els.drawer.querySelector('.drawer-seg [aria-pressed="true"]') ?? els.drawer.querySelector('.drawer-close')).focus();
 }
 
 function closeMenu({ focus = true } = {}) {
@@ -269,6 +279,14 @@ function menuKeys(e) {
   const outside = !els.drawer.contains(document.activeElement);
   if (outside || (e.shiftKey && document.activeElement === first)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+
+// Auto removes data-theme so the CSS follows the device; Light and Dark set it.
+function applyTheme() {
+  const theme = app.state.theme;
+  if (theme === 'auto') delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = theme;
+  syncThemeColor();
 }
 
 function syncThemeColor() {
@@ -820,6 +838,17 @@ const actions = {
     app.state.rulesMode = mode === 'full' ? 'full' : 'summary';
     save();
     render();
+  },
+
+  // Auto / Light / Dark from the menu. The menu stays open so the change is visible,
+  // and focus goes back to the chosen button after the menu is redrawn.
+  theme: ({ id }) => {
+    if (!THEMES.includes(id) || id === app.state.theme) return;
+    app.state.theme = id;
+    save();
+    applyTheme();
+    renderMenu();
+    els.drawer.querySelector(`.drawer-seg [data-id="${id}"]`)?.focus();
   },
 
   'dismiss-notice': () => {

@@ -3,6 +3,7 @@
 
 const KEY = 'scenario-selector/v1';
 const VERSION = 1;
+export const THEMES = ['auto', 'light', 'dark'];
 
 export function newGame(players) {
   const source = players ?? [{ name: 'Player 1' }, { name: 'Player 2' }];
@@ -23,6 +24,7 @@ export function defaultState() {
     system: 'bolt-action',
     view: 'scenario',
     rulesMode: 'summary',
+    theme: 'auto', // 'auto' follows the device; 'light' or 'dark' overrides it
     picks: {}, // { [systemId]: { [categoryId]: optionId } }
     dismissed: {}, // { [systemId]: true } for dismissed draft notices
     game: newGame(),
@@ -47,6 +49,8 @@ export function loadState() {
     return {
       ...base,
       ...saved,
+      // Saves from before the theme switch have no theme: they follow the device.
+      theme: THEMES.includes(saved.theme) ? saved.theme : 'auto',
       picks: isObject(saved.picks) ? saved.picks : {},
       dismissed: isObject(saved.dismissed) ? saved.dismissed : {},
       game,
