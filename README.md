@@ -33,6 +33,7 @@ js/text.js              Escaping and the mini-markup for rule text
 data/systems.json       List of game systems
 data/bolt-action.json   Bolt Action scenario rules
 data/konflikt-47.json   Konflikt '47 scenario rules
+downloads/              Our own PDFs offered for download (listed in data/systems.json)
 assets/                 App icons
 sw.js                   Offline cache
 manifest.webmanifest    Home-screen app details
@@ -252,6 +253,33 @@ entry to `data/systems.json`. To give it its own colours, add a `:root[data-syst
 `css/styles.css`.
 
 After changing which files exist, bump `CACHE` in `sw.js` and update its `CORE` list.
+
+## Offering PDFs for download
+
+The burger button at the top left opens a side menu with a link for each PDF. The button only appears when
+`data/systems.json` lists at least one PDF that applies to the current game system.
+
+1. Put the PDF in `downloads/`. Only publish your own work here. `.gitignore` blocks `*.pdf` everywhere
+   else on purpose (no rulebooks or other copyrighted material), with an exception for `downloads/`.
+2. Add an entry to the `downloads` list in `data/systems.json`:
+
+   ```json
+   "downloads": [
+     {
+       "title": "Quick reference sheet",
+       "description": "One page, print it double-sided.",
+       "file": "downloads/quick-reference.pdf",
+       "systems": ["bolt-action"]
+     }
+   ]
+   ```
+
+   `description` is optional. Leave out `systems` to show the PDF for every game system.
+3. Release as usual (see Hosting). The deploy copies the whole `downloads/` folder.
+
+A PDF is cached for offline use the first time someone opens it online. To have it available offline from
+the first visit, add its path to `CORE` in `sw.js` and bump `CACHE`. Keep files small, since people open them
+on phones at venues.
 
 ## About the rules text
 

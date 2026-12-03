@@ -74,6 +74,9 @@ __pycache__/
 # ---------------------------------------------------------------------------
 # Rulebook PDFs and other copyrighted source material: never commit these.
 *.pdf
+# The one exception: downloads/ holds our own original PDFs, which the app offers
+# for download. Only put material in there that we have the right to publish.
+!downloads/*.pdf
 
 # Rule data with official wording kept outside the public repo
 # (e.g. data/bolt-action.private.json). See README "About the rules text".

@@ -42,7 +42,9 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     network
       .then((res) => {
-        if (res.ok) {
+        // Only whole responses: the Cache API rejects partial (206) ones, which
+        // a PDF viewer can ask for.
+        if (res.status === 200) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy));
         }
@@ -51,7 +53,9 @@ self.addEventListener('fetch', (event) => {
       .catch(async () => {
         const cached = await caches.match(req, { ignoreSearch: true });
         if (cached) return cached;
-        if (req.mode === 'navigate') return caches.match('./');
+        // Offline, show the app for a page visit, but not in place of a PDF that
+        // was never opened online (that should fail rather than load the app).
+        if (req.mode === 'navigate' && !new URL(req.url).pathname.endsWith('.pdf')) return caches.match('./');
         return Response.error();
       }),
   );

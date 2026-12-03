@@ -145,6 +145,26 @@ h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; }
   color: var(--bar-ink);
 }
 
+.topbar-start { display: flex; align-items: center; gap: 6px; min-width: 0; }
+
+/* The burger button. Its 40px hit area is wider than the icon, so a negative left
+   margin lines the icon up with the page's 16px gutter. */
+.burger {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 0 0 -8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  flex: none;
+}
+.burger[hidden] { display: none; }
+.burger .icon { width: 24px; height: 24px; }
+.burger:active { background: rgb(255 255 255 / .12); }
+
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .brand img { border-radius: 7px; flex: none; }
 .brand-name {
@@ -302,6 +322,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; }
 /* ---------- Scenario view ---------- */
 
 .mission .card-head { align-items: flex-start; }
+.head-actions { display: flex; flex: none; gap: 8px; }
 
 .map-fig { margin: 0 0 12px; }
 .map-fig svg { display: block; width: 100%; height: auto; }
@@ -734,6 +755,80 @@ details.full[open] > summary .chev { transform: rotate(180deg); }
 .tabbar .icon { width: 24px; height: 24px; }
 .tabbar button[aria-current="page"] { color: var(--primary); }
 .tabbar button[aria-current="page"] .icon { stroke-width: 2.4; }
+
+/* ---------- Side menu (burger) ---------- */
+
+.menu-open { overflow: hidden; }
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(0 0 0 / .45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s, visibility 0s .2s;
+}
+.scrim.show { opacity: 1; visibility: visible; transition: opacity .2s; }
+
+/* visibility:hidden while closed keeps its links out of the tab order and away from
+   screen readers; the delay on closing lets the slide-out finish first. */
+.drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: min(300px, 85vw);
+  padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 16px);
+  background: var(--surface-2);
+  border-right: 1px solid var(--line);
+  box-shadow: 8px 0 24px rgb(0 0 0 / .18);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform .22s ease, visibility 0s .22s;
+}
+.drawer.open { transform: none; visibility: visible; transition: transform .22s ease; }
+
+.drawer-head {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  padding: 0 40px 14px;
+  border-bottom: 1px solid var(--ink);
+}
+.drawer-title {
+  font: 700 19px/1.1 var(--font-head);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.drawer-close { position: absolute; top: 2px; right: -6px; width: 40px; height: 40px; margin: 0; }
+.drawer-close .icon { width: 22px; height: 22px; }
+
+.drawer-list { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; }
+.drawer-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+}
+.drawer-link:active { background: var(--surface); }
+.drawer-link-title { font: 700 17px/1.2 var(--font-head); letter-spacing: .03em; }
+.drawer-link-desc { font-size: 13px; line-height: 1.35; color: var(--muted); }
+@media (hover: hover) { .drawer-link:hover { background: var(--surface); } }
 
 /* ---------- Toast ---------- */
 
