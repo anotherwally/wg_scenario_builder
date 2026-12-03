@@ -12,10 +12,16 @@ const els = {
   toast: document.getElementById('toast'),
   tabs: [...document.querySelectorAll('.tabbar [data-view]')],
   themeColor: document.querySelector('meta[name="theme-color"]'),
+  menuBtn: document.getElementById('menu-btn'),
+  drawer: document.getElementById('drawer'),
+  scrim: document.getElementById('scrim'),
+  menuList: document.getElementById('drawer-list'),
 };
 
 const app = {
   systems: [],
+  downloads: [], // PDFs offered in the burger menu, from data/systems.json
+  menuHtml: '', // what the menu list currently shows
   cache: new Map(),
   data: null,
   state: loadState(),
@@ -38,6 +44,7 @@ async function init() {
     const index = await fetchJSON('data/systems.json');
     app.systems = index.systems ?? [];
     if (!app.systems.length) throw new Error('data/systems.json lists no game systems.');
+    app.downloads = Array.isArray(index.downloads) ? index.downloads : [];
     if (!VIEWS.includes(app.state.view)) app.state.view = 'scenario';
     await switchSystem(app.state.system);
   } catch (err) {
@@ -175,6 +182,7 @@ function render() {
   renderSystemSwitch();
   renderNotice();
   renderTabs();
+  renderMenu();
   const v = app.state.view;
   els.view.innerHTML = v === 'battle' ? battleView() : v === 'rules' ? rulesView() : scenarioView();
 }
@@ -201,6 +209,66 @@ function renderTabs() {
     if (t.dataset.view === app.state.view) t.setAttribute('aria-current', 'page');
     else t.removeAttribute('aria-current');
   }
+}
+
+/* ---------- Side menu (burger) ---------- */
+
+// Our own PDFs, listed in data/systems.json. An entry with no "systems" shows for
+// every game system; otherwise only for the systems it names.
+function menuDownloads() {
+  return app.downloads.filter((x) => x?.file && x?.title
+    && (!x.systems || x.systems.includes(app.state.system)));
+}
+
+// The burger button only shows while there is something behind it.
+function renderMenu() {
+  const items = menuDownloads();
+  els.menuBtn.hidden = !items.length;
+  if (!items.length) closeMenu({ focus: false });
+  // target=_blank keeps the installed app on screen: in an iPhone home-screen app a
+  // same-window PDF has no back button. The list is only rewritten when it changed,
+  // so a re-render never steals focus from an open menu.
+  const html = items.map((x) => `
+    <a class="drawer-link" href="${esc(x.file)}" download target="_blank" rel="noopener" data-action="menu-close">
+      <span class="drawer-link-title">${esc(x.title)}<span class="sr-only"> (PDF)</span></span>
+      ${x.description ? `<span class="drawer-link-desc">${esc(x.description)}</span>` : ''}
+    </a>`).join('');
+  if (html === app.menuHtml) return;
+  app.menuHtml = html;
+  els.menuList.innerHTML = html;
+}
+
+const menuIsOpen = () => els.drawer.classList.contains('open');
+
+function openMenu() {
+  if (menuIsOpen() || els.menuBtn.hidden) return;
+  els.drawer.classList.add('open');
+  els.scrim.classList.add('show');
+  document.documentElement.classList.add('menu-open');
+  els.menuBtn.setAttribute('aria-expanded', 'true');
+  (els.drawer.querySelector('.drawer-link') ?? els.drawer.querySelector('.drawer-close')).focus();
+}
+
+function closeMenu({ focus = true } = {}) {
+  if (!menuIsOpen()) return;
+  els.drawer.classList.remove('open');
+  els.scrim.classList.remove('show');
+  document.documentElement.classList.remove('menu-open');
+  els.menuBtn.setAttribute('aria-expanded', 'false');
+  if (focus) els.menuBtn.focus();
+}
+
+// Escape closes the menu, and Tab stays inside it while it's open.
+function menuKeys(e) {
+  if (!menuIsOpen()) return;
+  if (e.key === 'Escape') { closeMenu(); return; }
+  if (e.key !== 'Tab') return;
+  const focusable = [...els.drawer.querySelectorAll('a[href], button')];
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  const outside = !els.drawer.contains(document.activeElement);
+  if (outside || (e.shiftKey && document.activeElement === first)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 }
 
 function syncThemeColor() {
@@ -630,6 +698,10 @@ const actions = {
 
   view: ({ view }) => setView(view),
 
+  menu: () => openMenu(),
+
+  'menu-close': () => closeMenu(),
+
   jump: ({ target }) => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
 
   pick: ({ cat, opt }) => {
@@ -775,6 +847,7 @@ function bindEvents() {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target.matches?.('input[data-player]')) e.target.blur();
+    menuKeys(e);
   });
 
   // Remember which "Full rules" panels are open across re-renders.

@@ -2,5 +2,25 @@
   "systems": [
     { "id": "bolt-action", "name": "Bolt Action", "shortName": "BA", "file": "data/bolt-action.json" },
     { "id": "konflikt-47", "name": "Konflikt '47", "shortName": "K47", "file": "data/konflikt-47.json" }
+  ],
+  "downloads": [
+    {
+      "title": "Quick Reference Sheet",
+      "description": "Bolt Action v3 · v0.9, updated 21 May 2026",
+      "file": "downloads/bolt-action-quick-reference.pdf",
+      "systems": ["bolt-action"]
+    },
+    {
+      "title": "Setup Reference Sheet",
+      "description": "Bolt Action v3 · battle scenarios and deployment",
+      "file": "downloads/bolt-action-setup-reference.pdf",
+      "systems": ["bolt-action"]
+    },
+    {
+      "title": "Quick Reference Sheet",
+      "description": "Konflikt '47 v2 · v0.5-1, includes errata/FAQ Nov 2026",
+      "file": "downloads/konflikt-47-quick-reference.pdf",
+      "systems": ["konflikt-47"]
+    }
   ]
 }
