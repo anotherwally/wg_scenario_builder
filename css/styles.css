@@ -842,7 +842,7 @@ details.full[open] > summary .chev { transform: rotate(180deg); }
 .drawer-close { position: absolute; top: 2px; right: -6px; width: 40px; height: 40px; margin: 0; }
 .drawer-close .icon { width: 22px; height: 22px; }
 
-.drawer-list { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; }
+.drawer-list { display: flex; flex: 1; flex-direction: column; gap: 4px; padding-top: 14px; }
 .drawer-link {
   display: flex;
   flex-direction: column;
@@ -881,8 +881,13 @@ details.full[open] > summary .chev { transform: rotate(180deg); }
   cursor: pointer;
 }
 .drawer-set[aria-pressed="true"] { border-color: var(--primary); background: var(--surface); }
+.drawer-rule { width: 100%; margin: 10px 0 2px; border: 0; border-top: 1px solid var(--muted); opacity: .6; }
+/* The theme switch sits at the bottom of the menu. */
+.drawer-theme { margin-top: auto; padding-top: 14px; }
 .drawer-seg { display: flex; margin-bottom: 6px; background: var(--surface); border: 1px solid var(--line); }
-.drawer-seg button { flex: 1; min-height: 40px; padding: 0 8px; color: var(--ink); cursor: pointer; }
+.drawer-seg button { flex: 1; display: grid; place-items: center; min-height: 40px; padding: 0 8px; color: var(--ink); cursor: pointer; }
+.drawer-seg button[aria-pressed="true"] { color: var(--primary-ink); }
+.drawer-seg .icon { width: 20px; height: 20px; }
 
 /* ---------- Toast ---------- */
 

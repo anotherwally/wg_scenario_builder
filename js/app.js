@@ -262,6 +262,7 @@ function menuSets() {
 }
 
 const THEME_NAMES = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+const THEME_ICONS = { auto: 'auto', light: 'sun', dark: 'moon' };
 
 // The menu always has the theme switch, so the burger button always shows.
 function renderMenu() {
@@ -279,9 +280,11 @@ function renderMenu() {
     </div>` : '';
   const theme = app.state.theme;
   const themeHtml = `
+    <div class="drawer-theme">
     <p class="drawer-label" id="drawer-theme-label">Theme</p>
     <div class="seg drawer-seg" role="group" aria-labelledby="drawer-theme-label">${THEMES.map((t) => `
-      <button type="button" data-action="theme" data-id="${t}" aria-pressed="${t === theme}">${THEME_NAMES[t]}</button>`).join('')}
+      <button type="button" data-action="theme" data-id="${t}" aria-pressed="${t === theme}" aria-label="${THEME_NAMES[t]}" title="${THEME_NAMES[t]}"><svg class="icon" aria-hidden="true"><use href="#i-${THEME_ICONS[t]}"/></svg></button>`).join('')}
+    </div>
     </div>`;
   // target=_blank keeps the installed app on screen: in an iPhone home-screen app a
   // same-window PDF has no back button. The list is only rewritten when it changed,
@@ -291,7 +294,8 @@ function renderMenu() {
       <span class="drawer-link-title">${esc(x.title)}<span class="sr-only"> (PDF)</span></span>
       ${x.description ? `<span class="drawer-link-desc">${esc(x.description)}</span>` : ''}
     </a>`).join('');
-  const html = setsHtml + themeHtml + (links ? `<p class="drawer-label">Downloads</p>${links}` : '');
+  const html = (setsHtml ? setsHtml + '<hr class="drawer-rule">' : '')
+    + (links ? `<p class="drawer-label">Downloads</p>${links}` : '') + themeHtml;
   if (html === app.menuHtml) return;
   app.menuHtml = html;
   els.menuList.innerHTML = html;
