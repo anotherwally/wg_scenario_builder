@@ -40,8 +40,39 @@
   --table-line: #a4aa98;
 }
 
+/* Dark theme. It applies when the player picks Dark in the menu (data-theme="dark"),
+   or when the theme is Auto and the device is dark. Plain CSS can't share one rule
+   between a media query and a selector, so the two copies below must stay identical. */
+:root[data-theme="dark"] {
+  --bg: #14150f;
+  --surface: #1f2119;
+  --surface-2: #2a2c22;
+  --ink: #ece6d4;
+  --muted: #a39e89;
+  --line: #3a3c30;
+  --bar: #1b1d15;
+  --bar-ink: #ece6d4;
+  --primary: #a3b061;
+  --primary-ink: #14150f;
+  --accent: #e66a52;
+  --p1: #74a8da;
+  --p2: #e8806a;
+  --table: #2f3a26;
+  --table-line: #46543a;
+  --warn-bg: #3a3215;
+  --warn-ink: #f1df9f;
+  color-scheme: dark;
+}
+:root[data-theme="dark"][data-system="konflikt-47"] {
+  --bar: #132224;
+  --primary: #63b8ae;
+  --accent: #ec6f55;
+  --table: #2b3433;
+  --table-line: #435150;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #14150f;
     --surface: #1f2119;
     --surface-2: #2a2c22;
@@ -61,7 +92,7 @@
     --warn-ink: #f1df9f;
     color-scheme: dark;
   }
-  :root[data-system="konflikt-47"] {
+  :root:not([data-theme="light"])[data-system="konflikt-47"] {
     --bar: #132224;
     --primary: #63b8ae;
     --accent: #ec6f55;
@@ -829,6 +860,19 @@ details.full[open] > summary .chev { transform: rotate(180deg); }
 .drawer-link-title { font: 700 17px/1.2 var(--font-head); letter-spacing: .03em; }
 .drawer-link-desc { font-size: 13px; line-height: 1.35; color: var(--muted); }
 @media (hover: hover) { .drawer-link:hover { background: var(--surface); } }
+
+/* Section labels and the Auto / Light / Dark theme switch in the menu. */
+.drawer-label {
+  margin: 12px 4px 2px;
+  font: 700 12px/1 var(--font-head);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--muted);
+}
+.drawer-label:first-child { margin-top: 0; }
+.drawer-seg { display: flex; margin-bottom: 6px; background: var(--surface); border: 1px solid var(--line); }
+.drawer-seg button { flex: 1; min-height: 40px; padding: 0 8px; color: var(--ink); cursor: pointer; }
 
 /* ---------- Toast ---------- */
 
