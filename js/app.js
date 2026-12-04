@@ -180,7 +180,7 @@ function blockedBy(opt, catId) {
   return null;
 }
 
-// A category is rolled on a die unless its data says "rollable": false (Commander's Compendium).
+// A category is rolled on a die unless its data says "rollable": false (pick only).
 const rollable = (c) => c.rollable !== false;
 
 // "Bolt Action · Third Edition", plus the chosen scenario set when the system has several.
@@ -373,6 +373,17 @@ function fullRules(key, full, label = 'Full rules') {
 
 /* ---------- Scenario view ---------- */
 
+// "Roll all" for the rulebook's three tables; "Roll D10" when a set has a single table
+// (Commander's Compendium), since there is only one thing to roll.
+function rollAllButton() {
+  const cats = app.data.categories.filter(rollable);
+  if (!cats.length) return '';
+  const one = cats.length === 1 ? cats[0] : null;
+  const label = one ? `Roll D${one.die ?? 6}` : 'Roll all';
+  const aria = one ? ` aria-label="Roll a D${one.die ?? 6} for ${esc(one.name)}"` : '';
+  return `<button type="button" class="btn primary small" data-action="roll-all"${aria}>${icon('dice')} ${label}</button>`;
+}
+
 function scenarioView() {
   const d = app.data;
   const anyPicked = pickedOptions().length > 0;
@@ -385,7 +396,7 @@ function scenarioView() {
         </div>
         <div class="head-actions">
           <button type="button" class="btn small" data-action="reset-scenario" aria-label="Reset the scenario choices" ${anyPicked ? '' : 'disabled'}>${icon('reset')} Reset</button>
-          ${d.categories.some(rollable) ? `<button type="button" class="btn primary small" data-action="roll-all">${icon('dice')} Roll all</button>` : ''}
+          ${rollAllButton()}
         </div>
       </header>
       ${mapHtml()}
@@ -424,6 +435,7 @@ function categoryCard(c) {
     </div>
     ${sel ? `<div class="detail">
       ${rolled ? `<p class="rolled">${icon('dice')} Rolled a ${rolled}</p>` : ''}
+      ${rolled && sel.rollNote ? `<p class="roll-note">${icon('info')} <span>${esc(sel.rollNote)}</span></p>` : ''}
       ${conflictNote(sel, c)}
       <h3>${esc(sel.name)} ${pageRef(sel)}</h3>
       <p class="summary">${esc(sel.summary)}</p>
@@ -695,11 +707,11 @@ function ruleCard(item, full, { kicker, icon: ic, map } = {}) {
 /* ------------------------------------------------------------------ */
 
 let toastTimer;
-function toast(message) {
+function toast(message, ms = 2600) {
   els.toast.textContent = message;
   els.toast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => els.toast.classList.remove('show'), ms);
 }
 
 // Short haptic tick on phones that support it (only after a real tap).
@@ -717,8 +729,10 @@ function setView(view) {
 }
 
 // Roll on a category's table. Options without a "roll" (e.g. Grand Tactical) are
-// only chosen by agreement. If another pick rules the result out (Breakthrough
-// forbids Fog of War), re-roll, as the rulebook says.
+// only chosen by agreement. When two options share a result, the first one listed
+// wins (Compendium D10 of 3: Breakthrough on Long Edges, not Quarters). If another
+// pick rules the result out (Breakthrough forbids Fog of War), re-roll, as the
+// rulebook says.
 function rollCategory(catId) {
   const c = category(catId);
   const byTable = c.options.some((o) => o.roll?.length);
@@ -738,11 +752,13 @@ function rollCategory(catId) {
   return { c, n, opt, skipped };
 }
 
+// The option's "rollNote" (Breakthrough: roll a D6 for deployment) follows the result.
 function rollMessage({ n, opt, skipped }) {
   const result = opt ? `${n}: ${opt.name}` : `${n}, but no option matches that roll`;
-  if (!skipped.length) return `Rolled a ${result}`;
+  const note = opt?.rollNote ? `. ${opt.rollNote}` : '';
+  if (!skipped.length) return `Rolled a ${result}${note}`;
   const first = skipped[0];
-  return `Rolled ${first.n} (${first.opt.name} isn't allowed with ${first.blocker.name}). Re-rolled ${result}`;
+  return `Rolled ${first.n} (${first.opt.name} isn't allowed with ${first.blocker.name}). Re-rolled ${result}${note}`;
 }
 
 function score(p, d, label, ends) {
@@ -825,7 +841,7 @@ const actions = {
     buzz();
     save();
     render();
-    toast(rollMessage(result));
+    toast(rollMessage(result), result.opt?.rollNote ? 6000 : undefined);
   },
 
   'roll-all': () => {
@@ -835,7 +851,9 @@ const actions = {
     buzz();
     save();
     render();
-    toast(`Rolled ${results.map((r) => r.n).join(' · ')}${rerolled.length ? ` (re-rolled ${rerolled[0]})` : ''}`);
+    // A single table (Commander's Compendium) gets the full message, mission name included.
+    if (results.length === 1) toast(rollMessage(results[0]), results[0].opt?.rollNote ? 6000 : undefined);
+    else toast(`Rolled ${results.map((r) => r.n).join(' · ')}${rerolled.length ? ` (re-rolled ${rerolled[0]})` : ''}`);
   },
 
   // Clears this system's choices and dice results. The game (turn, scores, log)

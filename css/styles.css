@@ -507,6 +507,20 @@ h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; }
 }
 .rolled .icon { width: 16px; height: 16px; }
 
+/* What to do next after a roll (Breakthrough: roll a D6 for deployment). */
+.roll-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.roll-note .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--accent); }
+
 @keyframes pop {
   0% { transform: scale(.6) rotate(-12deg); opacity: 0; }
   100% { transform: none; opacity: 1; }
@@ -896,9 +910,12 @@ details.full[open] > summary .chev { transform: rotate(180deg); }
   left: 50%;
   bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 14px);
   z-index: 30;
+  /* max-content: at left 50% the box would otherwise wrap at half the screen width. */
+  width: max-content;
   max-width: calc(100% - 32px);
   padding: 10px 18px;
-  border-radius: 999px;
+  border-radius: 20px; /* a pill on one line, a rounded box when a long message wraps */
+  text-wrap: balance;
   background: var(--ink);
   color: var(--bg);
   font-size: 14px;
