@@ -19,8 +19,11 @@ step and no server code, so it runs as-is on GitHub Pages.
 - Switch between **BA** and **K47** in the top bar. Each system remembers its own scenario picks.
 - Bolt Action has two **scenario sets**, chosen in the burger menu. **Standard Scenarios** (the default) are the
   rulebook's roll-or-pick tables, easy to set up and tied to the rulebook. The **Commander's Compendium** is
-  ten fixed tournament missions with nothing to roll, plus the Compendium's guidelines, optional rules,
-  standard terrain and FAQ in the Rules tab. Each set remembers its own picks.
+  ten fixed tournament missions: pick one, or roll a D10 (1 Seek & Destroy, 2 Key Positions, 3 Breakthrough,
+  4 Sectors, 5 Pin Grid, 6 Tick-tack-toe, 7 Timely Objectives, 8 Heartbreak Ridge, 9 Shifting Priorities,
+  10 Secret Missions). A 3 selects Breakthrough on Long Edges; the players then roll their own D6 for
+  deployment and, on a 4–6, switch to Breakthrough (Quarters). The Rules tab adds the Compendium's
+  guidelines, optional rules, standard terrain and FAQ. Each set remembers its own picks.
 - Pick **Auto**, **Light** or **Dark** under **Theme** in the burger menu. Auto follows the device's
   setting; the choice is saved with the rest of the app state.
 - Player names, turn, VP and the log are saved in the browser's `localStorage` on the device. A reload,
@@ -207,13 +210,15 @@ UI follows.
     {
       "id": "victory", "name": "Victory Conditions", "shortName": "Victory",
       "icon": "target",           // any i-* symbol in index.html: target, map, deploy, dice, flag, book, clock, info, trophy
-      "die": 6,
+      "die": 6,                   // sides of the die for this table (Commander's Compendium: 10)
       "rollable": false,          // optional: hide the dice buttons (nothing to roll; pick only)
       "options": [
         {
           "id": "top-secret",
           "name": "Top Secret",
-          "roll": [4],            // die results that select this option (e.g. [1,2,3]); omit = choose by agreement only
+          "roll": [4],            // die results that select this option (e.g. [1,2,3]); omit = choose by agreement only.
+                                  // Options may share a result: the first one listed is picked (Compendium Breakthrough)
+          "rollNote": "…",        // shown after a roll lands on this option, in the toast and the card (what to roll next)
           "page": 165,            // rulebook page, shown as "p. 165"
           "summary": "Short version shown by default.",
           "full": [               // full version: one entry per line
@@ -337,4 +342,5 @@ pages in verbatim, because that text is Warlord Games' copyright.
 The one exception is `data/bolt-action-compendium.json`. It reproduces the community-written **Commander's
 Compendium** (v1.01, by Bo Mortensen & David Hesselfeldt), whose "How to use this compendium" page invites
 readers to copy, adapt and integrate its content. It is shown as written (only obvious typos fixed), with the
-authors credited on the Rules tab. It paraphrases nothing from the Warlord Games rulebook.
+authors credited on the Rules tab. It paraphrases nothing from the Warlord Games rulebook. The D10 mission roll
+(the `roll`, `rollNote` and `die` values) is this app's own addition, not part of the Compendium.

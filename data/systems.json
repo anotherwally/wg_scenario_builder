@@ -15,7 +15,7 @@
         {
           "id": "compendium",
           "name": "Commander's Compendium",
-          "description": "Fixed tournament missions, nothing to roll",
+          "description": "Ten tournament missions, pick one or roll a D10",
           "file": "data/bolt-action-compendium.json"
         }
       ]

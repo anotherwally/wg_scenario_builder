@@ -27,12 +27,13 @@
       "name": "Standard Missions",
       "shortName": "Mission",
       "icon": "flag",
-      "rollable": false,
-      "prompt": "Pick a mission. There is nothing to roll.",
+      "die": 10,
+      "prompt": "Pick a mission or roll a D10.",
       "options": [
         {
           "id": "seek-and-destroy",
           "name": "Seek & Destroy",
+          "roll": [1],
           "page": 11,
           "summary": "Destroy the enemy while preserving your own forces. 1 VP per enemy unit destroyed; a lead of 2 VP wins, otherwise it's a draw. Long edges, dice-in-bag, at least half your units in reserve.",
           "full": [
@@ -71,6 +72,7 @@
         {
           "id": "key-positions",
           "name": "Key Positions",
+          "roll": [2],
           "page": 12,
           "summary": "Seven objectives go on the table. Capture and control as many as you can: whoever controls more at the end wins, otherwise it's a draw. Quarters, dice-in-bag, up to half in reserve.",
           "full": [
@@ -114,6 +116,8 @@
         {
           "id": "breakthrough-long-edges",
           "name": "Breakthrough (Long Edges)",
+          "roll": [3],
+          "rollNote": "Roll a D6 for deployment: on 4–6, switch to Breakthrough (Quarters).",
           "page": 13,
           "summary": "For a deployment roll of 1–3. Move as many units as you can off the enemy deployment zone edge (3 VP each) or into the enemy deployment zone (1 VP each). A lead of 2 VP wins. Up to half in reserve, first wave.",
           "full": [
@@ -158,6 +162,7 @@
         {
           "id": "breakthrough-quarters",
           "name": "Breakthrough (Quarters)",
+          "roll": [3],
           "page": 13,
           "summary": "For a deployment roll of 4–6. Move as many units as you can off the enemy deployment zone edge (3 VP each) or into the enemy deployment zone (1 VP each). A lead of 2 VP wins. Up to half in reserve, first wave.",
           "full": [
@@ -203,6 +208,7 @@
         {
           "id": "sectors",
           "name": "Sectors",
+          "roll": [4],
           "page": 14,
           "summary": "Capture the enemy's table quarter and damage their forces. 3 VP per unit completely in the enemy zone, 1 VP per unit completely in a neutral zone, 1 VP per enemy unit destroyed. A lead of 2 VP wins. Quarters, dice-in-bag, at least half in reserve.",
           "full": [
@@ -249,6 +255,7 @@
         {
           "id": "pin-grid",
           "name": "Pin Grid",
+          "roll": [5],
           "page": 15,
           "summary": "Nine objectives in a grid. From round 2, at the end of each round, 3 VP per objective you control, then that objective is removed for good. 1 VP per enemy unit destroyed. A lead of 2 VP wins. Long edges, first wave, up to half in reserve.",
           "full": [
@@ -297,6 +304,7 @@
         {
           "id": "tick-tack-toe",
           "name": "Tick-tack-toe",
+          "roll": [6],
           "page": 16,
           "summary": "Nine objectives in a grid, plus six smoke bombardments. From round 2, at the end of each round, 3 VP per 3-in-a-line of objectives you control (diagonals count). 1 VP per 2 enemy units destroyed. A lead of 2 VP wins. Long edges, first wave, at least half in reserve.",
           "full": [
@@ -347,6 +355,7 @@
         {
           "id": "timely-objectives",
           "name": "Timely Objectives",
+          "roll": [7],
           "page": 17,
           "summary": "Three objectives on the centre line. From round 2, at the end of each round, 1 VP per objective you control. A lead of 2 VP wins. Long edges, dice-in-bag, up to half in reserve.",
           "full": [
@@ -388,6 +397,7 @@
         {
           "id": "heartbreak-ridge",
           "name": "Heartbreak Ridge",
+          "roll": [8],
           "page": 18,
           "summary": "One objective in the centre and one in each player's own zone. At the end of the game: your home objective 1 VP, the centre 5 VP, the enemy's 10 VP, plus 1 VP per enemy unit destroyed. A lead of 2 VP wins. Quarters, dice-in-bag, up to half in reserve.",
           "full": [
@@ -438,6 +448,7 @@
         {
           "id": "shifting-priorities",
           "name": "Shifting Priorities",
+          "roll": [9],
           "page": 19,
           "summary": "Four objectives on the centre line. From round 2, at the end of each round, 1 VP per objective you control, then the enemy moves each scored objective 6\". A lead of 2 VP wins. Long edges, first wave, at least half in reserve.",
           "full": [
@@ -484,6 +495,7 @@
         {
           "id": "secret-missions",
           "name": "Secret Missions",
+          "roll": [10],
           "page": 20,
           "summary": "Each player secretly keeps 2 of 3 drawn Secret Mission cards. 3 VP per completed Secret Mission (each only once), 1 VP per centre objective you control. A lead of 2 VP wins. Long edges, first wave, up to half in reserve.",
           "full": [
