@@ -36,6 +36,12 @@
       "systems": ["bolt-action"]
     },
     {
+      "title": "Secret Mission Cards",
+      "description": "Commander's Compendium · 6 cards for the Secret Missions scenario, print and cut out",
+      "file": "downloads/bolt-action-secret-mission-cards.pdf",
+      "systems": ["bolt-action"]
+    },
+    {
       "title": "Quick Reference Sheet",
       "description": "Konflikt '47 v2 · v0.5-1, includes errata/FAQ Nov 2026",
       "file": "downloads/konflikt-47-quick-reference.pdf",
