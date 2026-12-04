@@ -37,9 +37,10 @@
     },
     {
       "title": "Secret Mission Cards",
-      "description": "Commander's Compendium · 6 cards for the Secret Missions scenario, print and cut out",
+      "description": "By Bo Mortensen & David Hesselfeldt (Commander's Compendium) · 6 cards for Secret Missions, print and cut out",
       "file": "downloads/bolt-action-secret-mission-cards.pdf",
-      "systems": ["bolt-action"]
+      "systems": ["bolt-action"],
+      "sets": ["compendium"]
     },
     {
       "title": "Quick Reference Sheet",

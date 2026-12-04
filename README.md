@@ -305,7 +305,7 @@ applies to the current game system.
    ]
    ```
 
-   `description` is optional. Leave out `systems` to show the PDF for every game system.
+   `description` is optional. Leave out `systems` to show the PDF for every game system. Add `"sets": ["compendium"]` (scenario set ids from `sets` in the same file) to show it only while one of those sets is active.
 3. Release as usual (see Hosting). The deploy copies the whole `downloads/` folder.
 
 A PDF is cached for offline use the first time someone opens it online. To have it available offline from

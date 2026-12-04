@@ -249,10 +249,13 @@ function renderTabs() {
 /* ---------- Side menu (burger) ---------- */
 
 // Our own PDFs, listed in data/systems.json. An entry with no "systems" shows for
-// every game system; otherwise only for the systems it names.
+// every game system; otherwise only for the systems it names. An optional "sets" list
+// narrows it further to those scenario set ids (e.g. ["compendium"]).
 function menuDownloads() {
+  const set = activeSet().id;
   return app.downloads.filter((x) => x?.file && x?.title
-    && (!x.systems || x.systems.includes(app.state.system)));
+    && (!x.systems || x.systems.includes(app.state.system))
+    && (!x.sets || x.sets.includes(set)));
 }
 
 // The system's scenario sets, but only when there is a choice to make.

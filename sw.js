@@ -16,6 +16,8 @@ const CORE = [
   'data/konflikt-47.json',
   'manifest.webmanifest',
   'assets/icon.svg',
+  // Printed at the table, so keep it available without signal from the first visit.
+  'downloads/bolt-action-secret-mission-cards.pdf',
 ];
 
 self.addEventListener('install', (event) => {
