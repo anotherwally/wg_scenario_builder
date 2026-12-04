@@ -1,6 +1,25 @@
 {
   "systems": [
-    { "id": "bolt-action", "name": "Bolt Action", "shortName": "BA", "file": "data/bolt-action.json" },
+    {
+      "id": "bolt-action",
+      "name": "Bolt Action",
+      "shortName": "BA",
+      "file": "data/bolt-action.json",
+      "sets": [
+        {
+          "id": "standard",
+          "name": "Standard Scenarios",
+          "description": "Roll or pick, straight from the rulebook",
+          "file": "data/bolt-action.json"
+        },
+        {
+          "id": "compendium",
+          "name": "Commander's Compendium",
+          "description": "Fixed tournament missions, nothing to roll",
+          "file": "data/bolt-action-compendium.json"
+        }
+      ]
+    },
     { "id": "konflikt-47", "name": "Konflikt '47", "shortName": "K47", "file": "data/konflikt-47.json" }
   ],
   "downloads": [
@@ -15,6 +34,13 @@
       "description": "Bolt Action v3 · battle scenarios and deployment",
       "file": "downloads/bolt-action-setup-reference.pdf",
       "systems": ["bolt-action"]
+    },
+    {
+      "title": "Secret Mission Cards",
+      "description": "By Bo Mortensen & David Hesselfeldt (Commander's Compendium) · 6 cards for Secret Missions, print and cut out",
+      "file": "downloads/bolt-action-secret-mission-cards.pdf",
+      "systems": ["bolt-action"],
+      "sets": ["compendium"]
     },
     {
       "title": "Quick Reference Sheet",

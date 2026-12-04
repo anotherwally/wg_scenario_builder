@@ -25,8 +25,9 @@ export function defaultState() {
     view: 'scenario',
     rulesMode: 'summary',
     theme: 'auto', // 'auto' follows the device; 'light' or 'dark' overrides it
-    picks: {}, // { [systemId]: { [categoryId]: optionId } }
-    dismissed: {}, // { [systemId]: true } for dismissed draft notices
+    sets: {}, // { [systemId]: setId } the scenario set chosen for each system
+    picks: {}, // { [dataId]: { [categoryId]: optionId } }, one entry per loaded data file
+    dismissed: {}, // { [dataId]: true } for dismissed draft notices
     game: newGame(),
   };
 }
@@ -49,7 +50,7 @@ export function loadState() {
     return {
       ...base,
       ...saved,
-      // Saves from before the theme switch have no theme: they follow the device.
+      sets: isObject(saved.sets) ? saved.sets : {},
       theme: THEMES.includes(saved.theme) ? saved.theme : 'auto',
       picks: isObject(saved.picks) ? saved.picks : {},
       dismissed: isObject(saved.dismissed) ? saved.dismissed : {},

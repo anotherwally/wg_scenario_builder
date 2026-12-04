@@ -61,11 +61,32 @@ async function fetchJSON(url) {
   return res.json();
 }
 
-async function switchSystem(id) {
-  const entry = app.systems.find((s) => s.id === id) ?? app.systems[0];
-  if (!app.cache.has(entry.id)) app.cache.set(entry.id, await fetchJSON(entry.file));
-  app.data = app.cache.get(entry.id);
+function systemEntry(id) { return app.systems.find((s) => s.id === id) ?? app.systems[0]; }
+
+// A system's scenario sets (the optional "sets" list in data/systems.json). A system
+// without one has a single implied set: its own data file.
+function setsOf(entry) {
+  return Array.isArray(entry.sets) && entry.sets.length
+    ? entry.sets
+    : [{ id: 'default', name: entry.name, file: entry.file }];
+}
+
+// The set chosen for a system (default: the current one), or its first set.
+function activeSet(entry = systemEntry(app.state.system)) {
+  const sets = setsOf(entry);
+  return sets.find((s) => s.id === app.state.sets[entry.id]) ?? sets[0];
+}
+
+// Loads a game system and one of its scenario sets (default: the saved choice).
+// The choice is only remembered once that set's data has loaded.
+async function switchSystem(id, setId) {
+  const entry = systemEntry(id);
+  const sets = setsOf(entry);
+  const set = sets.find((s) => s.id === (setId ?? app.state.sets[entry.id])) ?? sets[0];
+  if (!app.cache.has(set.file)) app.cache.set(set.file, await fetchJSON(set.file));
+  app.data = app.cache.get(set.file);
   app.state.system = entry.id;
+  app.state.sets[entry.id] = set.id;
   app.rolls = {};
   cleanPicks();
   document.documentElement.dataset.system = entry.id;
@@ -103,9 +124,10 @@ function registerServiceWorker() {
 
 function save() { saveState(app.state); }
 
+// Keyed by the loaded data file's id, so each scenario set remembers its own picks.
 function currentPicks() {
   const picks = app.state.picks;
-  return (picks[app.state.system] ??= {});
+  return (picks[app.data.id] ??= {});
 }
 
 function category(id) { return app.data?.categories.find((c) => c.id === id); }
@@ -135,6 +157,8 @@ function pickedSetting(key, fallback) {
 const winMargin = () => pickedSetting('winMargin', 1);
 const scoreUnit = () => pickedSetting('scoreUnit', 'VP');
 const killVP = () => pickedSetting('killVP', 0); // VP each kill is worth (Seek and Destroy: 1)
+// Kills it takes to earn that VP: 1 normally, 2 in Tick-tack-toe (1 VP per 2 kills, rounded down).
+const killsPerVP = () => Math.max(1, pickedSetting('killsPerVP', 1));
 // True for scenarios only won by a game-ending event (Top Secret): without one it's a draw,
 // whatever the score counter says.
 const drawUnlessEnded = () => pickedSetting('drawUnlessEnded', false);
@@ -154,6 +178,16 @@ function blockedBy(opt, catId) {
     if (other?.excludes?.includes(opt.id)) return other;
   }
   return null;
+}
+
+// A category is rolled on a die unless its data says "rollable": false (Commander's Compendium).
+const rollable = (c) => c.rollable !== false;
+
+// "Bolt Action · Third Edition", plus the chosen scenario set when the system has several.
+function eyebrowText() {
+  const entry = systemEntry(app.state.system);
+  const set = setsOf(entry).length > 1 ? activeSet(entry).name : '';
+  return [app.data.name, app.data.edition, set].filter(Boolean).join(' · ');
 }
 
 function pageRef(item) {
@@ -215,23 +249,45 @@ function renderTabs() {
 /* ---------- Side menu (burger) ---------- */
 
 // Our own PDFs, listed in data/systems.json. An entry with no "systems" shows for
-// every game system; otherwise only for the systems it names.
+// every game system; otherwise only for the systems it names. An optional "sets" list
+// narrows it further to those scenario set ids (e.g. ["compendium"]).
 function menuDownloads() {
+  const set = activeSet().id;
   return app.downloads.filter((x) => x?.file && x?.title
-    && (!x.systems || x.systems.includes(app.state.system)));
+    && (!x.systems || x.systems.includes(app.state.system))
+    && (!x.sets || x.sets.includes(set)));
+}
+
+// The system's scenario sets, but only when there is a choice to make.
+function menuSets() {
+  const sets = setsOf(systemEntry(app.state.system));
+  return sets.length > 1 ? sets : [];
 }
 
 const THEME_NAMES = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+const THEME_ICONS = { auto: 'auto', light: 'sun', dark: 'moon' };
 
 // The menu always has the theme switch, so the burger button always shows.
 function renderMenu() {
+  const sets = menuSets();
   const items = menuDownloads();
   els.menuBtn.hidden = false;
+  const current = activeSet().id;
+  const setsHtml = sets.length ? `
+    <p class="drawer-label" id="drawer-sets-label">Scenario set</p>
+    <div class="drawer-sets" role="group" aria-labelledby="drawer-sets-label">${sets.map((s) => `
+      <button type="button" class="drawer-link drawer-set" data-action="set" data-id="${esc(s.id)}" aria-pressed="${s.id === current}">
+        <span class="drawer-link-title">${esc(s.name)}</span>
+        ${s.description ? `<span class="drawer-link-desc">${esc(s.description)}</span>` : ''}
+      </button>`).join('')}
+    </div>` : '';
   const theme = app.state.theme;
   const themeHtml = `
+    <div class="drawer-theme">
     <p class="drawer-label" id="drawer-theme-label">Theme</p>
     <div class="seg drawer-seg" role="group" aria-labelledby="drawer-theme-label">${THEMES.map((t) => `
-      <button type="button" data-action="theme" data-id="${t}" aria-pressed="${t === theme}">${THEME_NAMES[t]}</button>`).join('')}
+      <button type="button" data-action="theme" data-id="${t}" aria-pressed="${t === theme}" aria-label="${THEME_NAMES[t]}" title="${THEME_NAMES[t]}"><svg class="icon" aria-hidden="true"><use href="#i-${THEME_ICONS[t]}"/></svg></button>`).join('')}
+    </div>
     </div>`;
   // target=_blank keeps the installed app on screen: in an iPhone home-screen app a
   // same-window PDF has no back button. The list is only rewritten when it changed,
@@ -241,7 +297,8 @@ function renderMenu() {
       <span class="drawer-link-title">${esc(x.title)}<span class="sr-only"> (PDF)</span></span>
       ${x.description ? `<span class="drawer-link-desc">${esc(x.description)}</span>` : ''}
     </a>`).join('');
-  const html = themeHtml + (links ? `<p class="drawer-label">Downloads</p>${links}` : '');
+  const html = (setsHtml ? setsHtml + '<hr class="drawer-rule">' : '')
+    + (links ? `<p class="drawer-label">Downloads</p>${links}` : '') + themeHtml;
   if (html === app.menuHtml) return;
   app.menuHtml = html;
   els.menuList.innerHTML = html;
@@ -255,8 +312,8 @@ function openMenu() {
   els.scrim.classList.add('show');
   document.documentElement.classList.add('menu-open');
   els.menuBtn.setAttribute('aria-expanded', 'true');
-  // Focus starts on the current theme, the first control in the menu.
-  (els.drawer.querySelector('.drawer-seg [aria-pressed="true"]') ?? els.drawer.querySelector('.drawer-close')).focus();
+  // Focus starts on the active scenario set, else the current theme (the first controls in the menu).
+  (els.drawer.querySelector('.drawer-set[aria-pressed="true"], .drawer-seg [aria-pressed="true"]') ?? els.drawer.querySelector('.drawer-close')).focus();
 }
 
 function closeMenu({ focus = true } = {}) {
@@ -302,7 +359,7 @@ function mapHtml() {
     diagram: zone?.diagram,
     markers: opts.flatMap((o) => o.markers ?? []),
     names: playerNames(),
-    emptyText: 'Choose deployment zones',
+    emptyText: app.data.emptyMapText ?? 'Choose deployment zones',
   });
 }
 
@@ -323,12 +380,12 @@ function scenarioView() {
     <article class="card mission">
       <header class="card-head">
         <div>
-          <p class="eyebrow">${esc(d.name)} · ${esc(d.edition ?? '')}</p>
+          <p class="eyebrow">${esc(eyebrowText())}</p>
           <h2>Battle scenario</h2>
         </div>
         <div class="head-actions">
           <button type="button" class="btn small" data-action="reset-scenario" aria-label="Reset the scenario choices" ${anyPicked ? '' : 'disabled'}>${icon('reset')} Reset</button>
-          <button type="button" class="btn primary small" data-action="roll-all">${icon('dice')} Roll all</button>
+          ${d.categories.some(rollable) ? `<button type="button" class="btn primary small" data-action="roll-all">${icon('dice')} Roll all</button>` : ''}
         </div>
       </header>
       ${mapHtml()}
@@ -358,7 +415,7 @@ function categoryCard(c) {
   return `<article class="card" id="cat-${esc(c.id)}">
     <header class="card-head">
       <h2>${icon(c.icon)} ${esc(c.name)}</h2>
-      <button type="button" class="btn small" data-action="roll" data-cat="${esc(c.id)}" aria-label="Roll a D${die} for ${esc(c.name)}">${icon('dice')} D${die}</button>
+      ${rollable(c) ? `<button type="button" class="btn small" data-action="roll" data-cat="${esc(c.id)}" aria-label="Roll a D${die} for ${esc(c.name)}">${icon('dice')} D${die}</button>` : ''}
     </header>
     <div class="chips" role="group" aria-label="${esc(c.name)}">
       ${c.options.map((o) => `<button type="button" class="chip" aria-pressed="${sel?.id === o.id}" data-action="pick" data-cat="${esc(c.id)}" data-opt="${esc(o.id)}">
@@ -481,10 +538,11 @@ function killsRow(p, i) {
   const per = killVP();
   if (!app.data.game?.tiebreak && !per) return '';
   const kills = p.kills ?? 0;
+  const every = killsPerVP();
   return `<div class="kills">
     <div class="k-head">
       <span class="k-label">${icon('crosshair')} Kills</span>
-      ${per ? `<small>+${per} ${esc(scoreUnit())} each</small>` : '<small>tie-break</small>'}
+      ${per ? `<small>+${per} ${esc(scoreUnit())} ${every > 1 ? `per ${every} kills` : 'each'}</small>` : '<small>tie-break</small>'}
     </div>
     <div class="k-ctrl">
       <button type="button" class="k-btn" data-action="kill" data-p="${i}" data-d="-1" aria-label="Remove a kill from ${esc(p.name)}" ${kills ? '' : 'disabled'}>${icon('minus')}</button>
@@ -587,7 +645,7 @@ function rulesView() {
   const full = app.state.rulesMode === 'full';
   return `<section class="stack">
     <div class="rules-head">
-      <div><p class="eyebrow">${esc(d.name)} · ${esc(d.edition ?? '')}</p><h2>Rules reference</h2></div>
+      <div><p class="eyebrow">${esc(eyebrowText())}</p><h2>Rules reference</h2></div>
       <div class="seg" role="group" aria-label="Detail level">
         <button type="button" data-action="rules-mode" data-mode="summary" aria-pressed="${!full}">Summary</button>
         <button type="button" data-action="rules-mode" data-mode="full" aria-pressed="${full}">Full</button>
@@ -595,10 +653,27 @@ function rulesView() {
     </div>
     <h3 class="section-title">This battle</h3>
     ${d.categories.map((c) => ruleCard(picked(c.id), full, { kicker: c.name, icon: c.icon, map: true })).join('')}
-    ${d.general?.length ? `<h3 class="section-title">General rules</h3>
-      ${d.general.map((g) => ruleCard(g, full, { icon: g.icon ?? 'book' })).join('')}` : ''}
-    <p class="disclaimer">${d.source?.book ? `Rules paraphrased from the ${esc(d.source.book)}; page numbers refer to that book. ` : ''}Unofficial fan-made tool, not affiliated with Warlord Games.</p>
+    ${generalCards(d.general ?? [], full)}
+    <p class="disclaimer">${sourceNote(d.source)}Unofficial fan-made tool, not affiliated with Warlord Games.</p>
   </section>`;
+}
+
+// General rule cards, under one heading per "group" (default: "General rules").
+function generalCards(items, full) {
+  let group = null;
+  return items.map((g) => {
+    const name = g.group ?? 'General rules';
+    const heading = name === group ? '' : `<h3 class="section-title">${esc(name)}</h3>`;
+    group = name;
+    return heading + ruleCard(g, full, { icon: g.icon ?? 'book' });
+  }).join('');
+}
+
+function sourceNote(source) {
+  if (!source?.book) return '';
+  return source.verbatim
+    ? `Content as written in ${esc(source.book)}; page numbers refer to that PDF. `
+    : `Rules paraphrased from the ${esc(source.book)}; page numbers refer to that book. `;
 }
 
 function ruleCard(item, full, { kicker, icon: ic, map } = {}) {
@@ -704,7 +779,10 @@ function addKill(p, dk) {
   let d = 0;
   const per = killVP();
   if (per) {
-    const vp = Math.max(0, player.vp + k * per);
+    // Whole awards only: with "killsPerVP": 2 the 1st kill scores nothing and the 2nd scores.
+    const every = killsPerVP();
+    const awards = Math.floor(after / every) - Math.floor(before / every);
+    const vp = Math.max(0, player.vp + awards * per);
     d = vp - player.vp;
     player.vp = vp;
   }
@@ -721,6 +799,15 @@ const actions = {
   view: ({ view }) => setView(view),
 
   menu: () => openMenu(),
+
+  // Switch scenario set (e.g. Standard Scenarios / Commander's Compendium) from the menu.
+  set: async ({ id }) => {
+    closeMenu();
+    if (id === activeSet().id) return;
+    await switchSystem(app.state.system, id);
+    window.scrollTo({ top: 0 });
+    toast(`Switched to ${activeSet().name}`);
+  },
 
   'menu-close': () => closeMenu(),
 
@@ -743,7 +830,7 @@ const actions = {
 
   'roll-all': () => {
     // In rulebook order (victory, zones, type), so later rolls respect earlier picks.
-    const results = app.data.categories.map((c) => rollCategory(c.id));
+    const results = app.data.categories.filter(rollable).map((c) => rollCategory(c.id));
     const rerolled = results.flatMap((r) => r.skipped.map((s) => s.opt.name));
     buzz();
     save();
@@ -756,7 +843,7 @@ const actions = {
   'reset-scenario': () => {
     if (!pickedOptions().length) return;
     if (!confirm('Reset the scenario? Your chosen options and dice results will be cleared.')) return;
-    app.state.picks[app.state.system] = {};
+    app.state.picks[app.data.id] = {};
     app.rolls = {};
     save();
     render();

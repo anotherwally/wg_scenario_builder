@@ -842,7 +842,7 @@ details.full[open] > summary .chev { transform: rotate(180deg); }
 .drawer-close { position: absolute; top: 2px; right: -6px; width: 40px; height: 40px; margin: 0; }
 .drawer-close .icon { width: 22px; height: 22px; }
 
-.drawer-list { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; }
+.drawer-list { display: flex; flex: 1; flex-direction: column; gap: 4px; padding-top: 14px; }
 .drawer-link {
   display: flex;
   flex-direction: column;
@@ -861,7 +861,7 @@ details.full[open] > summary .chev { transform: rotate(180deg); }
 .drawer-link-desc { font-size: 13px; line-height: 1.35; color: var(--muted); }
 @media (hover: hover) { .drawer-link:hover { background: var(--surface); } }
 
-/* Section labels and the Auto / Light / Dark theme switch in the menu. */
+/* Section labels, the scenario set switch and the Auto / Light / Dark theme switch in the menu. */
 .drawer-label {
   margin: 12px 4px 2px;
   font: 700 12px/1 var(--font-head);
@@ -871,8 +871,23 @@ details.full[open] > summary .chev { transform: rotate(180deg); }
   color: var(--muted);
 }
 .drawer-label:first-child { margin-top: 0; }
+.drawer-sets { display: flex; flex-direction: column; gap: 6px; }
+/* A set button is a .drawer-link (same layout and hover) drawn as a bordered, selectable button. */
+.drawer-set {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.drawer-set[aria-pressed="true"] { border-color: var(--primary); background: var(--surface); }
+.drawer-rule { width: 100%; margin: 10px 0 2px; border: 0; border-top: 1px solid var(--muted); opacity: .6; }
+/* The theme switch sits at the bottom of the menu. */
+.drawer-theme { margin-top: auto; padding-top: 14px; }
 .drawer-seg { display: flex; margin-bottom: 6px; background: var(--surface); border: 1px solid var(--line); }
-.drawer-seg button { flex: 1; min-height: 40px; padding: 0 8px; color: var(--ink); cursor: pointer; }
+.drawer-seg button { flex: 1; display: grid; place-items: center; min-height: 40px; padding: 0 8px; color: var(--ink); cursor: pointer; }
+.drawer-seg button[aria-pressed="true"] { color: var(--primary-ink); }
+.drawer-seg .icon { width: 20px; height: 20px; }
 
 /* ---------- Toast ---------- */
 

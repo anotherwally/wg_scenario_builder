@@ -17,6 +17,10 @@ step and no server code, so it runs as-is on GitHub Pages.
 | **Rules** | Reference for the current battle and the general rules, with a **Summary / Full** toggle. |
 
 - Switch between **BA** and **K47** in the top bar. Each system remembers its own scenario picks.
+- Bolt Action has two **scenario sets**, chosen in the burger menu. **Standard Scenarios** (the default) are the
+  rulebook's roll-or-pick tables, easy to set up and tied to the rulebook. The **Commander's Compendium** is
+  ten fixed tournament missions with nothing to roll, plus the Compendium's guidelines, optional rules,
+  standard terrain and FAQ in the Rules tab. Each set remembers its own picks.
 - Pick **Auto**, **Light** or **Dark** under **Theme** in the burger menu. Auto follows the device's
   setting; the choice is saved with the rest of the app state.
 - Player names, turn, VP and the log are saved in the browser's `localStorage` on the device. A reload,
@@ -33,7 +37,8 @@ js/state.js             localStorage save and load
 js/diagram.js           Table map (SVG) built from JSON
 js/text.js              Escaping and the mini-markup for rule text
 data/systems.json       List of game systems
-data/bolt-action.json   Bolt Action scenario rules
+data/bolt-action.json   Bolt Action scenario rules (the "Standard Scenarios" set)
+data/bolt-action-compendium.json  Bolt Action "Commander's Compendium" set: missions and reference cards
 data/konflikt-47.json   Konflikt '47 scenario rules
 downloads/              Our own PDFs offered for download (listed in data/systems.json)
 assets/                 App icons
@@ -203,6 +208,7 @@ UI follows.
       "id": "victory", "name": "Victory Conditions", "shortName": "Victory",
       "icon": "target",           // any i-* symbol in index.html: target, map, deploy, dice, flag, book, clock, info, trophy
       "die": 6,
+      "rollable": false,          // optional: hide the dice buttons (nothing to roll; pick only)
       "options": [
         {
           "id": "top-secret",
@@ -222,6 +228,7 @@ UI follows.
           "drawUnlessEnded": true, // only a game-ending score button wins; otherwise a draw whatever the VP say (Top Secret)
           "scoreUnit": "VP",      // label on the score counter, e.g. "Obj" for Key Positions
           "killVP": 1,            // VP added per kill on the kill counter (Seek and Destroy, Grand Tactical)
+          "killsPerVP": 2,        // kills needed per "killVP" award (default 1; Tick-tack-toe: 1 VP per 2 kills)
           "tiebreak": false,      // turn the kills tie-breaker off (Seek and Destroy, which already scores kills)
           "excludes": ["fog-of-war"],  // option ids in other tables this rules out (re-rolled)
           "markers": [ { "x": 36, "y": 24, "label": "Briefcase", "ring": 12 } ]  // map marker + no-deploy ring
@@ -230,8 +237,14 @@ UI follows.
     }
   ],
   "general": [ { "id": "game-length", "name": "Game length", "icon": "clock", "summary": "…", "full": ["…"] } ]
+  // "general" cards can carry a "group" ("Guidelines for Orderly Play"): the Rules tab then shows one
+  // heading per group instead of the single "General rules" heading.
 }
 ```
+
+Other optional top-level keys: `"emptyMapText"` (text on the empty map, default "Choose deployment zones") and
+`"source": { …, "verbatim": true }` (the Rules tab then says "Content as written in…" instead of
+"Rules paraphrased from…").
 
 **Deployment zone maps.** A deployment-zone option can carry a `diagram`, drawn on the table in inches.
 `side` is `"a"` (player 1), `"b"` (player 2) or `"none"` (a no-deployment area drawn on top):
@@ -254,12 +267,28 @@ In JSON, write inches as `12\"` (escaped quote).
 entry to `data/systems.json`. To give it its own colours, add a `:root[data-system="<id>"]` block in
 `css/styles.css`.
 
+**Scenario sets.** A system can offer several scenario sets, each its own data file with its own picks. List
+them under the system in `data/systems.json`. The first one is the default:
+
+```json
+{ "id": "bolt-action", "name": "Bolt Action", "shortName": "BA", "file": "data/bolt-action.json",
+  "sets": [
+    { "id": "standard",   "name": "Standard Scenarios",     "description": "…", "file": "data/bolt-action.json" },
+    { "id": "compendium", "name": "Commander's Compendium", "description": "…", "file": "data/bolt-action-compendium.json" }
+  ] }
+```
+
+Each set's file needs its own `id` (picks and dismissed notices are saved under it). A system with no `sets`
+list works as before from its `file`, and its menu shows no set switch.
+
 After changing which files exist, bump `CACHE` in `sw.js` and update its `CORE` list.
 
 ## Offering PDFs for download
 
-The burger button at the top left opens a side menu with a link for each PDF. The button only appears when
-`data/systems.json` lists at least one PDF that applies to the current game system.
+The burger button at the top left opens a side menu with the scenario set switch (when the game system has
+several sets), the Auto / Light / Dark theme switch and a link for each PDF. The button is always shown, because
+of the theme switch. The "Downloads" group only appears when `data/systems.json` lists at least one PDF that
+applies to the current game system.
 
 1. Put the PDF in `downloads/`. Only publish your own work here. `.gitignore` blocks `*.pdf` everywhere
    else on purpose (no rulebooks or other copyrighted material), with an exception for `downloads/`.
@@ -276,7 +305,7 @@ The burger button at the top left opens a side menu with a link for each PDF. Th
    ]
    ```
 
-   `description` is optional. Leave out `systems` to show the PDF for every game system.
+   `description` is optional. Leave out `systems` to show the PDF for every game system. Add `"sets": ["compendium"]` (scenario set ids from `sets` in the same file) to show it only while one of those sets is active.
 3. Release as usual (see Hosting). The deploy copies the whole `downloads/` folder.
 
 A PDF is cached for offline use the first time someone opens it online. To have it available offline from
@@ -304,3 +333,8 @@ Main differences between the two systems, reflected in the data:
 
 This site is public on GitHub Pages, so keep the rules text in your own words. Don't paste rulebook
 pages in verbatim, because that text is Warlord Games' copyright.
+
+The one exception is `data/bolt-action-compendium.json`. It reproduces the community-written **Commander's
+Compendium** (v1.01, by Bo Mortensen & David Hesselfeldt), whose "How to use this compendium" page invites
+readers to copy, adapt and integrate its content. It is shown as written (only obvious typos fixed), with the
+authors credited on the Rules tab. It paraphrases nothing from the Warlord Games rulebook.
