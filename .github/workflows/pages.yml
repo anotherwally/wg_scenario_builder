@@ -63,6 +63,7 @@ jobs:
             --exclude='/_site' \
             --exclude='.*' \
             --exclude='/README.md' \
+            --exclude='/rules-text' \
             ./ _site/
           test -f _site/index.html
           echo "Files to publish:"

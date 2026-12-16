@@ -8,7 +8,8 @@
   "statusNote": "Rules paraphrased from the Konflikt '47 Second Edition rulebook (pp. 142–153). Read them through, then set \"status\" to \"verified\" in data/konflikt-47.json to hide this notice.",
   "source": {
     "book": "Konflikt '47 Second Edition rulebook",
-    "pages": "142–153"
+    "pages": "142–153",
+    "rights": "Warlord Games Ltd"
   },
   "table": { "width": 72, "height": 48, "label": "6' × 4' table" },
   "game": {

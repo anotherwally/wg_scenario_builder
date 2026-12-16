@@ -6,7 +6,8 @@ step and no server code, so it runs as-is on GitHub Pages.
 
 **Live site: <https://fieldorders.anotherwally.dev>**
 
-> Unofficial fan-made tool. Not affiliated with Warlord Games.
+> Unofficial, non-commercial fan-made tool. Not affiliated with Warlord Games. All rights to the Bolt Action and
+> Konflikt '47 rules text belong to Warlord Games Ltd; it comes from the rulebooks of those games.
 
 ## What it does
 
@@ -43,6 +44,7 @@ data/systems.json       List of game systems
 data/bolt-action.json   Bolt Action scenario rules (the "Standard Scenarios" set)
 data/bolt-action-compendium.json  Bolt Action "Commander's Compendium" set: missions and reference cards
 data/konflikt-47.json   Konflikt '47 scenario rules
+rules-text/import.py    Puts pasted rulebook text into a data file (see About the rules text)
 downloads/              Our own PDFs offered for download (listed in data/systems.json)
 assets/                 App icons
 sw.js                   Offline cache
@@ -185,7 +187,7 @@ Analytics**, site `fieldorders.anotherwally.dev`.
    your own domain if you set one in **Settings → Pages**.
 
 All paths are relative, so the app works both from a project sub-path and at the root of a custom domain.
-The workflow publishes everything in the repo root except hidden files and this README.
+The workflow publishes everything in the repo root except hidden files, `rules-text/` and this README.
 
 ## Editing the rules data
 
@@ -199,7 +201,8 @@ UI follows.
   "edition": "Third Edition",
   "status": "verified",           // anything else (e.g. "review") shows statusNote as a dismissible banner
   "statusNote": "…",
-  "source": { "book": "Bolt Action Third Edition rulebook", "pages": "162–174" },
+  "source": { "book": "Bolt Action Third Edition rulebook", "pages": "162–174",
+              "rights": "Warlord Games Ltd" },   // rights holder, cited on the Rules tab (required for Warlord Games text)
   "table": { "width": 72, "height": 48, "label": "6' × 4' table" },   // inches
   "game": {
     "turns": 6,
@@ -248,8 +251,9 @@ UI follows.
 ```
 
 Other optional top-level keys: `"emptyMapText"` (text on the empty map, default "Choose deployment zones") and
-`"source": { …, "verbatim": true }` (the Rules tab then says "Content as written in…" instead of
-"Rules paraphrased from…").
+`"verbatim"` inside `source`, which changes the Rules tab's "Rules paraphrased from…" note. `true` means everything
+is as written. `"full"` means only the `full` texts are, with paraphrased summaries; if `rights` is set too, each
+expanded "Full rules" block on the Scenario tab also shows the credit.
 
 **Deployment zone maps.** A deployment-zone option can carry a `diagram`, drawn on the table in inches.
 `side` is `"a"` (player 1), `"b"` (player 2) or `"none"` (a no-deployment area drawn on top):
@@ -336,10 +340,28 @@ Main differences between the two systems, reflected in the data:
 | Key Positions | Objectives can't be doubled up | Markers that can't be placed legally stack up and count as two |
 | Capturing objectives | Unit ends its *activation* within 3" | Unit ends its *movement* within 3" |
 
-This site is public on GitHub Pages, so keep the rules text in your own words. Don't paste rulebook
-pages in verbatim, because that text is Warlord Games' copyright.
+**Using the rulebook text.** Warlord Games has said (December 2026) that this tool may use its rulebook text as
+is, for both Bolt Action and Konflikt '47, on these conditions:
 
-The one exception is `data/bolt-action-compendium.json`. It reproduces the community-written **Commander's
+- **Cite it.** State that the rights to the text belong to Warlord Games Ltd and which rulebook it's from. The
+  Rules tab does this from `source.book` and `source.rights`, so keep both set. PDFs in `downloads/` that use
+  rulebook text need the same citation.
+- **Keep it non-commercial.** The tool can't be part of a commercial platform, such as a third-party paid app or
+  website.
+
+**Summaries stay paraphrased**, because they're quicker to read during a game. The `full` texts are meant to carry the
+official wording. To put it in, for each game (`bolt-action` or `konflikt-47`):
+
+1. Run `python3 rules-text/import.py bolt-action`. The first run creates `rules-text/bolt-action.txt`, with one
+   section per rule and its page number.
+2. Paste the rulebook text into each section. The top of the file explains how to mark headings, bullets and bold.
+3. Run the same command again. It replaces only the `full` texts and sets `"verbatim": "full"`. If any section is
+   still empty, it lists those and changes nothing. It also lists words that were split by a hyphen, to check by eye.
+
+A data file without `"verbatim": "full"` still has paraphrased `full` texts. The pasted `.txt` files are ignored by
+git. The permission covers the rules text only, so the rulebook PDFs themselves still stay out of the repo.
+
+`data/bolt-action-compendium.json` is separate. It reproduces the community-written **Commander's
 Compendium** (v1.01, by Bo Mortensen & David Hesselfeldt), whose "How to use this compendium" page invites
 readers to copy, adapt and integrate its content. It is shown as written (only obvious typos fixed), with the
 authors credited on the Rules tab. It paraphrases nothing from the Warlord Games rulebook. The D10 mission roll

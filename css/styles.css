@@ -556,6 +556,7 @@ details.full[open] > summary .chev { transform: rotate(180deg); }
 .rich li { margin: 3px 0; }
 .rich li::marker { color: var(--primary); }
 .rich strong { color: var(--accent); }
+.text-credit { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
 
 /* ---------- Battle view ---------- */
 

@@ -82,6 +82,10 @@ __pycache__/
 # (e.g. data/bolt-action.private.json). See README "About the rules text".
 data/*.private.json
 
+# Pasted rulebook text, the input for rules-text/import.py. The imported text goes
+# into data/*.json, where the app shows it with the Warlord Games citation.
+rules-text/*.txt
+
 # Scratch files
 *.tmp
 *.bak

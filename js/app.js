@@ -363,12 +363,20 @@ function mapHtml() {
   });
 }
 
-function fullRules(key, full, label = 'Full rules') {
-  if (!full) return '';
+function fullRules(key, item, label = 'Full rules') {
+  if (!item.full) return '';
   return `<details class="full" data-key="${esc(key)}" ${app.open.has(key) ? 'open' : ''}>
     <summary>${icon('book')} ${esc(label)} ${icon('chevron', 'icon chev')}</summary>
-    <div class="rich">${richText(full)}</div>
+    <div class="rich">${richText(item.full)}</div>
+    ${textCredit(item)}
   </details>`;
+}
+
+// Credit right under official wording, since this view has no source note.
+function textCredit(item) {
+  const { book, rights, verbatim } = app.data.source ?? {};
+  if (!verbatim || !rights) return '';
+  return `<p class="text-credit">From the ${esc(book)}${item.page ? `, p. ${esc(item.page)}` : ''}. All rights to this text belong to ${esc(rights)}.</p>`;
 }
 
 /* ---------- Scenario view ---------- */
@@ -439,7 +447,7 @@ function categoryCard(c) {
       ${conflictNote(sel, c)}
       <h3>${esc(sel.name)} ${pageRef(sel)}</h3>
       <p class="summary">${esc(sel.summary)}</p>
-      ${fullRules(`${c.id}:${sel.id}`, sel.full)}
+      ${fullRules(`${c.id}:${sel.id}`, sel)}
     </div>` : `<div class="detail"><p class="empty">${esc(c.prompt ?? 'Pick an option or roll the dice.')}</p></div>`}
   </article>`;
 }
@@ -666,7 +674,7 @@ function rulesView() {
     <h3 class="section-title">This battle</h3>
     ${d.categories.map((c) => ruleCard(picked(c.id), full, { kicker: c.name, icon: c.icon, map: true })).join('')}
     ${generalCards(d.general ?? [], full)}
-    <p class="disclaimer">${sourceNote(d.source)}Unofficial fan-made tool, not affiliated with Warlord Games.</p>
+    <p class="disclaimer">${sourceNote(d.source)}Unofficial, non-commercial fan-made tool, not affiliated with Warlord Games.</p>
   </section>`;
 }
 
@@ -681,11 +689,16 @@ function generalCards(items, full) {
   }).join('');
 }
 
+// Where the rules come from and who owns them. Warlord Games allows its rules text
+// here only with this citation, so keep "rights" set in its data files.
+// "verbatim": true = everything is as written; "full" = only the full text is.
 function sourceNote(source) {
   if (!source?.book) return '';
-  return source.verbatim
-    ? `Content as written in ${esc(source.book)}; page numbers refer to that PDF. `
-    : `Rules paraphrased from the ${esc(source.book)}; page numbers refer to that book. `;
+  const book = esc(source.book);
+  let origin = `Rules paraphrased from the ${book}; page numbers refer to that book. `;
+  if (source.verbatim === 'full') origin = `Full rules as written in the ${book}; summaries are paraphrased. Page numbers refer to that book. `;
+  else if (source.verbatim) origin = `Content as written in the ${book}; page numbers refer to that document. `;
+  return origin + (source.rights ? `All rights to the rules text belong to ${esc(source.rights)}. ` : '');
 }
 
 function ruleCard(item, full, { kicker, icon: ic, map } = {}) {
