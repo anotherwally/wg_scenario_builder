@@ -1,4 +1,4 @@
-// Scenario Selector: a static app for Bolt Action / Konflikt '47 battle scenarios.
+// Field Orders: a static app for Bolt Action / Konflikt '47 battle scenarios.
 // There's no build step. Everything renders from data/*.json into #view.
 
 import { loadState, saveState, newGame, THEMES } from './state.js';

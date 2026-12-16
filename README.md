@@ -1,4 +1,4 @@
-# Scenario Selector: Bolt Action & Konflikt '47
+# Field Orders: Bolt Action & Konflikt '47
 
 A small static web app for setting up **Battle Scenarios** and keeping score in two-player games of
 **Bolt Action** (3rd ed.) and **Konflikt '47** (2nd ed.). It's built for phones. It needs no build

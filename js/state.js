@@ -1,7 +1,7 @@
 // Game state lives in the browser's localStorage, so it survives a page
 // reload or the phone locking mid-game. Nothing is sent anywhere.
 
-const KEY = 'scenario-selector/v1';
+const KEY = 'scenario-selector/v1'; // the app's old name; renaming it would lose saved games
 const VERSION = 1;
 export const THEMES = ['auto', 'light', 'dark'];
 

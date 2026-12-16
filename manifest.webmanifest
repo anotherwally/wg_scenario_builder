@@ -1,6 +1,6 @@
 {
-  "name": "Scenario Selector: Bolt Action & Konflikt '47",
-  "short_name": "Scenarios",
+  "name": "Field Orders: Bolt Action & Konflikt '47",
+  "short_name": "Field Orders",
   "description": "Pick battle scenarios and keep score for two players.",
   "start_url": "./",
   "scope": "./",
