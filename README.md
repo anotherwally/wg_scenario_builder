@@ -351,8 +351,7 @@ Main differences between the two systems, reflected in the data:
 is, for both Bolt Action and Konflikt '47, on these conditions:
 
 - **Cite it.** State that the rights to the text belong to Warlord Games Ltd and which rulebook it's from. The
-  Rules tab does this from `source.book` and `source.rights`, so keep both set. PDFs in `downloads/` that use
-  rulebook text need the same citation.
+  Rules tab does this from `source.book` and `source.rights`, so keep both set.
 - **Keep it non-commercial.** The tool can't be part of a commercial platform, such as a third-party paid app or
   website.
 
