@@ -55,19 +55,7 @@
           "winMargin": 2,
           "killVP": 1,
           "scoring": [],
-          "diagram": {
-            "shapes": [
-              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
-              { "type": "rect", "side": "b", "x": 0, "y": 36, "w": 72, "h": 12 }
-            ],
-            "lines": [
-              { "x1": 0, "y1": 24, "x2": 72, "y2": 24, "label": "Table middle line" }
-            ],
-            "dims": [
-              { "x1": 60, "y1": 12, "x2": 60, "y2": 24, "label": "12\"" },
-              { "x1": 60, "y1": 24, "x2": 60, "y2": 36, "label": "12\"" }
-            ]
-          }
+          "diagram": { "layout": "long-edges" }
         },
         {
           "id": "key-positions",
@@ -98,20 +86,7 @@
             { "label": "Objective captured", "points": 1 },
             { "label": "Objective lost", "points": -1 }
           ],
-          "diagram": {
-            "shapes": [
-              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 36, "h": 24 },
-              { "type": "rect", "side": "b", "x": 36, "y": 24, "w": 36, "h": 24 },
-              { "type": "circle", "side": "none", "cx": 36, "cy": 24, "r": 12 }
-            ],
-            "lines": [
-              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 },
-              { "x1": 36, "y1": 0, "x2": 36, "y2": 48 }
-            ],
-            "dims": [
-              { "x1": 36, "y1": 24, "x2": 44.49, "y2": 15.51, "label": "12\"" }
-            ]
-          }
+          "diagram": { "layout": "quarters" }
         },
         {
           "id": "breakthrough-long-edges",
@@ -145,19 +120,7 @@
             { "label": "Unit moved off enemy DZE", "points": 3 },
             { "label": "Unit in enemy zone at end", "points": 1 }
           ],
-          "diagram": {
-            "shapes": [
-              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
-              { "type": "rect", "side": "b", "x": 0, "y": 36, "w": 72, "h": 12 }
-            ],
-            "lines": [
-              { "x1": 0, "y1": 24, "x2": 72, "y2": 24, "label": "Table middle line" }
-            ],
-            "dims": [
-              { "x1": 60, "y1": 12, "x2": 60, "y2": 24, "label": "12\"" },
-              { "x1": 60, "y1": 24, "x2": 60, "y2": 36, "label": "12\"" }
-            ]
-          }
+          "diagram": { "layout": "long-edges" }
         },
         {
           "id": "breakthrough-quarters",
@@ -190,20 +153,7 @@
             { "label": "Unit moved off enemy DZE", "points": 3 },
             { "label": "Unit in enemy zone at end", "points": 1 }
           ],
-          "diagram": {
-            "shapes": [
-              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 36, "h": 24 },
-              { "type": "rect", "side": "b", "x": 36, "y": 24, "w": 36, "h": 24 },
-              { "type": "circle", "side": "none", "cx": 36, "cy": 24, "r": 12 }
-            ],
-            "lines": [
-              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 },
-              { "x1": 36, "y1": 0, "x2": 36, "y2": 48 }
-            ],
-            "dims": [
-              { "x1": 36, "y1": 24, "x2": 44.49, "y2": 15.51, "label": "12\"" }
-            ]
-          }
+          "diagram": { "layout": "quarters" }
         },
         {
           "id": "sectors",
@@ -235,22 +185,7 @@
             { "label": "Unit in enemy zone", "points": 3 },
             { "label": "Unit in a neutral zone", "points": 1 }
           ],
-          "diagram": {
-            "shapes": [
-              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 36, "h": 24 },
-              { "type": "rect", "side": "b", "x": 36, "y": 24, "w": 36, "h": 24 },
-              { "type": "rect", "side": "none", "x": 36, "y": 0, "w": 36, "h": 24, "label": "Neutral zone", "labelAt": [54, 8] },
-              { "type": "rect", "side": "none", "x": 0, "y": 24, "w": 36, "h": 24, "label": "Neutral zone", "labelAt": [18, 40] },
-              { "type": "circle", "side": "none", "cx": 36, "cy": 24, "r": 12 }
-            ],
-            "lines": [
-              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 },
-              { "x1": 36, "y1": 0, "x2": 36, "y2": 48 }
-            ],
-            "dims": [
-              { "x1": 36, "y1": 24, "x2": 44.49, "y2": 15.51, "label": "12\"" }
-            ]
-          }
+          "diagram": { "layout": "sectors" }
         },
         {
           "id": "pin-grid",
@@ -282,22 +217,22 @@
             { "label": "Objective controlled (end of round)", "points": 3 }
           ],
           "markers": [
-            { "x": 18, "y": 12 }, { "x": 36, "y": 12 }, { "x": 54, "y": 12 },
-            { "x": 18, "y": 24 }, { "x": 36, "y": 24 }, { "x": 54, "y": 24 },
-            { "x": 18, "y": 36 }, { "x": 36, "y": 36 }, { "x": 54, "y": 36 }
+            { "x": "W/4", "y": "H/2-G" },
+            { "x": "W/2", "y": "H/2-G" },
+            { "x": "W*3/4", "y": "H/2-G" },
+            { "x": "W/4", "y": "H/2" },
+            { "x": "W/2", "y": "H/2" },
+            { "x": "W*3/4", "y": "H/2" },
+            { "x": "W/4", "y": "H/2+G" },
+            { "x": "W/2", "y": "H/2+G" },
+            { "x": "W*3/4", "y": "H/2+G" }
           ],
           "diagram": {
-            "shapes": [
-              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
-              { "type": "rect", "side": "b", "x": 0, "y": 36, "w": 72, "h": 12 }
-            ],
-            "lines": [
-              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 }
-            ],
+            "layout": "long-edges",
+            "midLabel": false,
+            "dimX": "W-D*6",
             "dims": [
-              { "x1": 66, "y1": 12, "x2": 66, "y2": 24, "label": "12\"" },
-              { "x1": 66, "y1": 24, "x2": 66, "y2": 36, "label": "12\"" },
-              { "x1": 0, "y1": 30, "x2": 18, "y2": 30, "label": "18\"" }
+              { "x1": 0, "y1": "H/2+D*6", "x2": "W/4", "y2": "H/2+D*6" }
             ]
           }
         },
@@ -333,22 +268,22 @@
             { "label": "3-in-a-line controlled (end of round)", "points": 3 }
           ],
           "markers": [
-            { "x": 18, "y": 12 }, { "x": 36, "y": 12 }, { "x": 54, "y": 12 },
-            { "x": 18, "y": 24 }, { "x": 36, "y": 24 }, { "x": 54, "y": 24 },
-            { "x": 18, "y": 36 }, { "x": 36, "y": 36 }, { "x": 54, "y": 36 }
+            { "x": "W/4", "y": "H/2-G" },
+            { "x": "W/2", "y": "H/2-G" },
+            { "x": "W*3/4", "y": "H/2-G" },
+            { "x": "W/4", "y": "H/2" },
+            { "x": "W/2", "y": "H/2" },
+            { "x": "W*3/4", "y": "H/2" },
+            { "x": "W/4", "y": "H/2+G" },
+            { "x": "W/2", "y": "H/2+G" },
+            { "x": "W*3/4", "y": "H/2+G" }
           ],
           "diagram": {
-            "shapes": [
-              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
-              { "type": "rect", "side": "b", "x": 0, "y": 36, "w": 72, "h": 12 }
-            ],
-            "lines": [
-              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 }
-            ],
+            "layout": "long-edges",
+            "midLabel": false,
+            "dimX": "W-D*6",
             "dims": [
-              { "x1": 66, "y1": 12, "x2": 66, "y2": 24, "label": "12\"" },
-              { "x1": 66, "y1": 24, "x2": 66, "y2": 36, "label": "12\"" },
-              { "x1": 0, "y1": 30, "x2": 18, "y2": 30, "label": "18\"" }
+              { "x1": 0, "y1": "H/2+D*6", "x2": "W/4", "y2": "H/2+D*6" }
             ]
           }
         },
@@ -380,19 +315,7 @@
           "scoring": [
             { "label": "Objective controlled (end of round)", "points": 1 }
           ],
-          "diagram": {
-            "shapes": [
-              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
-              { "type": "rect", "side": "b", "x": 0, "y": 36, "w": 72, "h": 12 }
-            ],
-            "lines": [
-              { "x1": 0, "y1": 24, "x2": 72, "y2": 24, "label": "Table middle line" }
-            ],
-            "dims": [
-              { "x1": 60, "y1": 12, "x2": 60, "y2": 24, "label": "12\"" },
-              { "x1": 60, "y1": 24, "x2": 60, "y2": 36, "label": "12\"" }
-            ]
-          }
+          "diagram": { "layout": "long-edges" }
         },
         {
           "id": "heartbreak-ridge",
@@ -428,22 +351,9 @@
             { "label": "Enemy objective", "points": 10 }
           ],
           "markers": [
-            { "x": 36, "y": 24, "label": "Centre" }
+            { "x": "W/2", "y": "H/2", "label": "Centre" }
           ],
-          "diagram": {
-            "shapes": [
-              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 36, "h": 24 },
-              { "type": "rect", "side": "b", "x": 36, "y": 24, "w": 36, "h": 24 },
-              { "type": "circle", "side": "none", "cx": 36, "cy": 24, "r": 12 }
-            ],
-            "lines": [
-              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 },
-              { "x1": 36, "y1": 0, "x2": 36, "y2": 48 }
-            ],
-            "dims": [
-              { "x1": 36, "y1": 24, "x2": 44.49, "y2": 15.51, "label": "12\"" }
-            ]
-          }
+          "diagram": { "layout": "quarters" }
         },
         {
           "id": "shifting-priorities",
@@ -474,21 +384,18 @@
             { "label": "Objective controlled (end of round)", "points": 1 }
           ],
           "markers": [
-            { "x": 9, "y": 24 }, { "x": 27, "y": 24 }, { "x": 45, "y": 24 }, { "x": 63, "y": 24 }
+            { "x": "W/8", "y": "H/2" },
+            { "x": "W*3/8", "y": "H/2" },
+            { "x": "W*5/8", "y": "H/2" },
+            { "x": "W*7/8", "y": "H/2" }
           ],
           "diagram": {
-            "shapes": [
-              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
-              { "type": "rect", "side": "b", "x": 0, "y": 36, "w": 72, "h": 12 }
-            ],
-            "lines": [
-              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 }
-            ],
+            "layout": "long-edges",
+            "midLabel": false,
+            "dimX": "W*7/36",
             "dims": [
-              { "x1": 14, "y1": 12, "x2": 14, "y2": 24, "label": "12\"" },
-              { "x1": 14, "y1": 24, "x2": 14, "y2": 36, "label": "12\"" },
-              { "x1": 45, "y1": 29, "x2": 63, "y2": 29, "label": "18\"" },
-              { "x1": 63, "y1": 19, "x2": 72, "y2": 19, "label": "9\"" }
+              { "x1": "W*5/8", "y1": "H/2+D*5", "x2": "W*7/8", "y2": "H/2+D*5" },
+              { "x1": "W*7/8", "y1": "H/2-D*5", "x2": "W", "y2": "H/2-D*5" }
             ]
           }
         },
@@ -532,22 +439,25 @@
             { "label": "Secret mission completed", "points": 3 },
             { "label": "Centre objective controlled", "points": 1 }
           ],
+          "sizes": {
+            "4x4": { "replace": [["the other two 18\" away to each side.", "the other two 12\" away to each side (18\" on a 6' × 4' table; this app's spacing for a 4' × 4' table)."]] }
+          },
           "markers": [
-            { "x": 18, "y": 24 }, { "x": 36, "y": 24 }, { "x": 54, "y": 24 }
+            { "x": "W/4", "y": "H/2" },
+            { "x": "W/2", "y": "H/2" },
+            { "x": "W*3/4", "y": "H/2" }
           ],
           "diagram": {
-            "shapes": [
-              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
-              { "type": "rect", "side": "b", "x": 0, "y": 36, "w": 72, "h": 12 }
-            ],
+            "layout": "long-edges",
+            "midLabel": false,
+            "gapDims": false,
             "lines": [
-              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 },
-              { "x1": 12, "y1": 12, "x2": 60, "y2": 12, "label": "Place objective" },
-              { "x1": 12, "y1": 36, "x2": 60, "y2": 36, "label": "Place objective" }
+              { "x1": "D*12", "y1": "D*12", "x2": "W-D*12", "y2": "D*12", "label": "Place objective" },
+              { "x1": "D*12", "y1": "H-D*12", "x2": "W-D*12", "y2": "H-D*12", "label": "Place objective" }
             ],
             "dims": [
-              { "x1": 36, "y1": 29, "x2": 54, "y2": 29, "label": "18\"" },
-              { "x1": 66, "y1": 36, "x2": 66, "y2": 48, "label": "12\"" }
+              { "x1": "W/2", "y1": "H/2+D*5", "x2": "W*3/4", "y2": "H/2+D*5" },
+              { "x1": "W-D*6", "y1": "H-D*12", "x2": "W-D*6", "y2": "H" }
             ]
           }
         }

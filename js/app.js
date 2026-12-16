@@ -2,7 +2,7 @@
 // There's no build step. Everything renders from data/*.json into #view.
 
 import { loadState, saveState, newGame, THEMES } from './state.js';
-import { esc, richText } from './text.js';
+import { esc, inlineText, richText } from './text.js';
 import { renderMap } from './diagram.js';
 
 const els = {
@@ -77,6 +77,43 @@ function activeSet(entry = systemEntry(app.state.system)) {
   return sets.find((s) => s.id === app.state.sets[entry.id]) ?? sets[0];
 }
 
+// A system's table sizes (the optional "tables" list in data/systems.json). Without
+// one, the data file's own "table" is the only size.
+function tablesOf(entry) {
+  if (Array.isArray(entry.tables) && entry.tables.length) return entry.tables;
+  const t = app.data?.table ?? {};
+  return [{ id: 'default', width: t.width ?? 72, height: t.height ?? 48, label: t.label }];
+}
+
+// The table size chosen for a system, or its first (standard) one. "label" is the
+// map caption, e.g. "4' × 4' table".
+function activeTable(entry = systemEntry(app.state.system)) {
+  const tables = tablesOf(entry);
+  const t = tables.find((x) => x.id === app.state.tables[entry.id]) ?? tables[0];
+  return { ...t, label: t.label ?? (t.name ? `${t.name} table` : ''), standard: t === tables[0] };
+}
+
+// How rule text is shown on the chosen table: distances are scaled on a half-scale table.
+function textOpts() { return { scale: activeTable().scale ?? 1 }; }
+
+// An option or rule card as it reads on the chosen table. Its "sizes" entry for that
+// table id (e.g. "3x3"), if any, replaces the matching fields, and its "replace" list
+// of [from, to] pairs swaps wording in the summary and full text, so one changed
+// sentence doesn't need a copy of the whole text.
+function forTable(item) {
+  const over = item?.sizes?.[activeTable().id];
+  if (!over) return item;
+  const { replace, ...fields } = over;
+  const out = { ...item, ...fields };
+  if (Array.isArray(replace) && replace.length) {
+    const swap = (text) => replace.reduce((t, [from, to]) => t.split(from).join(to), String(text ?? ''));
+    if (out.summary) out.summary = swap(out.summary);
+    if (Array.isArray(out.full)) out.full = out.full.map(swap);
+    else if (out.full) out.full = swap(out.full);
+  }
+  return out;
+}
+
 // Loads a game system and one of its scenario sets (default: the saved choice).
 // The choice is only remembered once that set's data has loaded.
 async function switchSystem(id, setId) {
@@ -134,7 +171,7 @@ function category(id) { return app.data?.categories.find((c) => c.id === id); }
 
 function picked(catId) {
   const id = currentPicks()[catId];
-  return category(catId)?.options.find((o) => o.id === id) ?? null;
+  return forTable(category(catId)?.options.find((o) => o.id === id)) ?? null;
 }
 
 function pickedOptions() {
@@ -183,11 +220,15 @@ function blockedBy(opt, catId) {
 // A category is rolled on a die unless its data says "rollable": false (pick only).
 const rollable = (c) => c.rollable !== false;
 
-// "Bolt Action · Third Edition", plus the chosen scenario set when the system has several.
+// "Bolt Action · Third Edition", plus the chosen scenario set when the system has several,
+// and the table size when it isn't the standard one.
 function eyebrowText() {
   const entry = systemEntry(app.state.system);
   const set = setsOf(entry).length > 1 ? activeSet(entry).name : '';
-  return [app.data.name, app.data.edition, set].filter(Boolean).join(' · ');
+  const table = activeTable(entry);
+  // No-break spaces keep "4' × 4'" on one line when the eyebrow wraps.
+  const size = table.standard ? '' : String(table.name ?? '').replace(/ /g, ' ');
+  return [app.data.name, app.data.edition, set, size].filter(Boolean).join(' · ');
 }
 
 function pageRef(item) {
@@ -264,6 +305,20 @@ function menuSets() {
   return sets.length > 1 ? sets : [];
 }
 
+// The table size switch, with a line about the chosen size. Only shown with a choice.
+function menuTablesHtml() {
+  const entry = systemEntry(app.state.system);
+  const tables = tablesOf(entry);
+  if (tables.length < 2) return '';
+  const current = activeTable(entry);
+  return `
+    <p class="drawer-label" id="drawer-tables-label">Table size</p>
+    <div class="seg drawer-seg drawer-sizes" role="group" aria-labelledby="drawer-tables-label">${tables.map((t) => `
+      <button type="button" data-action="table" data-id="${esc(t.id)}" aria-pressed="${t.id === current.id}">${esc(t.name ?? t.id)}</button>`).join('')}
+    </div>
+    ${current.description ? `<p class="drawer-link-desc drawer-size-desc">${esc(current.description)}</p>` : ''}`;
+}
+
 const THEME_NAMES = { auto: 'Auto', light: 'Light', dark: 'Dark' };
 const THEME_ICONS = { auto: 'auto', light: 'sun', dark: 'moon' };
 
@@ -297,7 +352,8 @@ function renderMenu() {
       <span class="drawer-link-title">${esc(x.title)}<span class="sr-only"> (PDF)</span></span>
       ${x.description ? `<span class="drawer-link-desc">${esc(x.description)}</span>` : ''}
     </a>`).join('');
-  const html = (setsHtml ? setsHtml + '<hr class="drawer-rule">' : '')
+  const tablesHtml = menuTablesHtml();
+  const html = [setsHtml, tablesHtml].filter(Boolean).map((h) => `${h}<hr class="drawer-rule">`).join('')
     + (links ? `<p class="drawer-label">Downloads</p>${links}` : '') + themeHtml;
   if (html === app.menuHtml) return;
   app.menuHtml = html;
@@ -355,7 +411,7 @@ function mapHtml() {
   const opts = pickedOptions();
   const zone = opts.find((o) => o.diagram);
   return renderMap({
-    table: app.data.table,
+    table: activeTable(),
     diagram: zone?.diagram,
     markers: opts.flatMap((o) => o.markers ?? []),
     names: playerNames(),
@@ -367,9 +423,23 @@ function fullRules(key, item, label = 'Full rules') {
   if (!item.full) return '';
   return `<details class="full" data-key="${esc(key)}" ${app.open.has(key) ? 'open' : ''}>
     <summary>${icon('book')} ${esc(label)} ${icon('chevron', 'icon chev')}</summary>
-    <div class="rich">${richText(item.full)}</div>
-    ${textCredit(item)}
+    <div class="rich">${richText(item.full, textOpts())}</div>
+    ${textCredit(item)}${scaledNote()}
   </details>`;
+}
+
+// Under rule text whose distances are shown scaled for the table (half scale).
+function scaledNote() {
+  const t = activeTable();
+  if (!t.scale || t.scale === 1) return '';
+  const how = t.scale === 0.5 ? 'halved' : 'scaled';
+  return `<p class="text-credit">Distances ${how} for the ${esc(t.label)} (dotted underline).</p>`;
+}
+
+// The chosen table's reminder under the map, for sizes other than the standard one.
+function sizeNote() {
+  const t = activeTable();
+  return t.note ? `<p class="size-note">${icon('info')} <span>${esc(t.note)}</span></p>` : '';
 }
 
 // Credit right under official wording, since this view has no source note.
@@ -408,6 +478,7 @@ function scenarioView() {
         </div>
       </header>
       ${mapHtml()}
+      ${sizeNote()}
       <ul class="picks">
         ${d.categories.map((c) => {
           const o = picked(c.id);
@@ -446,7 +517,7 @@ function categoryCard(c) {
       ${rolled && sel.rollNote ? `<p class="roll-note">${icon('info')} <span>${esc(sel.rollNote)}</span></p>` : ''}
       ${conflictNote(sel, c)}
       <h3>${esc(sel.name)} ${pageRef(sel)}</h3>
-      <p class="summary">${esc(sel.summary)}</p>
+      <p class="summary">${inlineText(sel.summary, textOpts())}</p>
       ${fullRules(`${c.id}:${sel.id}`, sel)}
     </div>` : `<div class="detail"><p class="empty">${esc(c.prompt ?? 'Pick an option or roll the dice.')}</p></div>`}
   </article>`;
@@ -673,6 +744,7 @@ function rulesView() {
     </div>
     <h3 class="section-title">This battle</h3>
     ${d.categories.map((c) => ruleCard(picked(c.id), full, { kicker: c.name, icon: c.icon, map: true })).join('')}
+    ${tableCard(full)}
     ${generalCards(d.general ?? [], full)}
     <p class="disclaimer">${sourceNote(d.source)}Unofficial, non-commercial fan-made tool, not affiliated with Warlord Games.</p>
   </section>`;
@@ -685,7 +757,7 @@ function generalCards(items, full) {
     const name = g.group ?? 'General rules';
     const heading = name === group ? '' : `<h3 class="section-title">${esc(name)}</h3>`;
     group = name;
-    return heading + ruleCard(g, full, { icon: g.icon ?? 'book' });
+    return heading + ruleCard(forTable(g), full, { icon: g.icon ?? 'book' });
   }).join('');
 }
 
@@ -698,20 +770,33 @@ function sourceNote(source) {
   let origin = `Rules paraphrased from the ${book}; page numbers refer to that book. `;
   if (source.verbatim === 'full') origin = `Full rules as written in the ${book}; summaries are paraphrased. Page numbers refer to that book. `;
   else if (source.verbatim) origin = `Content as written in the ${book}; page numbers refer to that document. `;
-  return origin + (source.rights ? `All rights to the rules text belong to ${esc(source.rights)}. ` : '');
+  const t = activeTable();
+  const scaled = t.scale && t.scale !== 1 ? `On the ${esc(t.label)}, distances are shown ${t.scale === 0.5 ? 'halved' : 'scaled'}. ` : '';
+  return origin + scaled + (source.rights ? `All rights to the rules text belong to ${esc(source.rights)}. ` : '');
 }
 
-function ruleCard(item, full, { kicker, icon: ic, map } = {}) {
+// The chosen table size, as part of this battle. Its text is this app's own, written
+// for that size, so it's never scaled. Only shown when the system offers several sizes.
+function tableCard(full) {
+  const entry = systemEntry(app.state.system);
+  if (tablesOf(entry).length < 2) return '';
+  const t = activeTable(entry);
+  const item = { name: t.name, page: t.page, summary: t.summary ?? '', full: t.full };
+  return ruleCard(item, full, { kicker: 'Table size', icon: 'map', plain: true });
+}
+
+function ruleCard(item, full, { kicker, icon: ic, map, plain } = {}) {
   const eyebrow = kicker ? `<p class="eyebrow">${icon(ic)} ${esc(kicker)}</p>` : '';
   if (!item) {
     return `<article class="card rule">${eyebrow}
       <p class="empty">Not chosen yet. <button type="button" class="link" data-action="view" data-view="scenario">Choose one</button></p></article>`;
   }
   const heading = kicker ? esc(item.name) : `${icon(ic)} ${esc(item.name)}`;
+  const opts = plain ? {} : textOpts();
   return `<article class="card rule">${eyebrow}
     <h3 class="${kicker ? '' : 'with-icon'}">${heading} ${pageRef(item)}</h3>
     ${map && item.diagram ? mapHtml() : ''}
-    ${full ? `<div class="rich">${richText(item.full ?? item.summary)}</div>` : `<p class="summary">${esc(item.summary)}</p>`}
+    ${full ? `<div class="rich">${richText(item.full ?? item.summary, opts)}</div>` : `<p class="summary">${inlineText(item.summary, opts)}</p>`}
   </article>`;
 }
 
@@ -836,6 +921,18 @@ const actions = {
     await switchSystem(app.state.system, id);
     window.scrollTo({ top: 0 });
     toast(`Switched to ${activeSet().name}`);
+  },
+
+  // Switch table size (6' × 4', 4' × 4', 3' × 3') from the menu. The menu stays open,
+  // like the theme switch, so the line about the chosen size is visible.
+  table: ({ id }) => {
+    const entry = systemEntry(app.state.system);
+    if (id === activeTable(entry).id || !tablesOf(entry).some((t) => t.id === id)) return;
+    app.state.tables[entry.id] = id;
+    save();
+    render();
+    els.drawer.querySelector(`.drawer-sizes [data-id="${id}"]`)?.focus();
+    toast(`Table size: ${activeTable(entry).name}`);
   },
 
   'menu-close': () => closeMenu(),

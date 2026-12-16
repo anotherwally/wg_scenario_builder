@@ -1,7 +1,7 @@
 // Offline support. Network first, so updated rules show up as soon as you're
 // online; the cached copy is the fallback at a venue with no signal.
 // Bump CACHE when the file list changes.
-const CACHE = 'scenario-selector-v2';
+const CACHE = 'scenario-selector-v3';
 const CORE = [
   './',
   'index.html',

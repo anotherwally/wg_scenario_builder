@@ -109,7 +109,7 @@
             "Note that in this scenario, all units (including Infiltrators) must be deployed more than 12\" from the Intelligence Marker (or a Building containing it), so they cannot pick it up in the first turn of the game, unless of course they disembark from a Transport that has moved close enough, or also have the Fast special rule."
           ],
           "markers": [
-            { "x": 36, "y": 24, "label": "Intelligence", "ring": 12 }
+            { "x": "W/2", "y": "H/2", "label": "Intelligence", "ring": 12 }
           ],
           "winMargin": 1,
           "drawUnlessEnded": true,
@@ -147,7 +147,7 @@
             "The aim is to control the Strategic Objective at the end of the game. To control the Objective, one of your Infantry or Artillery units must end its movement within 3\" of the Objective, and there must be no enemy unit of any type within 3\" of it. It will remain under your control until the end of the game, or until an enemy unit captures it back, as described above. If one side controls the Strategic Objective at the end of the game they are the winner. If neither side controls the Objective the game is a draw."
           ],
           "markers": [
-            { "x": 36, "y": 24, "label": "Objective" }
+            { "x": "W/2", "y": "H/2", "label": "Objective" }
           ],
           "scoreUnit": "Obj",
           "winMargin": 1,
@@ -205,19 +205,10 @@
             "Divide the table into two halves, as per the map below. Both players roll a die. The highest scorer picks a Deployment Zone as their own; their opponent gets the opposite.",
             "Note: If you are using a smaller playing area, make sure to reduce the deployment distance away from the middle line or centre of the table proportionately, e.g. to 9\" for a 3' x 3' table."
           ],
-          "diagram": {
-            "shapes": [
-              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
-              { "type": "rect", "side": "b", "x": 0, "y": 36, "w": 72, "h": 12 }
-            ],
-            "lines": [
-              { "x1": 0, "y1": 24, "x2": 72, "y2": 24, "label": "Table middle line" }
-            ],
-            "dims": [
-              { "x1": 60, "y1": 12, "x2": 60, "y2": 24, "label": "12\"" },
-              { "x1": 60, "y1": 24, "x2": 60, "y2": 36, "label": "12\"" }
-            ]
-          }
+          "sizes": {
+            "3x3": { "replace": [["more than 12\" from the table middle line", "more than 9\" from the table middle line (12\" on a 6' × 4' table)"]] }
+          },
+          "diagram": { "layout": "long-edges" }
         },
         {
           "id": "quarters",
@@ -228,20 +219,10 @@
           "full": [
             "Divide the table into quarters, as per the map below. Both players roll a die. The highest scorer picks a quarter as their own Deployment Zone, and chooses one adjoining table side to be their table edge; their opponent gets the opposite quarter and table edge."
           ],
-          "diagram": {
-            "shapes": [
-              { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 36, "h": 24 },
-              { "type": "rect", "side": "b", "x": 36, "y": 24, "w": 36, "h": 24 },
-              { "type": "circle", "side": "none", "cx": 36, "cy": 24, "r": 12 }
-            ],
-            "lines": [
-              { "x1": 0, "y1": 24, "x2": 72, "y2": 24 },
-              { "x1": 36, "y1": 0, "x2": 36, "y2": 48 }
-            ],
-            "dims": [
-              { "x1": 36, "y1": 24, "x2": 44.49, "y2": 15.51, "label": "12\"" }
-            ]
-          }
+          "sizes": {
+            "3x3": { "replace": [["within 12\" of the centre of the table", "within 9\" of the centre of the table (12\" on a 6' × 4' table)"]] }
+          },
+          "diagram": { "layout": "quarters" }
         }
       ]
     },

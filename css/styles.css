@@ -356,47 +356,47 @@ h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; }
 .head-actions { display: flex; flex: none; gap: 8px; }
 
 .map-fig { margin: 0 0 12px; }
-.map-fig svg { display: block; width: 100%; height: auto; }
+.map-fig svg { display: block; width: 100%; height: auto; max-height: 75vh; }
 .map-fig figcaption { margin-top: 6px; font-size: 12px; color: var(--muted); text-align: center; }
 
-.tbl { fill: var(--table); stroke: var(--table-line); stroke-width: .5; }
-.grid { stroke: var(--table-line); stroke-width: .25; }
-.zone { stroke-width: .5; fill-opacity: .32; }
+.tbl { fill: var(--table); stroke: var(--table-line); stroke-width: calc(.5px * var(--u, 1)); }
+.grid { stroke: var(--table-line); stroke-width: calc(.25px * var(--u, 1)); }
+.zone { stroke-width: calc(.5px * var(--u, 1)); fill-opacity: .32; }
 .zone-a { fill: var(--p1); stroke: var(--p1); }
 .zone-b { fill: var(--p2); stroke: var(--p2); }
-.zone-none { fill: var(--table); fill-opacity: 1; stroke: var(--ink); stroke-width: .35; stroke-dasharray: 1.2 1; }
+.zone-none { fill: var(--table); fill-opacity: 1; stroke: var(--ink); stroke-width: calc(.35px * var(--u, 1)); stroke-dasharray: calc(1.2px * var(--u, 1)) calc(1px * var(--u, 1)); }
 .zlabel {
-  font: 700 3.2px var(--font-head);
+  font: 700 calc(3.2px * var(--u, 1)) var(--font-head);
   letter-spacing: .05em;
   text-transform: uppercase;
   fill: var(--ink);
   text-anchor: middle;
   dominant-baseline: central;
 }
-.zlabel.muted { fill: var(--muted); font-size: 2.8px; }
-.dim { stroke: var(--ink); stroke-width: .3; }
+.zlabel.muted { fill: var(--muted); font-size: calc(2.8px * var(--u, 1)); }
+.dim { stroke: var(--ink); stroke-width: calc(.3px * var(--u, 1)); }
 .dimlabel {
-  font: 700 2.6px var(--font-head);
+  font: 700 calc(2.6px * var(--u, 1)) var(--font-head);
   fill: var(--ink);
   text-anchor: middle;
   dominant-baseline: central;
   paint-order: stroke;
   stroke: var(--table);
-  stroke-width: 1px;
+  stroke-width: calc(1px * var(--u, 1));
 }
-.midline { stroke: var(--ink); stroke-width: .3; stroke-dasharray: 1 .8; opacity: .55; }
-.midlabel { font: 600 2.2px var(--font-head); letter-spacing: .05em; text-transform: uppercase; fill: var(--muted); }
-.ring { fill: none; stroke: var(--accent); stroke-width: .35; stroke-dasharray: 1.2 .9; }
-.marker circle { fill: var(--accent); stroke: var(--surface); stroke-width: .6; }
+.midline { stroke: var(--ink); stroke-width: calc(.3px * var(--u, 1)); stroke-dasharray: calc(1px * var(--u, 1)) calc(.8px * var(--u, 1)); opacity: .55; }
+.midlabel { font: 600 calc(2.2px * var(--u, 1)) var(--font-head); letter-spacing: .05em; text-transform: uppercase; fill: var(--muted); }
+.ring { fill: none; stroke: var(--accent); stroke-width: calc(.35px * var(--u, 1)); stroke-dasharray: calc(1.2px * var(--u, 1)) calc(.9px * var(--u, 1)); }
+.marker circle { fill: var(--accent); stroke: var(--surface); stroke-width: calc(.6px * var(--u, 1)); }
 .marker text {
-  font: 700 2.6px var(--font-head);
+  font: 700 calc(2.6px * var(--u, 1)) var(--font-head);
   text-transform: uppercase;
   letter-spacing: .05em;
   fill: var(--ink);
   text-anchor: middle;
   paint-order: stroke;
   stroke: var(--table);
-  stroke-width: 1px;
+  stroke-width: calc(1px * var(--u, 1));
 }
 
 .picks { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
@@ -507,8 +507,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; }
 }
 .rolled .icon { width: 16px; height: 16px; }
 
-/* What to do next after a roll (Breakthrough: roll a D6 for deployment). */
-.roll-note {
+/* What to do next after a roll (Breakthrough: roll a D6 for deployment), and the
+   table-size reminder under the map. */
+.roll-note, .size-note {
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -519,7 +520,11 @@ h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; }
   font-size: 14px;
   line-height: 1.35;
 }
-.roll-note .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--accent); }
+.roll-note .icon, .size-note .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--accent); }
+.size-note { margin: 0 0 12px; }
+
+/* A distance shown scaled for a smaller table (half scale); its title has the written value. */
+.scaled { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
 
 @keyframes pop {
   0% { transform: scale(.6) rotate(-12deg); opacity: 0; }
@@ -903,6 +908,9 @@ details.full[open] > summary .chev { transform: rotate(180deg); }
 .drawer-seg button { flex: 1; display: grid; place-items: center; min-height: 40px; padding: 0 8px; color: var(--ink); cursor: pointer; }
 .drawer-seg button[aria-pressed="true"] { color: var(--primary-ink); }
 .drawer-seg .icon { width: 20px; height: 20px; }
+/* Table size switch: the sizes as text, with a line about the chosen one under it. */
+.drawer-sizes button { font: 700 15px/1 var(--font-head); letter-spacing: .03em; white-space: nowrap; }
+.drawer-size-desc { margin: 0 4px; text-align: center; }
 
 /* ---------- Toast ---------- */
 

@@ -26,6 +26,7 @@ export function defaultState() {
     rulesMode: 'summary',
     theme: 'auto', // 'auto' follows the device; 'light' or 'dark' overrides it
     sets: {}, // { [systemId]: setId } the scenario set chosen for each system
+    tables: {}, // { [systemId]: tableId } the table size chosen for each system
     picks: {}, // { [dataId]: { [categoryId]: optionId } }, one entry per loaded data file
     dismissed: {}, // { [dataId]: true } for dismissed draft notices
     game: newGame(),
@@ -51,6 +52,7 @@ export function loadState() {
       ...base,
       ...saved,
       sets: isObject(saved.sets) ? saved.sets : {},
+      tables: isObject(saved.tables) ? saved.tables : {},
       theme: THEMES.includes(saved.theme) ? saved.theme : 'auto',
       picks: isObject(saved.picks) ? saved.picks : {},
       dismissed: isObject(saved.dismissed) ? saved.dismissed : {},
