@@ -9,7 +9,8 @@
   "source": {
     "book": "Bolt Action Third Edition rulebook",
     "pages": "162–174",
-    "rights": "Warlord Games Ltd"
+    "rights": "Warlord Games Ltd",
+    "verbatim": "full"
   },
   "table": { "width": 72, "height": 48, "label": "6' × 4' table" },
   "game": {
@@ -42,12 +43,9 @@
           "page": 164,
           "summary": "Destroy as much of the enemy as you can. Score 1 VP per enemy unit destroyed. You need a lead of 2 VP or more to win; anything less is a draw.",
           "full": [
-            "Both forces aim to inflict the heaviest losses they can while keeping their own troops alive.",
-            "## Scoring",
-            "- **1 VP** for each enemy unit destroyed.",
-            "## Winning",
-            "- Add up VP at the end of the game. A side with **at least 2 VP more** than the other wins a clear victory.",
-            "- Any smaller margin is a draw."
+            "The objective is simple – both sides must attempt to inflict maximum damage onto the other whilst preserving their own forces.",
+            "You score 1 victory point for every enemy unit destroyed.",
+            "At the end of the game calculate which side has won by adding up victory points as described above. If one side scores at least 2 more victory points than the other, then that side has won a clear victory. Otherwise, the result is deemed too close to call and honours are shared – a draw!"
           ],
           "winMargin": 2,
           "killVP": 1,
@@ -61,17 +59,12 @@
           "page": 164,
           "summary": "D3+4 objectives go on the table. Capture them with infantry or artillery. Whoever controls more of them at the end wins. Otherwise it's a draw.",
           "full": [
-            "A string of positions vital to the campaign must be taken. Both sides try to capture as many as they can.",
-            "## Placing objectives",
-            "- One player rolls D3+4. That is the number of objective markers (25mm round tokens) in play.",
-            "- Both players roll a die. The higher roller places the first marker anywhere on the table, then the players take turns until all markers are placed.",
-            "- Every marker must be more than 12\" from every other marker and more than 6\" from any table edge.",
-            "- Buildings or other scenery can stand in for markers. Agree beforehand how each one affects line of sight, movement and cover.",
-            "## Capturing",
-            "- To capture an objective, one of your infantry or artillery units must end its activation within 3\" of it, with no enemy unit of any type within 3\".",
-            "- Mark each captured objective as yours (a flag works well). It stays yours until the end of the game, or until the enemy captures it back the same way.",
-            "## Winning",
-            "- At the end of the game, the player who controls more objectives wins. Any other result is a draw."
+            "The battlefield includes a series of positions that are strategically vital for the continuation of the campaign and must be seized at all costs. The players must try to capture as many objectives as possible.",
+            "One of the players rolls a D3+4 – this is the number of objective markers used in this game – these should be round tokens 25mm in diameter. Then both players roll a die. The highest scorer places one objective marker anywhere on the table, then their opponent places a marker. Players continue to place objective markers until all of them have been placed. All objective markers must be more than 12\" from each other and more than 6\" from the table edge.",
+            "These objectives could be tactically important positions such as a building or hilltop, or supplies such as an ammo dump or fuel reserve, or maybe a command post, a vehicle repair shop, or an emplacement for long-range artillery or rocket launchers. In game terms, we assume that objectives are simple round plastic markers or tokens, but if the players prefer, objectives can be represented by scenic pieces instead. If they decided to do this, the important thing is that the players clearly identify the objectives before the battle begins and what rules they are going to use for them (how do they affect line of sight, movement, cover, etc.).",
+            "To capture an objective, one of your infantry or artillery units must end its activation within 3\" of the objective, and there must be no enemy unit of any type within 3\" of it.",
+            "Once you have captured an objective, mark it as yours with an appropriate model or token (a flag is ideal!). It will remain under your control until the end of the game, or until an enemy unit captures it back, as described above.",
+            "At the end of the game if you control more objectives than your opponent you win, otherwise the game is a draw."
           ],
           "scoreUnit": "Obj",
           "winMargin": 1,
@@ -87,15 +80,10 @@
           "page": 165,
           "summary": "Get units off the table across the enemy's deployment zone edge (3 VP each) or into the enemy zone (1 VP each). No reserves allowed. You need a lead of 2 VP or more to win.",
           "full": [
-            "Both sides try to break through the enemy line, or at least push troops into the enemy deployment zone.",
-            "## Special rules",
-            "- Units may deliberately leave the table across the enemy's deployment zone edge (DZE). The unit needs a successful Advance or Run order, and every model in it must move into contact with the enemy DZE.",
-            "- No units may be held in reserve. If you roll Fog of War for the deployment type, re-roll until you get something else.",
-            "## Scoring",
-            "- **3 VP** for each of your units that left the table across the enemy DZE before the game ended.",
-            "- **1 VP** for each of your units completely inside the enemy deployment zone at the end of the game.",
-            "## Winning",
-            "- A side with **at least 2 VP more** than the other wins a clear victory. Any smaller margin is a draw."
+            "Both players must try to move as many of their units off the table from the enemy player’s deployment zone’s edge (DZE for short), as shown on the maps on page 169, or at least get into the enemy deployment zone. Note that in this scenario, units are allowed to deliberately move off the enemy player’s DZE to reach their objective – to do so, the unit must be successfully ordered to Advance or Run, and then all the models in the unit need to move into contact with the enemy player’s DZE. Also note that in Breakthrough, units are not allowed to be placed in reserve (see page 172), so if you then roll a Fog of War result for the deployment type you will have to re-roll the die until you get a new result.",
+            "You score 3 victory points for each of your own units that has moved off the enemy player’s DZE before the end of the game.",
+            "You also score 1 victory point for each of your own units that at the end of the game is completely inside the enemy deployment zone.",
+            "At the end of the game, calculate which side has won by adding up victory points as described above. If one side scores at least 2 more victory points than the other, then that side has won a clear victory. Otherwise, the result is deemed too close to call and honours are shared – a draw!"
           ],
           "winMargin": 2,
           "excludes": ["fog-of-war"],
@@ -111,19 +99,14 @@
           "page": 165,
           "summary": "A briefcase of secret documents lies in the centre of the table. Grab it with infantry and carry it off your own table edge to win at once. If nobody does, it's a draw.",
           "full": [
-            "A transport plane has come down between the lines. Aboard was a staff officer's briefcase full of secret documents, and neither side can let the other get it.",
-            "## Set-up",
-            "- Place the briefcase marker (25mm round) in the centre of the table. A crate, a parachute or an officer model can stand in for it.",
-            "- The marker counts as impassable terrain, but it doesn't block line of sight or give cover.",
-            "- All units, infiltrators included, must deploy more than 12\" from the briefcase (or from the building it's in). Nobody can reach it on turn 1 except troops dropped off by a transport that has driven close enough.",
-            "## Seizing the briefcase",
-            "- An infantry unit seizes the briefcase by taking an Advance or Run order and ending its move with a model touching the marker (or occupying the building section it's in). That model carries it from then on.",
-            "- If the carrier is killed, pass the briefcase to another model in the same unit. If the whole unit is destroyed or removed, the briefcase stays where it was for anyone to pick up.",
-            "- If the carrying unit is wiped out in an assault, the winning enemy unit can take the briefcase at once and place it next to one of its models before regrouping.",
-            "- If the briefcase ends up in impassable terrain (a burning building, for example), units pick it up by moving into contact with that terrain.",
-            "## Winning",
-            "- The carrying unit may deliberately leave the table across its own deployment zone edge (DZE). It needs a successful Advance or Run order, and every model must move into contact with that edge.",
-            "- If a unit carries the briefcase off the table, the game ends immediately and that player wins. Otherwise the game is a draw."
+            "Enemy aircraft have shot down one of our light transport aircraft. Our men must locate the crash site and retrieve the briefcase of the high-ranking staff officer who was on board. This briefcase contains secret documents and it is imperative that we get to it before the enemy. Whatever happens, these documents must not fall into enemy hands.",
+            "First set up the briefcase marker in the centre of the table. This should be a 25mm diameter round marker, just like the objective markers in Key Positions, above. As units are under strict orders not to damage the briefcase, the marker is treated as impassable terrain (no effect on line of sight, cover, etc.). Players could of course use a model to represent the briefcase, such as a crate, or perhaps a fallen parachute, or any suitable officer model if preferred.",
+            "To seize the briefcase, an infantry unit must Advance or Run and end its move with one model touching the briefcase (or occupying the building section where the briefcase is). That model immediately picks up the briefcase and will carry it as its unit moves.",
+            "If the model carrying the marker is killed, the marker is immediately transferred to any other model in the unit. If the entire unit is destroyed/removed from play, the briefcase is left there for someone else to pick up later.",
+            "If the unit carrying the briefcase is destroyed in an assault, the enemy unit that destroyed it can immediately claim the briefcase and place it next to one of their models before they make their regroup move.",
+            "If the briefcase ever ends up in impassable terrain (e.g. a building it is in is set on fire), then units pick it up by moving into contact with that impassable terrain.",
+            "Note that in this scenario, the unit carrying the briefcase is allowed to deliberately move off its own deployment zone edge (DZE) – to do so, the unit must be successfully ordered to Advance or Run, and then all the models in the unit need to move into contact with their own DZE. If a unit carries the briefcase off the table, the game ends immediately and that player wins. Otherwise, the result is a draw.",
+            "Note that in this scenario, all units (including infiltrators, see page 120) must be deployed more than 12\" from the briefcase (or the building containing the briefcase), so they cannot seize it on Turn 1 of the game, unless of course they disembark from a transport that has moved close enough."
           ],
           "markers": [
             { "x": 36, "y": 24, "label": "Briefcase", "ring": 12 }
@@ -141,17 +124,13 @@
           "page": 166,
           "summary": "Each side has a base in its own zone. At the end of each turn, roll for every infantry or artillery unit within 3\" of the enemy base; a 4+ destroys it. The first to destroy the enemy base wins.",
           "full": [
-            "Recon has found the enemy headquarters. Attack it in strength, but leave enough troops behind to defend your own.",
-            "## Set-up",
-            "- Once the deployment zones and deployment type are decided, roll off. The loser places their base in their own deployment zone, no more than 20\" from the table middle line. Then the winner places theirs the same way.",
-            "- Bases are 25mm round markers, or a model such as a tent, dug-out, command vehicle, building, fuel dump or radio mast. Agree beforehand how it affects line of sight, movement and cover.",
-            "- All units, infiltrators included, must deploy more than 18\" from the enemy base.",
-            "## Destroying a base",
-            "- At the end of every game turn, roll a die for each of your infantry or artillery units that is within 3\" of the enemy base and isn't Down. Enemy units nearby don't stop this.",
-            "- On a **4+** the base is destroyed.",
-            "## Winning",
-            "- If a base is destroyed at the end of a turn, the game ends immediately.",
-            "- If you destroyed the enemy base and yours still stands, you win. If both bases fall at the end of the same turn, it's a draw."
+            "Scout planes have pinpointed the enemy HQ. Your objective is to reach the enemy position and destroy it. Strong enemy resistance is to be expected, so you must attack in force, but do make sure you leave a portion of your force behind in order to defend your own base of operations.",
+            "After determining deployment zones and deployment type, the players roll-off. The loser places their base in their deployment zone, up to 20\" away from the table middle line. The other player then places their base in their deployment zone in the same way.",
+            "Note that in this scenario, all units (including infiltrators) must be deployed more than 18\" from the enemy base.",
+            "These ‘bases’ should be 25mm diameter round markers, just like the objective markers in Key Positions, page 164. Alternatively, they can be represented by a model command post (tent, dug-out, command vehicle, etc.) or similar element (e.g. building, fuel dump, radio mast, etc.) – the important thing is that both players clearly identify their bases at the start of the game and what rules they are going to use for them (how do they affect line of sight, movement, cover, etc.).",
+            "Both sides must destroy their enemy’s base – imagine the units are equipped with satchel charges for this mission.",
+            "At the end of any game turn, roll a die for each of your infantry or artillery units that is not Down and is within 3\" of the enemy base (even if there is an enemy unit of any type within 3\" of it!). On a roll of 4+, the base is destroyed.",
+            "If at the end of any game turn a base is destroyed, the game ends immediately. If a player has destroyed their opponent’s base while their own still stands, that player is the winner. If both bases are destroyed at the end of the same turn, the game is a draw."
           ],
           "winMargin": 1,
           "scoring": [
@@ -165,14 +144,9 @@
           "page": 167,
           "summary": "One strategic objective sits in the centre of the table. Control it with infantry or artillery at the end of the game to win. If neither side controls it, it's a draw.",
           "full": [
-            "Both forces reached a key strategic position during the night. At first light they must take it, dig in and hold out until relief arrives.",
-            "## Set-up",
-            "- Place one objective marker in the centre of the table. It might be a bridge, a supply dump, an airstrip, a command bunker or a V2 launch site.",
-            "- If you use scenery instead of a marker, agree its rules the same way as for Demolition bases.",
-            "## Control",
-            "- You control the objective when one of your infantry or artillery units ends its activation within 3\" of it and no enemy unit of any type is within 3\".",
-            "## Winning",
-            "- Whoever controls the objective at the end of the game wins. If neither side controls it, it's a draw."
+            "Your force has been sent on a very dangerous mission to capture a key strategic objective. Your men have reached the immediate vicinity of the strategic objective during the night and at first light you’ll attempt to seize the position. You will then dig in for the inevitable counter-attacks and hold until relieved.",
+            "Set up an objective marker (see Key Positions, page 164) in the centre of the table to represent this strategic objective. This strategic objective could be a bridge, an ammo or fuel dump, an airstrip, a command bunker, a V2 launch site, or anything comparable. If players decide to use a piece of terrain to represent it instead of a marker, they should define its rules and properties as described for the bases in Demolition (above).",
+            "The aim is to control the strategic objective at the end of the game. To control the objective, one of your infantry or artillery units must end its activation within 3\" of the objective, and there must be no enemy unit of any type within 3\" of it. If one side controls the strategic objective at the end of the game it is the winner. If neither side controls the objective the game is a draw."
           ],
           "markers": [
             { "x": 36, "y": 24, "label": "Objective" }
@@ -190,20 +164,17 @@
           "page": 167,
           "summary": "All six victory conditions apply at once and are scored in VP. The game doesn't end early, and reserves may outflank. You need a lead of 2 VP or more to win. Chosen by agreement, never rolled.",
           "full": [
-            "A harder test of generalship for experienced players. Pick it by agreement; it isn't on the D6 table.",
-            "## Set-up",
-            "- Set up every victory condition from 1 to 6. All of them apply.",
-            "- The game doesn't end when a base is destroyed or the briefcase leaves the table, and reserves are allowed to outflank.",
-            "## Scoring",
-            "- **1 VP** per enemy unit destroyed.",
-            "- **1 VP** per friendly unit in the enemy deployment zone.",
-            "- **3 VP** per friendly unit that moved off the enemy DZE.",
-            "- **3 VP** per objective controlled (not counting the central strategic objective).",
-            "- **5 VP** for retrieving the Top Secret briefcase.",
-            "- **5 VP** if the enemy base is destroyed.",
-            "- **5 VP** for controlling the central strategic objective.",
-            "## Winning",
-            "- A side with **at least 2 VP more** than the other wins a clear victory. Otherwise it's a draw."
+            "A true test of ‘generalship’! This alternative scenario can be quite challenging, but veteran players may decide to play this if they are looking for a different challenge.",
+            "All the victory conditions seen previously (1 to 6) are set up and apply in this scenario (note that the game does not end when a base is destroyed, or the Top Secret marker exits the table, and reserves are allowed to outflank).",
+            "At the end of the game, calculate which side has won by adding up victory points as follows:",
+            "- 1 point per enemy unit destroyed.",
+            "- 1 point for each friendly unit in the enemy deployment zone.",
+            "- 3 points per own unit that has moved off the enemy player’s DZE.",
+            "- 3 points per objective controlled (except the strategic objective).",
+            "- 5 points for retrieving the Top Secret documents.",
+            "- 5 points if the enemy base is destroyed.",
+            "- 5 points for control of the strategic objective.",
+            "If one side scores at least 2 more victory points than the other then that side has won a clear victory. Otherwise, the result is deemed too close to call and honours are shared – a draw!"
           ],
           "winMargin": 2,
           "killVP": 1,
@@ -233,10 +204,7 @@
           "page": 169,
           "summary": "The table is split into two halves along its length. Each side deploys along its own long edge, more than 12\" from the table middle line.",
           "full": [
-            "Split the table into two halves along its length.",
-            "- Both players roll a die. The higher roller picks a deployment zone and the opponent takes the opposite one.",
-            "- Each deployment zone runs along a long table edge and stops more than 12\" short of the table middle line.",
-            "- Your deployment zone edge (DZE) is the long table edge behind your zone."
+            "Divide the table into two halves, as per the map below. Both players roll a die. The highest scorer picks a deployment zone as their own; the opponent gets the opposite."
           ],
           "diagram": {
             "shapes": [
@@ -259,9 +227,7 @@
           "page": 169,
           "summary": "Each side deploys in diagonally opposite table quarters. Nobody may deploy within 12\" of the centre of the table.",
           "full": [
-            "Split the table into four quarters.",
-            "- Both players roll a die. The higher roller picks a quarter as their deployment zone and the opponent takes the diagonally opposite one.",
-            "- Nobody may deploy within 12\" of the centre of the table."
+            "Divide the table into quarters, as per the map below. Both players roll a die. The highest scorer picks a quarter as their own deployment zone; the opponent gets the opposite one."
           ],
           "diagram": {
             "shapes": [
@@ -295,15 +261,9 @@
           "page": 170,
           "summary": "Nothing starts on the table except infiltrators. Up to half your units (rounding down) may wait in reserve. The rest form the first wave and arrive in turn 1.",
           "full": [
-            "## Declaring reserves",
-            "- Both players roll a die. The higher roller declares first: which units (if any) stay in reserve, which use the Infiltrators rule, and which start mounted in which transport. Then the other player does the same.",
-            "- You may hold up to half your units in reserve, rounding down.",
-            "## Deployment",
-            "- No units are set up before the game, apart from infiltrators.",
-            "- Every unit not held in reserve is part of your first wave.",
-            "## First wave",
-            "- During turn 1, both players must bring their whole first wave onto the table from any point on their own DZE, each unit with a Run or Advance order.",
-            "- First-wave units need no order test to come on, but they can't assault on the turn they arrive."
+            "Both players roll a die. The highest scorer declares which of their units (if any) are being left in reserve (see page 172 for the rules on reserves) – this can be up to half of the units in the player’s army, rounding down. The player must also declare which units are using the Infiltrators special rule and which units start the game mounted on which transport vehicle. The other player then does the same.",
+            "No units are set up on the table at the start of the game (except for infiltrators, see below). Any units not left in reserve form the player’s first wave.",
+            "During Turn 1 both players must bring their first wave onto the table. These units can enter the table from any point on the player’s DZE, and must be given either a Run or Advance order. Note that no order test is required to move units onto the table as part of the first wave and that troops are not allowed to make an assault when they enter the table."
           ]
         },
         {
@@ -313,12 +273,8 @@
           "page": 170,
           "summary": "Up to half your units (rounding down) may wait in reserve. The rest set up in your zone one at a time, as order dice come out of the bag.",
           "full": [
-            "## Declaring reserves",
-            "- Both players roll a die. The higher roller declares first: which units (if any) stay in reserve, which use the Infiltrators rule, and which start mounted in which transport. Then the other player does the same.",
-            "- You may hold up to half your units in reserve, rounding down.",
-            "## Deployment",
-            "- Put one order die in the bag for each unit that isn't in reserve, mounted in a transport or using the Infiltrators rule.",
-            "- Draw dice one at a time. Each time, the owner of the die sets up one unit entirely inside their deployment zone. Keep going until the bag is empty."
+            "Both players roll a die. The highest scorer declares which of their units (if any) are being left in reserve (see page 172 for the rules on reserves) – this can be up to half of the units in their army, rounding down. The player must also declare which units are using the Infiltrators special rule and which units start the game mounted on which transport vehicle. The other player then does the same.",
+            "Both players then put an order die in the bag for every unit that is not in reserve, mounted on a transport, or using the Infiltrators rule, and therefore needs to be deployed. Then draw a die and the player whose die has been drawn must deploy one of their units entirely in its deployment zone. Continue to do this until there are no dice left in the bag."
           ]
         },
         {
@@ -328,14 +284,9 @@
           "page": 170,
           "summary": "At least half your units (rounding up) must start in reserve. The rest deploy as in Prepared Positions. Outflanking isn't allowed, but reserves can enter from any table edge.",
           "full": [
-            "## Declaring reserves",
-            "- Both players roll a die. The higher roller declares first: which units stay in reserve, which use the Infiltrators rule, and which start mounted in which transport. Then the other player does the same.",
-            "- You **must** hold at least half your units in reserve, rounding up.",
-            "## Deployment",
-            "- Units that aren't in reserve, mounted in a transport or infiltrating set up one at a time from the dice bag, as in Prepared Positions.",
-            "## Reserves",
-            "- Outflanking isn't allowed.",
-            "- Instead, every reserve unit can enter from any point on any table edge you choose."
+            "Both players roll a die. The highest scorer declares which of their units are being left in reserve (see page 172 for the rules on reserves) – this **must** be at least half of the units in the player’s army, rounding up. The player must also declare which units are using the Infiltrators special rule and which units start the game mounted on which transport vehicle. The other player then does the same.",
+            "Both players then put an order die in the bag for every unit that is not in reserve, mounted on a transport, or using the Infiltrators rule, and therefore needs to be deployed. They then draw a die and the player whose die has been drawn must deploy one of their units, as described above for Prepared Positions above. Continue to do this until there are no dice left in the bag.",
+            "In this game, outflanking is not allowed. Instead, all units entering the table as reserves can enter from any point on any table edge of their choice – watch out!"
           ]
         }
       ]
@@ -349,16 +300,31 @@
       "page": 162,
       "summary": "Agree a game size (1,000 points is standard) on a 6' × 4' table. Roll for victory conditions, then deployment zones, then deployment type, then play the Start of the Game phase.",
       "full": [
-        "## Before you roll",
-        "- Agree the game size. 1,000 requisition points per side is the standard game.",
-        "- The standard table is 6' × 4'. On a table 3' wide or less, halve all distances and ranges.",
-        "- Set up terrain. Aim for at least four large pieces that block line of sight, one in each table quarter, plus plenty of lower cover. Agree how each piece works in play.",
-        "## The battle scenario",
-        "- Roll (or choose) the victory conditions, then the deployment zones, then the deployment type. Then play the Start of the Game phase.",
-        "- New to the game? Play the Standard Game: Seek and Destroy, Long Edges and Meeting Engagement, as if you had rolled a 1 on each table.",
-        "## Gathering intelligence",
-        "- Once the scenario is decided, but before anyone picks sides or deploys, agree whether to show each other your forces or keep them secret until turn 1. If you can't agree, roll a die.",
-        "- If forces are kept secret, you only know which army the enemy is using. You won't know what's in reserve or inside transports until it appears."
+        "## DECIDING THE SIZE OF THE GAME",
+        "Before the battle can begin, it is necessary for the players to agree how big a game they are going to play. This is done by agreeing the number of requisition points available for the game. Requisition points are a measure of how powerful a force is; the more points the bigger and more powerful the army. For example, the players might agree to play a ‘1,000 points game’ meaning that each side can field up to a maximum of 1,000 requisition points.",
+        "For practical purposes we recommend 1,000 requisition points per side for a standard-sized game. Later on, the rules for different scenarios take it as read that games are being fought to this standard size. Of course, that does not mean games cannot be played with more or fewer points, only that some adjustment may be required when calculating which side has won as noted later, and of course, larger games will take longer to play, and vice versa.",
+        "## ASSEMBLING THE FORCES",
+        "Each player selects models from their chosen Army List to make up a force for the game. Every model chosen has a requisition points value. For example, a Regular rifleman costs ten points, while a heavy tank typically costs several hundred points. Each player selects units from their list, adding together the cost in requisition points, up to the agreed total. Don’t worry if it is not possible to spend every single point – just make sure the force’s total value does not exceed the agreed value. See page 181 for more about how to choose forces from an Army List.",
+        "## THE GAMING TABLE",
+        "The more space you have to fight your battle the better, whether you have a dedicated tabletop for gaming, or you press the kitchen or dining table into service, or even if you are forced to make do with the floor or patio. The standard gaming surface should be four feet wide and six feet long (generally shown as 6' x 4'), but if you are obliged to use a smaller area don’t worry. If you really have only a small space – say three feet wide or less – then we suggest reducing all distances by a proportion (the easiest solution is cutting all distances/ranges in half). Either way, it is usual to play on a rectangular area – each player sitting behind one of the ‘long table edges’, facing their opponent. We refer to the edges to the right and left of the players as the ‘short table edges’.",
+        "## PREPARING THE BATTLEFIELD",
+        "It is entirely up to the players what kind of a scene they wish to represent on the battlefield. For example, the battlefield could be a densely packed urban area, an open rural landscape, a mix of marshes and woodlands, or a rolling desert bereft of cover. On the whole, a better game will be had where there is a good quantity of terrain on the table, with hedgerows, wreckage, or trenches for troops to shelter behind; hills and escarpments to conceal the movement of vehicles; and woodlands, houses, or tumbled ruins where troops can lie in ambush. If you don’t have much terrain to block line of sight and reduce movement, the poor old infantry will find themselves cut down by long-ranged weapons and rapidly moving tanks. On the other hand, if the tabletop is very crowded it may become virtually impassable for armoured vehicles. Clearly a good mix is what is needed. We would suggest the battlefield includes at least four sizeable terrain pieces such as buildings, thick woods, or a rocky escarpment, each placed roughly within each quarter of the table, and large enough to block line of sight. In addition, we recommend the battlefield includes other, lower terrain features to provide plenty of cover for infantry, for example hedges, dry-stone walls, sparse woodland, craters, areas of rubble, wreckage, and similar rough ground.",
+        "When the players set up the scene of battle it is important to try and make sure no great advantage is conferred to either side, unless of course you are trying to create a particularly difficult battle for one side or the other! Many will take their inspiration from actual battle sites, or perhaps from war movies or TV, when recreating scenes and landscapes on the tabletop.",
+        "After the terrain has been placed, players should talk it through and agree what effect each piece of terrain will have in the game.",
+        "## THE BATTLE SCENARIO",
+        "If you are playing the Battle scenario, follow the procedure described below.",
+        "- Roll for victory conditions",
+        "- Roll for deployment zones",
+        "- Roll for deployment type",
+        "- Start of the Game phase",
+        "## BEGINNER? PLAY THE ‘STANDARD GAME’!",
+        "If you are learning to play Bolt Action, we recommend you begin by playing what we call a ‘Standard Game’, which is the combination of the simplest conditions for a Battle scenario. Just imagine you roll a 1 for victory conditions, deployment zones, and deployment type. This generates the simplest game – a Seek and Destroy on Long Table Edges with Meeting Engagement (see below).",
+        "Once you have become confident with the rules of Bolt Action, you can then move on to using the full sequence described here to generate a more varied Battle scenario every time you play.",
+        "## GATHERING INTELLIGENCE",
+        "Once the scenario has been decided or rolled for, but before deployment begins (including choosing the side of the table or whether to be the attacker or defender), players can choose to reveal their forces to the opponent or keep them secret until the beginning of Turn 1.",
+        "If you choose to keep the forces secret, your commanders just know there is an enemy force in the vicinity, but are not sure of its composition – all you and your opponent are going to know (unless you already played before and know each other’s army) is what army the enemy is using – Americans, Russians, Japanese, and so on. Likewise, you will not know what enemy units are in reserve, and even what is inside enemy transport vehicles until the transported troops disembark, leading to potentially interesting surprises.",
+        "If you instead assume that the commanders have received detailed information about the enemy forces, you both show each other your force and/or its list before commencing deployment.",
+        "Both solutions are fine and present different challenges and mechanics, and if you cannot agree which way to do this, roll a die and let fate decide."
       ]
     },
     {
@@ -368,9 +334,8 @@
       "page": 163,
       "summary": "Games last 6 turns. At the end of turn 6 roll a die: on 1–3 the game ends, on 4+ play turn 7. A player who loses all their units loses the game.",
       "full": [
-        "- Unless the scenario says otherwise, the game lasts six turns.",
-        "- At the end of turn 6, roll a die. On a 3 or less the game ends. On a 4 or more, play turn 7 and then the game ends.",
-        "- Whatever the scenario, a player whose units have all been destroyed loses automatically."
+        "Remember that unless the scenario being played states otherwise, games last six turns and at the end of Turn 6 you roll a die. On a roll of 3 or less, the game ends; on a roll of 4 or more, you play Turn 7 and then the game ends.",
+        "Also remember that, regardless of the scenario being played, if all of a player’s units are destroyed, they lose the game automatically."
       ]
     },
     {
@@ -380,17 +345,13 @@
       "page": 164,
       "summary": "Capture an objective by ending an infantry or artillery unit's activation within 3\" of it, with no enemy unit within 3\". It stays yours until the enemy captures it back.",
       "full": [
-        "## Capturing",
-        "- One of your infantry or artillery units ends its activation within 3\" of the objective, and no enemy unit of any type is within 3\" of it.",
-        "- A captured objective stays yours until the end of the game or until the enemy captures it back.",
-        "## Buildings as objectives (p. 173)",
-        "- A building can be an objective or a base: put the marker on top. The objective is the ground floor.",
-        "- Control it by occupying the ground floor instead of being within 3\", with no enemy unit within 3\" of the building.",
-        "- If the building is destroyed, put the marker in the centre of the rubble. If it was a base destroyed by a unit inside it, that unit leaves as if from a burning building but takes no damage from the collapse.",
-        "- If the building is on fire, units must be in base contact with it to control the objective.",
-        "## Buildings and deployment (p. 173)",
-        "- Units can deploy on any floor of a building that lies entirely inside their deployment zone.",
-        "- Infiltrators can too, as long as the building is more than 12\" from the Top Secret briefcase, from enemy units and from buildings enemy units occupy."
+        "To capture an objective, one of your infantry or artillery units must end its activation within 3\" of the objective, and there must be no enemy unit of any type within 3\" of it.",
+        "Once you have captured an objective, mark it as yours with an appropriate model or token (a flag is ideal!). It will remain under your control until the end of the game, or until an enemy unit captures it back, as described above.",
+        "## Buildings and Deployment (p. 173)",
+        "Units can be deployed inside any floor of a building, as long as the building (or section of the building your unit would deploy in) is completely inside your deployment area. Infiltrators can do the same, as long as the building is more than 12” from the Top Secret objective, from enemy units, and from other buildings occupied by enemy units.",
+        "## Buildings as Objectives (p. 173)",
+        "When you pick an objective for the scenario being played, you can also choose a building as an objective, base to be demolished, and so on. In that case, mark the building as an objective by placing an objective marker on top of it – the objective will be the ground floor of the building. For example, units can control this objective by occupying the ground floor, rather than being within 3” (and no enemies must be within 3” of the building).",
+        "If the building is destroyed, place an objective marker in the centre of the rubble area. If the building was a base and it is destroyed by a unit that entered it, the unit must exit the building as for a unit that exits a building on fire and does not take any damage from the collapsing building. If the building is set on fire, units must be in base contact with the building to control the objective."
       ]
     },
     {
@@ -400,17 +361,16 @@
       "page": 172,
       "summary": "In turn 1, reserves can only be ordered Down. From turn 2, give one an Advance or Run order and pass an order test at −1 to bring it on from your DZE. A unit that never arrives counts as destroyed.",
       "full": [
-        "- Reserves are neither set up at the start nor part of a first wave. Their order dice still go in the bag.",
-        "- In turn 1, a reserve unit can only be given a Down order.",
-        "- From turn 2, you can order a reserve unit onto the table with an Advance or Run order. It must pass an order test at **−1** (a FUBAR just counts as a failure). If it passes, it enters from any point on your DZE.",
-        "- You never have to bring a unit on. Give it a Down order to keep it waiting.",
-        "- Units can't assault on the turn they arrive, and can't leave the table that turn either.",
-        "- A unit that hasn't arrived by the end of the game counts as destroyed (missing in action).",
-        "## Transports, artillery and officers",
-        "- Infantry or artillery can wait in reserve mounted in a transport or tow. Only the transport takes the order test.",
-        "- Artillery that can't move without a tow may wait in reserve (or join the first wave). When it arrives, it makes a single 6\" move onto the table from a point in your deployment zone.",
-        "- Officers' abilities don't work while they're off the table, except on their own transport and the units riding in it.",
-        "- If a unit and its spotter are both in reserve, the unit's first successful Run or Advance order brings both on, at different points if you like."
+        "Reserves are troops that are neither deployed onto the table at the start of the game nor held back to form a first wave. Reserve units cannot do anything in the first turn of the battle.",
+        "Even though reserves cannot do anything in the first turn, they must still be given orders, as their order dice will be included in the dice bag. The only order they can be given in Turn 1 is Down.",
+        "From Turn 2 onwards, any units in reserve can be ordered on to the table with an Advance or Run order. Note that troops are not allowed to make an assault when they enter the table. A player is not obliged to move troops from reserve; a unit can be left in reserve by giving it a Down order.",
+        "When units attempt to move from reserve onto the table, they always require an order test with a -1 penalty (Fubar results simply count as fails, ignore the Fubar table). So, a Veteran unit with morale of 10 will require a 2D6 roll of 9 or less to pass its order test and move on to the table. Because an order test is required to move from reserve it is not completely certain when these units will arrive. If a unit fails to enter the battle before the end of the game it counts as destroyed – missing in action.",
+        "If the test is passed, the unit can enter the table from any point on the player’s DZE.",
+        "Note that units cannot exit the table during the same turn in which they arrive from reserve and that troops are not allowed to make an assault when they enter the table.",
+        "Infantry or artillery units that are in reserve can be mounted in transport vehicles or tows. The player should indicate this during deployment. When this is the case, only the transport needs to take the test to enter the table from reserve, the transported units don’t need to take this test if their transport passes one.",
+        "Artillery pieces that are incapable of moving without a tow can be left in reserve (or be part of a first wave). When they become available, they get a 6” one-off move to enter the game from a point in their deployment zone – imagine they dismounted from a tow that is just off the table.",
+        "Note that officers’ special abilities don’t work while they are off the table, except on the transport they are mounted on, and on any other units also mounted into the same transport.",
+        "Note also that if a unit and its spotter are both left in reserve, the first time you give the unit a successful Run or Advance order to enter the table, the order applies to both the spotter and the unit itself, so they can both enter the table (at different points if you wish). After this, the spotter will follow its normal rules (see page 102)."
       ]
     },
     {
@@ -420,12 +380,12 @@
       "page": 172,
       "summary": "Secretly send reserves left or right. They stay Down on turns 1–2. On turns 3–4 they enter from your long edge or the chosen short edge, outside the enemy DZE. From turn 5 they may enter anywhere on those edges.",
       "full": [
-        "- During deployment, tell your opponent which reserve units are outflanking. Secretly write down whether each one goes left or right, and reveal it only when that unit arrives.",
-        "- Outflanking units must be given Down orders on turns 1 and 2.",
-        "- From turn 3, you can order them on with Advance or Run, using the normal reserve order test at −1.",
-        "- On turn 3 or 4, they enter from any point on the long table edge you sit behind, or anywhere on the chosen short table edge outside the enemy DZE.",
-        "- On turn 5 or later, they can enter anywhere along your long table edge or the chosen short table edge.",
-        "- Fog of War doesn't allow outflanking."
+        "A player can send any of their reserves on an outflanking manoeuvre either to their left or right.",
+        "During deployment the player must indicate to their opponent any reserve units that are attempting an outflanking manoeuvre. The player secretly writes down which of their outflanking units is going left and which is going right. They can send all of their units one way or the other, or they can divide them if preferred, it is entirely up to the player. The player must reveal their written instructions for an outflanking unit only when that unit arrives on the table. Meanwhile, the other player will be aware that the enemy is moving round their flanks, but cannot be certain where they have been directed.",
+        "Units attempting an outflanking manoeuvre must be given Down orders on Turns 1 and 2. These units are, of course, manoeuvring beyond the confines of the tabletop, and the Down order merely serves to indicate they are as yet unable to enter the battlefield.",
+        "From Turn 3 onwards, outflanking units can be ordered onto the tabletop with an Advance or Run order in the same way as other reserves. An order test with a -1 penalty will be required, as already described.",
+        "If moving onto the table in Turn 3 or 4, outflanking units must enter from any point on the long table edge the player is sitting behind, or on the left/right short table edge of the table (as written down) at any point that was not part of the enemy player’s DZE.",
+        "If entering in a subsequent turn, they can enter from any point along the player’s long table edge or **any** point of the left/right table edge (as written down)."
       ]
     },
     {
@@ -435,14 +395,20 @@
       "page": 174,
       "summary": "After deployment, infiltrators set up from the dice bag (more than 12\" from enemy units). Then resolve 'at the start of the game' abilities, put every order die back in the bag and begin turn 1.",
       "full": [
-        "## 1. Infiltrators",
-        "- Infiltrators (spotters, observers, snipers and anyone else with the rule) held in reserve lose their special deployment and act as normal reserves.",
-        "- The others go in the dice bag. Draw dice one at a time; the owner deploys one infiltrator anywhere more than 12\" from any enemy unit already on the table, enemy infiltrators included.",
-        "- If an infiltrating unit uses its special deployment and has a transport, that transport must start in reserve, even in scenarios that don't allow reserves. It can't carry other units while it waits.",
-        "## 2. 'At the start of the game' rules",
-        "- Resolve abilities that trigger at the start of the game, such as free moves. If both sides have some, roll off. The winner decides which player resolves all of theirs first.",
-        "## 3. Collect order dice",
-        "- Put all order dice back in the bag and begin turn 1."
+        "The Start the Game phase is divided into the following steps:",
+        "- Infiltrators",
+        "- Other ‘At the start of the game’ rules",
+        "- Collect all order dice",
+        "## INFILTRATORS",
+        "Spotters, forward air observers, forward artillery observers, snipers, and other units with the Infiltrators special rule (see page 120) are also subject to the following exceptions when it comes to deployment.",
+        "Infiltrators that are left in reserve don’t get to use their special deployment rule, and are treated just like all other reserves.",
+        "Infiltrators that are not left in reserve are deployed in the Start the Game phase. Both players put an order die in the bag for every unit that is using the Infiltrators rule (including spotters), and therefore needs to be deployed now. They then draw a die and the player whose die has been drawn must deploy one of their units, as described below. Continue to do this until there are no dice left in the bag.",
+        "Infiltrators can be deployed anywhere on the table, so long as they are more than 12\" from any enemy unit that is already deployed, including enemy infiltrators.",
+        "Note that if a transport vehicle has been purchased for a unit of infiltrators, and the infiltrators unit uses its special deployment, the transport must be left in reserve (including in scenarios that do not allow reserves) and cannot transport other units while in reserve. It is assumed that it has deployed the infiltrators earlier on and has moved back to a safer position.",
+        "## OTHER ‘AT THE START OF THE GAME’ RULES",
+        "After all deployment has been done, including infiltrators, then you execute any unit special ability that is triggered ‘at the start of the game’. Some units, for example, get a free move at this point. If both sides have such units on the table, roll-off and the winner decides which player executes all of these rules first.",
+        "## COLLECT ALL ORDER DICE",
+        "Once this is done, put all the order dice back into the bag. You are ready to begin Turn 1!"
       ]
     },
     {
@@ -452,12 +418,19 @@
       "page": 168,
       "summary": "Optional. Settle a draw by scoring it as Seek and Destroy: a side 2 VP ahead earns a 'winning draw'. Attrition scoring weights results by points cost, for tournaments.",
       "full": [
-        "## Tie-breakers",
-        "- To settle a draw, score the game as Seek and Destroy (1 VP per enemy unit destroyed). If one side is at least 2 VP ahead, call it a winning draw, or a minor victory. Otherwise it stays a draw.",
-        "## Victory by attrition",
-        "- For tournaments, multiply each unit's VP value by its points cost. A unit worth 3 VP that cost 100 points scores 300.",
-        "- For objectives, divide the game's points size by the number of objectives (1,000 points with 6 objectives makes about 167 each). Then apply any multiplier, as in Grand Tactical.",
-        "- Where a scenario needs a 2 VP margin, each VP of margin equals 10% of the game size: 200 points in a 1,000-point game."
+        "Occasionally, players may want to refine the level of victory or decide who ‘really won’ in case of a draw. This can easily be done by applying the scoring system of the Seek and Destroy victory condition to any drawn game. If one side scores at least 2 more victory points than the other then you may say that that side has scored a ‘winning draw’, or ‘minor/ marginal victory’ if you prefer. Otherwise, the result is confirmed as a draw.",
+        "## Calculating Victory by Attrition",
+        "The system described in scenarios for working out which side has won is practical to apply and serves perfectly well for most kinds of game. However, there will be occasions when players want to calculate scores in a more precise manner. Attrition allows us to calculate a player’s exact score and will prove useful where games are played as part of a tournament or formal competition.",
+        "## Victory Conditions Based on Units",
+        "Instead of being worth a basic value of 1 point (or more, as described in the scenario), irrespective of their requisition points value, in the attrition system units have a value equal to the number of victory points specified by the scenario multiplied by their requisition points value. For more about requisition points, see page 162.",
+        "For example, the victory conditions may say that if a unit leaves the battlefield from the enemy player’s DZE it is worth 3 victory points. If such a unit cost 100 requisition points, it would be worth (3 x 100) = 300 attrition. If the same unit were destroyed under victory conditions whereupon it would be worth 1 victory point, it would therefore be worth (1 x 100) = 100 attrition.",
+        "## Victory Conditions Based on Objectives",
+        "In a game where victory points are not based on units, but on objectives/bases, etc., first you have to determine the value of each objective. This is done by simply dividing the requisition points size of the game being played by the number of objectives in the game.",
+        "For example, if we are playing a regular 1,000 points size game and there are six objectives to capture, each objective is worth 167 points. If there are two objectives (our base and the enemy’s), then each objective is worth 500 points. If there is a single objective (the briefcase with the invasion plans, or the single central objective), that objective is worth 1,000 points.",
+        "In some scenarios, like Grand Tactical, some objectives’ worth is determined by a multiplier (like 3 x, or 5 x). In these cases, determine the objective’s value as above and then multiply it by the multiplier as you would do for units. For example, that would mean that in a regular 1,000 points game, the briefcase is worth 5,000 points (1,000 x 5)!",
+        "## Outright Victory Limit",
+        "Some scenarios state that in order to win you need to score a certain number of points more than your opponent. If you are determining victory by attrition points, then each of these victory points of difference is equal to 10% of the points size of the game being played. So, if the victory conditions state that to win an outright victory one side must score at least 2 points more than their opponent, they need 20% more attrition points than the enemy.",
+        "For example, if you are playing with standard forces of 1,000 requisition points, this means that each point of difference is worth 100 attrition points, so you would need to beat your opponent by at least 200 points in order to win."
       ]
     }
   ]

@@ -323,9 +323,16 @@ on phones at venues.
 
 ## About the rules text
 
-The bundled rules are paraphrased from the battle-scenario chapters of the **Bolt Action Third Edition**
-rulebook (pp. 162–174) and the **Konflikt '47 Second Edition** rulebook (pp. 142–153). Each option and
-general rule carries its page number. Both files have been checked against the books and are marked
+The bundled rules come from the battle-scenario chapters of the **Bolt Action Third Edition** rulebook
+(pp. 162–174) and the **Konflikt '47 Second Edition** rulebook (pp. 142–153). Each option and general rule
+carries its page number. What each file contains:
+
+| | Summary | Full |
+| --- | --- | --- |
+| Bolt Action | Paraphrased | Official wording |
+| Konflikt '47 | Paraphrased | Official wording |
+
+Both files have been checked against the books and are marked
 `"status": "verified"`, so the app shows no notice. If you make big changes to a file, set its status back
 to `"review"` to show its `statusNote` until it's been checked again.
 
@@ -349,8 +356,8 @@ is, for both Bolt Action and Konflikt '47, on these conditions:
 - **Keep it non-commercial.** The tool can't be part of a commercial platform, such as a third-party paid app or
   website.
 
-**Summaries stay paraphrased**, because they're quicker to read during a game. The `full` texts are meant to carry the
-official wording. To put it in, for each game (`bolt-action` or `konflikt-47`):
+**Summaries stay paraphrased**, because they're quicker to read during a game. The `full` texts carry the
+official wording. To correct them, or to import the text again, for `bolt-action` or `konflikt-47`:
 
 1. Run `python3 rules-text/import.py bolt-action`. The first run creates `rules-text/bolt-action.txt`, with one
    section per rule and its page number.
