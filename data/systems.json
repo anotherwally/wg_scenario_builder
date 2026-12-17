@@ -18,9 +18,124 @@
           "description": "Ten tournament missions, pick one or roll a D10",
           "file": "data/bolt-action-compendium.json"
         }
+      ],
+      "tables": [
+        {
+          "id": "6x4",
+          "name": "6' × 4'",
+          "width": 72,
+          "height": 48,
+          "page": 162,
+          "description": "Standard table · 1,000 points",
+          "summary": "The standard table, 4' wide and 6' long, for the standard 1,000-point game. Every distance and range is as written."
+        },
+        {
+          "id": "4x4",
+          "name": "4' × 4'",
+          "width": 48,
+          "height": 48,
+          "page": 162,
+          "description": "Distances as written · about 500 points",
+          "note": "4' × 4' table: distances and ranges as written. Agree which two opposite edges count as the long edges.",
+          "summary": "Distances and ranges stay as written: the rulebook only scales them on a table 3' wide or less. The table is 24\" narrower, so the maps are redrawn to fit. About 500 points suits it.",
+          "full": [
+            "## Distances",
+            "- Every distance and range stays as written: deployment distances, objective spacing, movement and weapon ranges.",
+            "- The rulebook suggests scaling distances only on a table three feet wide or less (p. 162).",
+            "## The narrower table",
+            "- Long Edges: agree which two opposite edges to use. Each zone is 48\" long instead of 72\".",
+            "- Quarters: each quarter is 24\" × 24\", so after the 12\" gap around the centre there is about 40% less room to deploy.",
+            "- Markers in the centre of the table stay in the centre.",
+            "- Commander's Compendium maps are spaced to fit: objectives keep their place at quarters or eighths of the table's width, and on the zone edges. This spacing is this app's adaptation, not part of the Compendium.",
+            "## Game size and terrain",
+            "- About 500 points suits a 4' × 4' table. The Compendium's caps for 400–500 points are 12 order dice and 2 platoons.",
+            "- Use about two-thirds of your usual terrain, with at least one line-of-sight blocker in each quarter. Ranges don't shrink, so cover matters more.",
+            "- With fewer units, reserves of half your force leave fewer units on the table at the start, and a 2 VP lead is harder to reach."
+          ]
+        },
+        {
+          "id": "3x3",
+          "name": "3' × 3'",
+          "width": 36,
+          "height": 36,
+          "scale": 0.5,
+          "page": 162,
+          "description": "Half scale · halve all distances and ranges",
+          "note": "3' × 3' table, half scale: halve every distance and range, movement included. Distances in these rules are already halved (dotted underline).",
+          "summary": "Half scale, as the rulebook suggests for a table 3' wide or less: halve every distance and range, movement included. Distances in this app's rules text are already halved and marked with a dotted underline. At half scale the table plays like a 6' × 6', so a standard 1,000-point game still fits.",
+          "full": [
+            "## Half scale",
+            "- Halve every distance: movement, weapon ranges, deployment distances, objective spacing and the 3\" for capturing objectives (now 1½\").",
+            "- The rulebook suggests reducing all distances by a proportion on a table three feet wide or less, and calls halving them the easiest solution (p. 162).",
+            "- Distances in this app's rules text are already halved and marked with a dotted underline. On a computer, point at one to see the distance as written.",
+            "- Sizes don't change: objective markers, templates and terrain footprints stay as they are.",
+            "## Maps",
+            "- Long Edges zones stop 6\" from the middle line, and Quarters keep 6\" clear of the centre.",
+            "- Agree which two opposite edges count as the long edges.",
+            "## Game size",
+            "- At half scale a 3' × 3' table plays like a 6' × 6' one, so 1,000 points still fits."
+          ]
+        }
       ]
     },
-    { "id": "konflikt-47", "name": "Konflikt '47", "shortName": "K47", "file": "data/konflikt-47.json" }
+    {
+      "id": "konflikt-47",
+      "name": "Konflikt '47",
+      "shortName": "K47",
+      "file": "data/konflikt-47.json",
+      "tables": [
+        {
+          "id": "6x4",
+          "name": "6' × 4'",
+          "width": 72,
+          "height": 48,
+          "page": 142,
+          "description": "Standard table · 1,500 points",
+          "summary": "The standard table, 4' wide and 6' long, for the standard 1,500-point game. Every distance and range is as written."
+        },
+        {
+          "id": "4x4",
+          "name": "4' × 4'",
+          "width": 48,
+          "height": 48,
+          "page": 142,
+          "description": "Distances as written · about 750 points",
+          "note": "4' × 4' table: distances and ranges as written. Agree which two opposite edges to deploy on.",
+          "summary": "Distances and ranges stay as written. The rulebook asks for 1,000 points or less on a 4' square table, and about 750 suits it. The table is 24\" narrower, so the maps are redrawn to fit.",
+          "full": [
+            "## Distances",
+            "- Every distance and range stays as written. The rulebook scales the deployment distance with the size of the table, but a 4' × 4' table is as deep as the standard one, so the 12\" stays 12\" (p. 148).",
+            "## The narrower table",
+            "- Edges: agree which two opposite edges to use. Each zone is 48\" long instead of 72\".",
+            "- Quarters: each quarter is 24\" × 24\", so after the 12\" gap around the centre there is about 40% less room to deploy.",
+            "- Markers in the centre of the table stay in the centre.",
+            "## Game size and terrain",
+            "- The rulebook asks for 1,000 Requisition Points or less on a 4' square table (p. 142). About 750 suits it.",
+            "- Use about two-thirds of your usual terrain, with at least one line-of-sight blocker in each quarter. Ranges don't shrink, so cover matters more."
+          ]
+        },
+        {
+          "id": "3x3",
+          "name": "3' × 3'",
+          "width": 36,
+          "height": 36,
+          "zoneScale": 0.75,
+          "page": 148,
+          "description": "Deployment 9\" · agree a smaller game",
+          "note": "3' × 3' table: deploy 9\" from the middle line or centre. Every other distance and range is as written.",
+          "summary": "Only the deployment distance shrinks: to 9\" from the table middle line or centre, as the rulebook's note says. Ranges and every other distance stay as written. The rulebook gives no points for this size, so agree a smaller game.",
+          "full": [
+            "## Distances",
+            "- Deployment zones stop 9\" from the table middle line (Edges) or the centre of the table (Quarters), as the rulebook's note says (p. 148).",
+            "- Every other distance and range stays as written. The 12\" around the Top Secret Intelligence Marker is now wider than the 9\" gap, so it reaches 3\" into each zone near the centre.",
+            "- Infiltrators still deploy more than 12\" from enemy units, which leaves little room on a 36\" table.",
+            "- Agree which two opposite edges to use for Edges.",
+            "## Game size",
+            "- The rulebook says to lower the Requisition Points for smaller tables but gives no figure for this size. Agree a smaller game than you would play on a 4' × 4' table."
+          ]
+        }
+      ]
+    }
   ],
   "downloads": [
     {

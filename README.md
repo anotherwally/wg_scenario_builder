@@ -25,6 +25,17 @@ step and no server code, so it runs as-is on GitHub Pages.
   10 Secret Missions). A 3 selects Breakthrough on Long Edges; the players then roll their own D6 for
   deployment and, on a 4–6, switch to Breakthrough (Quarters). The Rules tab adds the Compendium's
   guidelines, optional rules, standard terrain and FAQ. Each set remembers its own picks.
+- Pick a **table size** in the burger menu: **6' × 4'** (standard), **4' × 4'** or **3' × 3'**. Each system remembers
+  its own. The maps are redrawn for the table, a reminder under the map says what changes, and the Rules tab adds
+  a Table size card:
+
+  | | 4' × 4' | 3' × 3' |
+  | --- | --- | --- |
+  | Bolt Action | Distances as written (the rulebook only scales them at 3' wide or less). About 500 points. | Half scale, the rulebook's suggestion: every distance and range halved. The rules text shows distances already halved, with a dotted underline. |
+  | Konflikt '47 | Distances as written. About 750 points (the rulebook asks for 1,000 or less). | Deployment 9" from the middle line or centre, as the rulebook's note says. Everything else as written. |
+
+  Compendium maps keep their objectives at the same fractions of the table width (this app's adaptation, said so
+  in the app).
 - Pick **Auto**, **Light** or **Dark** under **Theme** in the burger menu. Auto follows the device's
   setting; the choice is saved with the rest of the app state.
 - Player names, turn, VP and the log are saved in the browser's `localStorage` on the device. A reload,
@@ -203,7 +214,7 @@ UI follows.
   "statusNote": "…",
   "source": { "book": "Bolt Action Third Edition rulebook", "pages": "162–174",
               "rights": "Warlord Games Ltd" },   // rights holder, cited on the Rules tab (required for Warlord Games text)
-  "table": { "width": 72, "height": 48, "label": "6' × 4' table" },   // inches
+  "table": { "width": 72, "height": 48, "label": "6' × 4' table" },   // inches; used only when systems.json lists no "tables"
   "game": {
     "turns": 6,
     "extraTurn": { "die": 6, "on": 4, "turns": 1, "summary": "…" },  // omit to disable
@@ -239,7 +250,10 @@ UI follows.
           "killsPerVP": 2,        // kills needed per "killVP" award (default 1; Tick-tack-toe: 1 VP per 2 kills)
           "tiebreak": false,      // turn the kills tie-breaker off (Seek and Destroy, which already scores kills)
           "excludes": ["fog-of-war"],  // option ids in other tables this rules out (re-rolled)
-          "markers": [ { "x": 36, "y": 24, "label": "Briefcase", "ring": 12 } ]  // map marker + no-deploy ring
+          "markers": [ { "x": "W/2", "y": "H/2", "label": "Briefcase", "ring": 12 } ],  // map marker + no-deploy ring
+          "sizes": {              // optional: changes for one table size (ids from "tables" in systems.json)
+            "3x3": { "replace": [["more than 12\" from", "more than 9\" from"]] }  // [from, to] in summary and full text
+          }                       // other fields set here (e.g. "summary") replace the option's own
         }
       ]
     }
@@ -255,22 +269,53 @@ Other optional top-level keys: `"emptyMapText"` (text on the empty map, default 
 is as written. `"full"` means only the `full` texts are, with paraphrased summaries; if `rights` is set too, each
 expanded "Full rules" block on the Scenario tab also shows the credit.
 
-**Deployment zone maps.** A deployment-zone option can carry a `diagram`, drawn on the table in inches.
-`side` is `"a"` (player 1), `"b"` (player 2) or `"none"` (a no-deployment area drawn on top):
+**Deployment zone maps.** A deployment-zone option can carry a `diagram`, drawn on the table in inches. The same
+map has to fit every table size, so a coordinate is either a number (inches) or a short formula using `W` and `H`
+(the table's width and height), `D` (the distance scale: 1, or 0.5 at half scale) and `G` (the deployment gap,
+12" scaled for the table). Formulas take `+ - * / ( )` and nothing else.
+
+The three standard maps are built in, as a `layout`. They draw the zones, the middle lines and the gap
+measurements for whatever table is chosen:
+
+```json
+"diagram": { "layout": "long-edges" }       // also "quarters" and "sectors" (Quarters with two neutral zones)
+```
+
+Long Edges takes `"midLabel": false` (no "Table middle line" label), `"dimX": "W-D*6"` (where the gap
+measurements go; default `"W*5/6"`) and `"gapDims": false` (no gap measurements). Anything else goes in
+`shapes`, `lines` and `dims`, added on top of the layout. `side` is `"a"` (player 1), `"b"` (player 2) or `"none"`
+(a no-deployment area drawn on top):
 
 ```json
 "diagram": {
-  "shapes": [
-    { "type": "rect", "side": "a", "x": 0, "y": 0, "w": 72, "h": 12 },
-    { "type": "circle", "side": "none", "cx": 36, "cy": 24, "r": 12 },
-    { "type": "polygon", "side": "b", "points": [[0,48],[24,48],[0,24]] }
-  ],
-  "lines": [ { "x1": 0, "y1": 24, "x2": 72, "y2": 24, "label": "Table middle line" } ],
-  "dims": [ { "x1": 60, "y1": 12, "x2": 60, "y2": 24, "label": "12\"" } ]
+  "layout": "long-edges",
+  "shapes": [ { "type": "polygon", "side": "none", "points": [[0, "H"], ["W/3", "H"], [0, "H/2"]] } ],
+  "lines": [ { "x1": "D*12", "y1": "D*12", "x2": "W-D*12", "y2": "D*12", "label": "Place objective" } ],
+  "dims": [ { "x1": "W/2", "y1": "H/2+D*5", "x2": "W*3/4", "y2": "H/2+D*5" } ]
 }
 ```
 
-In JSON, write inches as `12\"` (escaped quote).
+A `dims` line without a `label` shows its own length (`12"`, `9"`, `4½"`). A marker's `ring` is a rules distance,
+scaled like any other. In JSON, write inches as `12\"` (escaped quote).
+
+**Table sizes.** List them under the system in `data/systems.json`. The first one is the standard size:
+
+```json
+"tables": [
+  { "id": "6x4", "name": "6' × 4'", "width": 72, "height": 48, "page": 162,
+    "description": "Standard table · 1,000 points", "summary": "…" },
+  { "id": "3x3", "name": "3' × 3'", "width": 36, "height": 36,
+    "scale": 0.5,          // every distance and range halved: maps, and the inch figures in the rules text
+    "zoneScale": 0.75,     // instead, only the deployment gap (Konflikt '47: 9" on 3' × 3'); default = scale
+    "description": "…",   // under the switch in the menu
+    "note": "…",          // reminder under the map on the Scenario tab
+    "summary": "…", "full": ["…"] }   // the Table size card on the Rules tab (never scaled)
+]
+```
+
+With `scale`, the rules text shows every inch figure scaled, marked with a dotted underline and the written value
+in its title. Sizes of things stay as they are: figures followed by "diameter", "template", "gap", "round" or
+"x 6"" (a footprint). A system without `tables` uses its data file's `table` and shows no size switch.
 
 **Adding another game system:** copy one of the data files, change its `id` and `name`, and add an
 entry to `data/systems.json`. To give it its own colours, add a `:root[data-system="<id>"]` block in
@@ -295,7 +340,7 @@ After changing which files exist, bump `CACHE` in `sw.js` and update its `CORE` 
 ## Offering PDFs for download
 
 The burger button at the top left opens a side menu with the scenario set switch (when the game system has
-several sets), the Auto / Light / Dark theme switch and a link for each PDF. The button is always shown, because
+several sets), the table size switch, the Auto / Light / Dark theme switch and a link for each PDF. The button is always shown, because
 of the theme switch. The "Downloads" group only appears when `data/systems.json` lists at least one PDF that
 applies to the current game system.
 
